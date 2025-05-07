@@ -15,6 +15,14 @@ import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
+import org.apache.commons.io.FilenameUtils;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 @Service
@@ -27,18 +35,33 @@ public class ProduitService implements IProduitService {
     @Autowired
      private UserRepository userRepository;
 
+    private static final String UPLOAD_DIR = System.getProperty("user.dir").replace("\\", "/") + "/uploads/images/produit";
+    private static final String imageUrl = "http://localhost:9099/api/produits/upload/image";
+
     @Override
-    public Response saveProduit(Long categorieId,Long userId, Produit produitRequest) {
+    public Response saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) {
           Response response = new Response();
 
         try {
-
+            ensureUploadDirectoryExists();
             Categorie categorie = categorieRepository.findById(categorieId).orElseThrow(()-> new OurExeption("Categorie not found"));
             User user = userRepository.findById(userId).orElseThrow(()-> new OurExeption("User not found"));
 
-            produitRequest.setCategorie(categorie);
-            produitRequest.setUser(user);
-            produitRepository.save(produitRequest);
+            Produit produit = new Produit();
+            produit.setName(name);
+            produit.setDescription(description);
+            produit.setQuantite(quantite);
+            produit.setPrix(prix);
+            
+            produit.setCategorie(categorie);
+            produit.setUser(user);
+
+            String uniqueFileName = saveFileToDisk(icon,name.trim());
+            produit.setIconData(icon.getBytes());
+            produit.setIcon(imageUrl+'/'+name);
+            produit.setIconPath(UPLOAD_DIR+'/'+name);
+
+            produitRepository.save(produit);
             response.setStatusCode(200);
             response.setMessage("Success");
 
@@ -117,6 +140,48 @@ public class ProduitService implements IProduitService {
         return response;
     }
 
+        private void ensureUploadDirectoryExists() throws IOException {
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+        }
 
+        private String saveFileToDisk(MultipartFile file, String desiredFileName) throws IOException {
+            // Vérifier si le nom de fichier est valide
+            if (desiredFileName == null || desiredFileName.trim().isEmpty()) {
+                throw new IOException("Nom de fichier invalide.");
+            }
 
-}
+            // Extraire l'extension du fichier original
+            String originalFileName = file.getOriginalFilename();
+            String extension = "";
+            if (originalFileName != null && !originalFileName.trim().isEmpty()) {
+                extension = FilenameUtils.getExtension(originalFileName); // Extrait l'extension (par exemple, "png", "jpg")
+            }
+
+            // Ajouter l'extension au nom souhaité s'il n'en a pas déjà une
+            String sanitizedFileName = StringUtils.cleanPath(desiredFileName.trim());
+            if (!sanitizedFileName.contains(".") && !extension.isEmpty()) {
+                sanitizedFileName += "." + extension;
+            }
+
+            // Créer le chemin d'upload
+            Path uploadPath = Paths.get(UPLOAD_DIR);
+
+            // Créer le répertoire s'il n'existe pas
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            // Construire le chemin complet du fichier
+            Path filePath = uploadPath.resolve(sanitizedFileName);
+
+            // Écrire le fichier sur le disque
+            Files.write(filePath, file.getBytes());
+
+            // Retourner le nom du fichier sauvegardé
+            return filePath.getFileName().toString();
+        }
+
+    }

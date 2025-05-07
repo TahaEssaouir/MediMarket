@@ -1,5 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.dao.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -24,9 +26,10 @@ public class Produit {
 
     private Integer  quantite;
 
-    @Lob
-    @Column(length = 100000)
-    private String image;
+    @Lob @Column(columnDefinition = "LONGBLOB")
+    private byte[] iconData;
+    private String iconPath;
+    private String icon;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "userId")  // Référence l'id de l'user

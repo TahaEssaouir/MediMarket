@@ -40,7 +40,9 @@ public class Utils {
         produitDTO.setDescription(produit.getDescription());
         produitDTO.setPrix(produit.getPrix());
         produitDTO.setQuantite(produit.getQuantite());
-        produitDTO.setImage(produit.getImage());
+        produitDTO.setIconData(produit.getIconData());
+        produitDTO.setIconPath(produit.getIconPath());
+        produitDTO.setIcon(produit.getIcon());
         return produitDTO;
     }
 
@@ -116,8 +118,9 @@ public class Utils {
         produitDTO.setDescription(produit.getDescription());
         produitDTO.setPrix(produit.getPrix());
         produitDTO.setQuantite(produit.getQuantite());
-        produitDTO.setImage(produit.getImage());
-
+        produitDTO.setIconData(produit.getIconData());
+        produitDTO.setIconPath(produit.getIconPath());
+        produitDTO.setIcon(produit.getIcon());
         if (mapUser){
             produitDTO.setUser(Utils.mapUserToUserDTO(produit.getUser()));
         }
