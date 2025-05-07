@@ -1,0 +1,23 @@
+package com.TE_SpringBoot.MediMarketTE.dto;
+
+import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class ProduitDTO {
+
+    private Long id;
+    private String name;
+    private String description;
+    private BigDecimal prix;
+    private Integer  quantite;
+    private String image;
+    private UserDTO user;
+    private CategorieDTO categorie;
+
+}
