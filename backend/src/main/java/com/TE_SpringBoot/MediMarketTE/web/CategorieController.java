@@ -18,7 +18,6 @@ public class CategorieController {
     @Autowired
     private IProduitService produitService;
 
-
     @PostMapping("/add")
    // @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response> addNewCategorie(
