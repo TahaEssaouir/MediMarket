@@ -253,4 +253,27 @@ public class UserService implements IUserService {
         }
         return response;
     }
+
+    @Override
+    public Response getMyInfo(String email) {
+        Response response = new Response();
+
+        try {
+            User user =  userRepository.findByEmail(email).orElseThrow(() -> new OurExeption("You Are Not Connected Yet"));
+            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
+            response.setStatusCode(200);
+            response.setMessage("Successfull");
+            response.setUser(userDTO);
+
+        }catch (OurExeption e){
+            response.setStatusCode(404);
+            response.setMessage(e.getMessage());
+
+        }catch (Exception e){
+            response.setStatusCode(500);
+            response.setMessage("Error Getting  User" + e.getMessage());
+        }
+        return response;
+    }
 }
+

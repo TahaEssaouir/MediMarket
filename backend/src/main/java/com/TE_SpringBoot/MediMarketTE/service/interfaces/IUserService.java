@@ -18,7 +18,7 @@ public interface IUserService {
 
   //  Response getUsersById(String userId);
 
-  //  Response getMyInfo(String email);
+    Response getMyInfo(String email);
 
     Response getUserCommandes(String userId);
 
