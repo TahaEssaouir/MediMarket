@@ -8,7 +8,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
-import com.TE_SpringBoot.MediMarketTE.dto.mapper.Utils;
+import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 
@@ -82,7 +82,7 @@ public class ProduitService implements IProduitService {
 
         try {
             Produit produit = produitRepository.findByName(name).orElseThrow(()-> new OurExeption("Produit not found"));
-            ProduitDTO produitDTO = Utils.mapProduitToProduitDTO(produit);
+            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
             response.setStatusCode(200);
             response.setMessage("Success");
             response.setProduit(produitDTO);
@@ -103,7 +103,7 @@ public class ProduitService implements IProduitService {
 
         try {
             List<Produit> produitList = produitRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
-            List<ProduitDTO> produitDTOList = Utils.mapProduitListToProduitListDTO(produitList);
+            List<ProduitDTO> produitDTOList = Mapper.mapProduitListToProduitListDTO(produitList);
             response.setStatusCode(200);
             response.setMessage("Success");
             response.setProduitList(produitDTOList);

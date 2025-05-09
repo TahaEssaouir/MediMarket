@@ -1,5 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.dto;
 
+import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
+import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,7 +12,7 @@ import lombok.Setter;
 public class LigneCommandeDTO {
 
     private Long id;
-    private ProduitDTO produit;
-    private CommandeDTO commande;
+    private Produit produit;
+    private Commande commande;
     private Integer  quantite;
 }

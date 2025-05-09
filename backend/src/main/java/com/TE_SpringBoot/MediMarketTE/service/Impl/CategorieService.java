@@ -4,7 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.Categorie;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.CategorieRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
-import com.TE_SpringBoot.MediMarketTE.dto.mapper.Utils;
+import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.ICategorieService;
 import lombok.AllArgsConstructor;
@@ -30,7 +30,7 @@ public class CategorieService implements ICategorieService {
             categorie.setNonCategorie(nonCategorie);
             categorie.setDescription(description);
             Categorie sevedCategorie =categorieRepository.save(categorie);
-            CategorieDTO categorieDTO = Utils.mapCategorieToCategorieDTO(sevedCategorie);
+            CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTO(sevedCategorie);
             response.setStatusCode(200);
             response.setMessage("successful");
             response.setCategorie(categorieDTO);
@@ -49,7 +49,7 @@ public class CategorieService implements ICategorieService {
 
         try {
             List<Categorie> categorieList = categorieRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
-            List<CategorieDTO> categorieDTOList = Utils.mapCategorieListToCategorieListDTO(categorieList);
+            List<CategorieDTO> categorieDTOList = Mapper.mapCategorieListToCategorieListDTO(categorieList);
             response.setStatusCode(200);
             response.setMessage("successful");
             response.setCategorieList(categorieDTOList);
@@ -93,7 +93,7 @@ public class CategorieService implements ICategorieService {
             if (description != null) categorie.setDescription(description);
 
             Categorie updatedCategorie =categorieRepository.save(categorie);
-            CategorieDTO categorieDTO = Utils.mapCategorieToCategorieDTO(updatedCategorie);
+            CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTO(updatedCategorie);
 
             response.setStatusCode(200);
             response.setMessage("successful");
@@ -116,7 +116,7 @@ public class CategorieService implements ICategorieService {
 
         try {
            Categorie categorie = categorieRepository.findById(Long.valueOf(categorieId)).orElseThrow(() -> new OurExeption("Categorie not found"));
-           CategorieDTO categorieDTO = Utils.mapCategorieToCategorieDTOPlusProduits(categorie);
+           CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTOPlusProduits(categorie);
            response.setStatusCode(200);
             response.setMessage("successful");
             response.setCategorie(categorieDTO);
@@ -138,7 +138,7 @@ public class CategorieService implements ICategorieService {
 
         try {
             List<Categorie> findByNom = categorieRepository.findByNom(nonCategorie);
-            List<CategorieDTO> categorieDTOList = Utils.mapCategorieListToCategorieListDTO(findByNom);
+            List<CategorieDTO> categorieDTOList = Mapper.mapCategorieListToCategorieListDTO(findByNom);
             response.setStatusCode(200);
             response.setMessage("successful");
             response.setCategorieList(categorieDTOList);

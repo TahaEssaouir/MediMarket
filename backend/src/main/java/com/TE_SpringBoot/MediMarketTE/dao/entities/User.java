@@ -1,6 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.dao.entities;
 
-//import com.TE_SpringBoot.MediMarketTE.enums.Role;
+import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -36,8 +36,8 @@ public class User implements UserDetails {
 
     //private String adresse;
 
-   // @Enumerated(EnumType.STRING)
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Produit> produits= new ArrayList<>();
@@ -51,8 +51,9 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role));
+        return List.of(new SimpleGrantedAuthority(role.name()));
     }
+
 
     @Override
     public String getUsername() {
@@ -78,8 +79,6 @@ public class User implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
-
-
 }
 
 

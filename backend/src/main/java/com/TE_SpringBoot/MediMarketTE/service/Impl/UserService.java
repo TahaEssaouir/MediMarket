@@ -5,11 +5,11 @@ import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.LoginRequest;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.mapper.Utils;
-//import com.TE_SpringBoot.MediMarketTE.enums.Role;
+import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
+import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
-import com.TE_SpringBoot.MediMarketTE.util.JWTUtils;
+import com.TE_SpringBoot.MediMarketTE.config.JWTService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,7 +26,7 @@ public class UserService implements IUserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
     @Autowired
-    private JWTUtils jwtUtils;
+    private JWTService jwtService;
     @Autowired
     private AuthenticationManager authenticationManager;
 
@@ -35,15 +35,28 @@ public class UserService implements IUserService {
     public Response register(User user) {
         Response response = new Response();
         try {
-            if (user.getRole() == null || user.getRole().isBlank()) {
-                user.setRole("USER");
+            if (user.getRole() == null) {
+                user.setRole(Role.USER);
+            } else {
+                // Vérifier que le rôle fourni est bien un des rôles valides
+                boolean roleValide = false;
+                for (Role r : Role.values()) {
+                    if (r == user.getRole()) {
+                        roleValide = true;
+                        break;
+                    }
+                }
+                if (!roleValide) {
+                    throw new OurExeption("Rôle non valide : " + user.getRole());
+                }
             }
+
             if (userRepository.existsByEmail(user.getEmail()) ) {
                 throw new OurExeption(user.getEmail() + " is already registered");
             }
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User saveUser = userRepository.save(user);
-            UserDTO userDTO = Utils.mapUserToUserDTO(saveUser);
+            UserDTO userDTO = Mapper.mapUserToUserDTO(saveUser);
             response.setStatusCode(200);
             response.setUser(userDTO);
 
@@ -66,10 +79,10 @@ public class UserService implements IUserService {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
             var user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new OurExeption("User not found"));
 
-            var token = jwtUtils.generateToken(user);
+            var token = jwtService.generateToken(user);
             response.setStatusCode(200);
             response.setToken(token);
-            response.setRole(user.getRole());
+            response.setRole(user.getRole().name());
             response.setExpirationTime("7 Days");
             response.setMessage("Successfully logged in");
 
@@ -92,7 +105,7 @@ public class UserService implements IUserService {
 
         try {
             List<User> userList = userRepository.findAll();
-            List<UserDTO> userDTOList = Utils.mapUserListToUserListDTO(userList);
+            List<UserDTO> userDTOList = Mapper.mapUserListToUserListDTO(userList);
             response.setStatusCode(200);
             response.setMessage("Successfully retrieved all users");
             response.setUserList(userDTOList);
@@ -110,7 +123,7 @@ public class UserService implements IUserService {
 
         try {
             User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-            UserDTO userDTO = Utils.mapUserToUserDTOPlusUserProduitsAndCategorie(user);
+            UserDTO userDTO = Mapper.mapUserToUserDTOPlusUserProduitsAndCategorie(user);
             response.setStatusCode(200);
             response.setMessage("Successfull");
             response.setUser(userDTO);
@@ -153,7 +166,7 @@ public class UserService implements IUserService {
 //
 //        try {
 //            User user =  userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-//            UserDTO userDTO = Utils.mapUserToUserDTO(user);
+//            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
 //            response.setStatusCode(200);
 //            response.setMessage("Successfull");
 //            response.setUser(userDTO);
@@ -175,7 +188,7 @@ public class UserService implements IUserService {
 //
 //        try {
 //            User user =  userRepository.findByEmail(email).orElseThrow(() -> new OurExeption("User not found"));
-//            UserDTO userDTO = Utils.mapUserToUserDTO(user);
+//            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
 //            response.setStatusCode(200);
 //            response.setMessage("Successfull");
 //            response.setUser(userDTO);
@@ -197,7 +210,7 @@ public class UserService implements IUserService {
 
         try {
             User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-            UserDTO userDTO = Utils.mapUserToUserDTOPlusCommandes(user);
+            UserDTO userDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
             response.setStatusCode(200);
             response.setMessage("successful");
             response.setUser(userDTO);
@@ -224,7 +237,7 @@ public class UserService implements IUserService {
             if (phone != null) user.setPhone(phone);
 
             User updateUser =userRepository.save(user);
-            UserDTO userDTO = Utils.mapUserToUserDTO(updateUser);
+            UserDTO userDTO = Mapper.mapUserToUserDTO(updateUser);
 
             response.setStatusCode(200);
             response.setMessage("successful");

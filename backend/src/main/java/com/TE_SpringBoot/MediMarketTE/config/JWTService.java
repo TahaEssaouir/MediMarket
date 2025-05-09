@@ -1,8 +1,7 @@
-package com.TE_SpringBoot.MediMarketTE.util;
+package com.TE_SpringBoot.MediMarketTE.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -14,14 +13,14 @@ import java.util.Date;
 import java.util.function.Function;
 
 @Component
-public class JWTUtils {
+public class JWTService {
 
-    private static final long EXPIRATION_TIME = 100 * 60 * 24 * 7; //for 7 days
+    private static final long EXPIRATION_TIME = 1000 * 60 * 24 * 7; //for 7 days
 
     private final SecretKey Key;
 
   //  @Autowired
-    public JWTUtils() {
+    public JWTService() {
         String SecretString = "3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b";
         byte[] keyBytes = Base64.getDecoder().decode(SecretString.getBytes(StandardCharsets.UTF_8));
         this.Key = new SecretKeySpec(keyBytes, "HmacSHA256");

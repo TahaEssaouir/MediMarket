@@ -10,7 +10,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class Utils {
+public class Mapper {
 
     public static UserDTO mapUserToUserDTO(User user) {
         UserDTO userDTO = new UserDTO();
@@ -73,7 +73,7 @@ public class Utils {
         CategorieDTO categorieDTO = mapCategorieToCategorieDTO(categorie);
 
         if (categorie.getProduits() != null) {
-            categorieDTO.setProduits(categorie.getProduits().stream().map(Utils::mapProduitToProduitDTO).collect(Collectors.toList()));
+            categorieDTO.setProduits(categorie.getProduits().stream().map(Mapper::mapProduitToProduitDTO).collect(Collectors.toList()));
         }
         return categorieDTO;
     }
@@ -89,7 +89,7 @@ public class Utils {
         userDTO.setRole(user.getRole());
 
         if (user.getCommandes() != null) {
-            userDTO.setCommande(user.getCommandes().stream().map(Utils::mapCommandeToCommandeDTO).collect(Collectors.toList()));
+            userDTO.setCommande(user.getCommandes().stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList()));
         }
         return userDTO;
     }
@@ -122,7 +122,7 @@ public class Utils {
         produitDTO.setIconPath(produit.getIconPath());
         produitDTO.setIcon(produit.getIcon());
         if (mapUser){
-            produitDTO.setUser(Utils.mapUserToUserDTO(produit.getUser()));
+            produitDTO.setUser(Mapper.mapUserToUserDTO(produit.getUser()));
         }
         if (produit.getCategorie() != null){
             CategorieDTO categorieDTO = new CategorieDTO();
@@ -139,22 +139,22 @@ public class Utils {
 
     //List ou getAll---
     public static List<UserDTO> mapUserListToUserListDTO(List<User> userList) {
-        return userList.stream().map(Utils::mapUserToUserDTO).collect(Collectors.toList());
+        return userList.stream().map(Mapper::mapUserToUserDTO).collect(Collectors.toList());
     }
 
     public static List<CategorieDTO> mapCategorieListToCategorieListDTO(List<Categorie> categorieList) {
-        return categorieList.stream().map(Utils::mapCategorieToCategorieDTO).collect(Collectors.toList());
+        return categorieList.stream().map(Mapper::mapCategorieToCategorieDTO).collect(Collectors.toList());
     }
 
     public static List<ProduitDTO> mapProduitListToProduitListDTO(List<Produit> produitList) {
-        return produitList.stream().map(Utils::mapProduitToProduitDTO).collect(Collectors.toList());
+        return produitList.stream().map(Mapper::mapProduitToProduitDTO).collect(Collectors.toList());
     }
 
     public static List<CommandeDTO> mapCommandeListToCommandeListDTO(List<Commande> commandeList) {
-        return commandeList.stream().map(Utils::mapCommandeToCommandeDTO).collect(Collectors.toList());
+        return commandeList.stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList());
     }
 
     public static List<LigneCommandeDTO> mapLigneCommandeListToLigneCommandeListDTO(List<LigneCommande> ligneCommandesList) {
-        return ligneCommandesList.stream().map(Utils::mapLigneCommandeToLigneCommandeDTO).collect(Collectors.toList());
+        return ligneCommandesList.stream().map(Mapper::mapLigneCommandeToLigneCommandeDTO).collect(Collectors.toList());
     }
 }

@@ -1,7 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.config;
 
 import com.TE_SpringBoot.MediMarketTE.service.CustomUserDetailsService;
-import com.TE_SpringBoot.MediMarketTE.util.JWTUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +20,7 @@ import java.io.IOException;
 public class JWTAuthFilter extends OncePerRequestFilter {
 
     @Autowired
-    private JWTUtils jwtUtils;
+    private JWTService jwtService;
     @Autowired
     private CustomUserDetailsService customUserDetailsService;
 
@@ -38,11 +37,11 @@ public class JWTAuthFilter extends OncePerRequestFilter {
    }
 
         jwtToken = authHeader.substring(7);
-        userEmail= jwtUtils.extractUsername(jwtToken);
+        userEmail= jwtService.extractUsername(jwtToken);
 
         if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null){
             UserDetails userDetails = customUserDetailsService.loadUserByUsername(userEmail);
-            if (jwtUtils.isTokenValid(jwtToken, userDetails)) {
+            if (jwtService.isTokenValid(jwtToken, userDetails)) {
                 SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
                 UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
                       userDetails, null, userDetails.getAuthorities());

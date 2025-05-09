@@ -25,8 +25,7 @@ public class Commande {
     @JoinColumn(name = "userId")  // Référence l'id de l'user
     private User user;
 
-    @OneToMany(mappedBy = "commande", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
-    private List<LigneCommande> ligneCommandes=new ArrayList<>();
-
+//    @OneToMany(mappedBy = "commande", fetch = FetchType.LAZY,cascade = CascadeType.ALL)
+//    private List<LigneCommande> ligneCommandes=new ArrayList<>();
 
 }

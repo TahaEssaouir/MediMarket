@@ -23,5 +23,5 @@ public class CommandeDTO {
     private String adresseLivraison;
     private Double montantTotal;
     private UserDTO user;
-    private List<LigneCommande> ligneCommandes=new ArrayList<>();
+//    private List<LigneCommande> ligneCommandes=new ArrayList<>();
 }

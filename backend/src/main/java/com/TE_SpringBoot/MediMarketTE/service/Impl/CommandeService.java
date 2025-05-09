@@ -2,14 +2,12 @@ package com.TE_SpringBoot.MediMarketTE.service.Impl;
 
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
-import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.CommandeRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
-import com.TE_SpringBoot.MediMarketTE.dto.mapper.Utils;
+import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.ICommandeService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,7 +53,7 @@ public class CommandeService implements ICommandeService {
 
         try {
             Commande commande = commandeRepository.findByNomCommande(nomCommande).orElseThrow(()-> new OurExeption("Commande not found"));
-            CommandeDTO commandeDTO = Utils.mapCommandeToCommandeDTO(commande);
+            CommandeDTO commandeDTO = Mapper.mapCommandeToCommandeDTO(commande);
             response.setStatusCode(200);
             response.setMessage("Success");
             response.setCommande(commandeDTO);
@@ -99,7 +97,7 @@ public class CommandeService implements ICommandeService {
 
         try {
             List<Commande> commandeList = commandeRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
-            List<CommandeDTO> commandeDTOList = Utils.mapCommandeListToCommandeListDTO(commandeList);
+            List<CommandeDTO> commandeDTOList = Mapper.mapCommandeListToCommandeListDTO(commandeList);
             response.setStatusCode(200);
             response.setMessage("Success");
             response.setCommandeList(commandeDTOList);

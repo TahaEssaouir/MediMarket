@@ -1,9 +1,8 @@
 package com.TE_SpringBoot.MediMarketTE.dto.auth;
 
-//import com.TE_SpringBoot.MediMarketTE.dao.entities.Avis;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
-//import com.TE_SpringBoot.MediMarketTE.enums.Role;
+import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.Setter;
@@ -19,7 +18,7 @@ public class UserDTO {
     private String fullName;
     private String email;
     private String phone;
-    private String role;
+    private Role role;
     private List<ProduitDTO> produits= new ArrayList<>();
     private List<CommandeDTO> commande= new ArrayList<>();
    // private List<Avis> avis= new ArrayList<>();
