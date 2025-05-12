@@ -1,27 +1,28 @@
 package com.TE_SpringBoot.MediMarketTE.service.interfaces;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.LoginRequest;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response;
 
 public interface IUserService {
 
-    Response register(User user);
+    Response1 register(User user);
 
-    Response login(LoginRequest loginRequest);
+    Response1 login(LoginRequest loginRequest);
 
-    Response getAllUsers();
+    Response1 getAllUsers();
 
-    Response getUsersProduits(String userId);
+    Response1 getUsersProduits(String userId);
 
-    Response deleteUser(String userId);
+    Response1 deleteUser(String userId);
 
-  //  Response getUsersById(String userId);
+    Response1 getUsersById(String userId);
 
-    Response getMyInfo(String email);
+    Response1 getMyInfo(String email);
 
-    Response getUserCommandes(String userId);
+    Response1 getUserCommandes(String userId);
 
-    Response updateUser(Long userId, String fullName, String email, String phone);
+    Response1 updateUser(Long userId, String fullName, String email, String phone);
 
 }

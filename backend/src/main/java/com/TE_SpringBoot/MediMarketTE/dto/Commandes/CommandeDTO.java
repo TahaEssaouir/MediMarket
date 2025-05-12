@@ -1,15 +1,11 @@
-package com.TE_SpringBoot.MediMarketTE.dto;
+package com.TE_SpringBoot.MediMarketTE.dto.Commandes;
 
-import com.TE_SpringBoot.MediMarketTE.dao.entities.LigneCommande;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-
 
 @Getter
 @Setter

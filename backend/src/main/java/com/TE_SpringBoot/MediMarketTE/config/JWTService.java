@@ -2,6 +2,7 @@ package com.TE_SpringBoot.MediMarketTE.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import lombok.Getter;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -11,12 +12,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Date;
 import java.util.function.Function;
-
 @Component
+@Getter
 public class JWTService {
 
-    private static final long EXPIRATION_TIME = 1000 * 60 * 24 * 7; //for 7 days
-
+    private static final long EXPIRATION_TIME = 1000 * 60 * 24 * 7 * 60 + 1000*60*60 ;   //for 7 days
+    private Date expirationDate= new Date(System.currentTimeMillis() + EXPIRATION_TIME);
     private final SecretKey Key;
 
   //  @Autowired
@@ -30,7 +31,7 @@ public class JWTService {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date(System.currentTimeMillis()))
-                .expiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
+                .expiration(expirationDate)
                 .signWith(Key)
                 .compact();
     }

@@ -2,10 +2,13 @@ package com.TE_SpringBoot.MediMarketTE.service.Impl;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.LoginRequest;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
+import com.TE_SpringBoot.MediMarketTE.dto.auth.*;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
@@ -32,8 +35,8 @@ public class UserService implements IUserService {
 
 
     @Override
-    public Response register(User user) {
-        Response response = new Response();
+    public Response1 register(User user) {
+        Response1 response = new Response1();
         try {
             if (user.getRole() == null) {
                 user.setRole(Role.USER);
@@ -56,224 +59,121 @@ public class UserService implements IUserService {
             }
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             User saveUser = userRepository.save(user);
-            UserDTO userDTO = Mapper.mapUserToUserDTO(saveUser);
-            response.setStatusCode(200);
-            response.setUser(userDTO);
+            RegisterUserDto registerUserDto = Mapper.mapRegisterUserDtoToRegisterUserDto(saveUser);
+            response.setRegisterUserDto(registerUserDto);
 
         }catch (OurExeption e){
-            response.setStatusCode(400);
             response.setMessage(e.getMessage());
 
         } catch (Exception e){
-            response.setStatusCode(500);
             response.setMessage("Error Registration" + e.getMessage());
         }
         return response;
     }
 
     @Override
-    public Response login(LoginRequest loginRequest) {
-        Response response = new Response();
+    public Response1 login(LoginRequest loginRequest) {
+        Response1 response = new Response1();
 
-        try {
+
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
             var user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new OurExeption("User not found"));
 
             var token = jwtService.generateToken(user);
-            response.setStatusCode(200);
             response.setToken(token);
-            response.setRole(user.getRole().name());
-            response.setExpirationTime("7 Days");
+            //response.setRole(user.getRole().name());
+            response.setExpirationDate(jwtService.getExpirationDate());
             response.setMessage("Successfully logged in");
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
 
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Registration" + e.getMessage());
-        }
         return response;
     }
 
 
-
     @Override
-    public Response getAllUsers() {
-        Response response = new Response();
+    public Response1 getAllUsers() {
+        Response1 response = new Response1();
 
-        try {
             List<User> userList = userRepository.findAll();
-            List<UserDTO> userDTOList = Mapper.mapUserListToUserListDTO(userList);
-            response.setStatusCode(200);
-            response.setMessage("Successfully retrieved all users");
-            response.setUserList(userDTOList);
+            List<UserGetDTO> userDTOList = Mapper.mapUserListToUserListDTO(userList);
+            response.setUserGetList(userDTOList);
 
-        }catch (OurExeption e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting All Users" + e.getMessage());
-        }
         return response;
     }
 
+
     @Override
-    public Response getUsersProduits(String userId) {
-        Response response = new Response();
+    public Response1 getMyInfo(String email) {
+        Response1 response1 = new Response1();
 
-        try {
-            User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-            UserDTO userDTO = Mapper.mapUserToUserDTOPlusUserProduitsAndCategorie(user);
-            response.setStatusCode(200);
-            response.setMessage("Successfull");
-            response.setUser(userDTO);
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting All Users" + e.getMessage());
-        }
-        return response;
+        User user =  userRepository.findByEmail(email).orElseThrow(() -> new OurExeption("You Are Not Connected Yet"));
+        UserGetDTO userGetDTO = Mapper.mapUserGetToUserGetDTO(user);
+        response1.setUserGetDTO(userGetDTO);
+        return response1;
     }
 
     @Override
-    public Response deleteUser(String userId) {
-        Response response = new Response();
+    public Response1 getUsersById(String userId) {
+        Response1 response = new Response1();
 
-        try {
+        User user =  userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
+        UserGetDTO userGetDTO = Mapper.mapUserGetToUserGetDTO(user);
+        response.setUserGetDTO(userGetDTO);
+
+        return response;
+    }
+
+
+    @Override
+    public Response1 deleteUser(String userId) {
+        Response1 response = new Response1();
+
             userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
             userRepository.deleteById(Long.valueOf(userId));
-            response.setStatusCode(200);
             response.setMessage("Successfull");
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting All Users" + e.getMessage());
-        }
         return response;
     }
 
-//    @Override
-//    public Response getUsersById(String userId) {
-//        Response response = new Response();
-//
-//        try {
-//            User user =  userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-//            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
-//            response.setStatusCode(200);
-//            response.setMessage("Successfull");
-//            response.setUser(userDTO);
-//
-//        }catch (OurExeption e){
-//            response.setStatusCode(404);
-//            response.setMessage(e.getMessage());
-//
-//        }catch (Exception e){
-//            response.setStatusCode(500);
-//            response.setMessage("Error Getting All Users" + e.getMessage());
-//        }
-//        return response;
-//    }
-//
-//    @Override
-//    public Response getMyInfo(String email) {
-//        Response response = new Response();
-//
-//        try {
-//            User user =  userRepository.findByEmail(email).orElseThrow(() -> new OurExeption("User not found"));
-//            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
-//            response.setStatusCode(200);
-//            response.setMessage("Successfull");
-//            response.setUser(userDTO);
-//
-//        }catch (OurExeption e){
-//            response.setStatusCode(404);
-//            response.setMessage(e.getMessage());
-//
-//        }catch (Exception e){
-//            response.setStatusCode(500);
-//            response.setMessage("Error Getting  User" + e.getMessage());
-//        }
-//        return response;
-//    }
+    @Override
+    public Response1 getUsersProduits(String userId) {
+        Response1 response = new Response1();
+
+        User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
+        UserProduitDTO userProduitDTO = Mapper.mapUserToUserDTOPlusUserProduitsAndCategorie(user);
+        // response.setMessage("Successfull");
+        response.setUserProduitDto(userProduitDTO);
+
+        return response;
+    }
 
     @Override
-    public Response getUserCommandes(String userId) {
-        Response response = new Response();
+    public Response1 getUserCommandes(String userId) {
+        Response1 response = new Response1();
 
-        try {
             User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-            UserDTO userDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
-            response.setStatusCode(200);
-            response.setMessage("successful");
-            response.setUser(userDTO);
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }
-        catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error adding Categorie" + e.getMessage());
-        }
+        UserCommandeDTO userCommandeDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
+            response.setUserCommandeDTO(userCommandeDTO );
         return response;
     }
 
     @Override
-    public Response updateUser(Long userId, String fullName, String email, String phone) {
-        Response response = new Response();
+    public Response1 updateUser(Long userId, String fullName, String email, String phone) {
+        Response1 response = new Response1();
 
-        try {
             User user =  userRepository.findById(userId).orElseThrow(() -> new OurExeption("User not found"));
             if (fullName != null) user.setFullName(fullName);
             if (email != null) user.setEmail(email);
             if (phone != null) user.setPhone(phone);
 
             User updateUser =userRepository.save(user);
-            UserDTO userDTO = Mapper.mapUserToUserDTO(updateUser);
+        UserGetDTO userDTO = Mapper.mapUserGetToUserGetDTO(updateUser);
 
-            response.setStatusCode(200);
-            response.setMessage("successful");
-            response.setUser(userDTO);
+            //response.setMessage("successful");
+            response.setUserGetDTO(userDTO);
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }
-        catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error adding Categorie" + e.getMessage());
-        }
         return response;
     }
 
-    @Override
-    public Response getMyInfo(String email) {
-        Response response = new Response();
 
-        try {
-            User user =  userRepository.findByEmail(email).orElseThrow(() -> new OurExeption("You Are Not Connected Yet"));
-            UserDTO userDTO = Mapper.mapUserToUserDTO(user);
-            response.setStatusCode(200);
-            response.setMessage("Successfull");
-            response.setUser(userDTO);
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting  User" + e.getMessage());
-        }
-        return response;
-    }
 }
 

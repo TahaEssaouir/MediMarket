@@ -1,17 +1,18 @@
 package com.TE_SpringBoot.MediMarketTE.service.interfaces;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 
 public interface ICommandeService {
 
 
-    Response saveCommande(Long userId, Commande commandeRequest);
+    Response1 saveCommande(Long userId, Commande commande);
 
-    Response findByNomCommande(String nomCommande);
+   // Response1 findByNomCommande(String nomCommande);
 
-    Response deleteCommande(Long commandeId);
+    Response1 deleteCommande(Long commandeId);
 
-    Response getAllCommandes();
+    Response1 getAllCommandes();
 
 }

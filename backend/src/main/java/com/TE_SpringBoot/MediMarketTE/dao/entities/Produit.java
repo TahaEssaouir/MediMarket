@@ -1,7 +1,5 @@
 package com.TE_SpringBoot.MediMarketTE.dao.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.*;
 

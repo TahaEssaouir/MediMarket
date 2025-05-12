@@ -1,7 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.service.interfaces;
 
-import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
+
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -9,13 +9,13 @@ import java.math.BigDecimal;
 
 public interface IProduitService {
 
-    Response saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon);
+    Response1 saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException;
 
-    Response findByName(String name);
+   // Response1 findByName(String name);
 
-    Response getAllProduits();
+    Response1 getAllProduits();
 
-    Response deleteProduit(Long produitId);
+    Response1 deleteProduit(Long produitId);
 }
 
 

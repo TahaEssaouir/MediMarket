@@ -1,6 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.dto;
 
-import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
@@ -19,9 +19,12 @@ public class ProduitDTO {
     private Integer  quantite;
     @JsonIgnore
     private byte[] iconData;
+    @JsonIgnore
     private String iconPath;
+    @JsonIgnore
     private String icon;
-    private UserDTO user;
+    private UserProduitDTO userProduit;
+   // private UserDTO user;
     private CategorieDTO categorie;
 
 }

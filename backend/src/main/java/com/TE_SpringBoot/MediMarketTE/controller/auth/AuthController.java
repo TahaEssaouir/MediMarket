@@ -1,8 +1,8 @@
-package com.TE_SpringBoot.MediMarketTE.web.auth;
+package com.TE_SpringBoot.MediMarketTE.controller.auth;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.LoginRequest;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,15 +17,15 @@ public class AuthController {
     private IUserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<Response> register(@RequestBody User user) {
-        Response response = userService.register(user);
-        return ResponseEntity.status(response.getStatusCode()).body(response);
+    public ResponseEntity<Response1> register(@RequestBody User user) {
+        Response1 response = userService.register(user);
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Response> login(@RequestBody LoginRequest loginRequest) {
-        Response response = userService.login(loginRequest);
-        return ResponseEntity.status(response.getStatusCode()).body(response);
+    public ResponseEntity<Response1> login(@RequestBody LoginRequest loginRequest) {
+        Response1 response = userService.login(loginRequest);
+        return ResponseEntity.ok(response);
     }
 
 }

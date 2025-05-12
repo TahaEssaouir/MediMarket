@@ -7,11 +7,13 @@ import com.TE_SpringBoot.MediMarketTE.dao.repository.CategorieRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,7 @@ import java.nio.file.Paths;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class ProduitService implements IProduitService {
 
     @Autowired
@@ -39,10 +42,9 @@ public class ProduitService implements IProduitService {
     private static final String imageUrl = "http://localhost:9099/api/produits/upload/image";
 
     @Override
-    public Response saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) {
-          Response response = new Response();
+    public Response1 saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException {
+        Response1 response = new Response1();
 
-        try {
             ensureUploadDirectoryExists();
             Categorie categorie = categorieRepository.findById(categorieId).orElseThrow(()-> new OurExeption("Categorie not found"));
             User user = userRepository.findById(userId).orElseThrow(()-> new OurExeption("User not found"));
@@ -52,91 +54,55 @@ public class ProduitService implements IProduitService {
             produit.setDescription(description);
             produit.setQuantite(quantite);
             produit.setPrix(prix);
-            
-            produit.setCategorie(categorie);
-            produit.setUser(user);
 
             String uniqueFileName = saveFileToDisk(icon,name.trim());
             produit.setIconData(icon.getBytes());
             produit.setIcon(imageUrl+'/'+name);
             produit.setIconPath(UPLOAD_DIR+'/'+name);
 
-            produitRepository.save(produit);
-            response.setStatusCode(200);
-            response.setMessage("Success");
+            produit.setCategorie(categorie);
+            produit.setUser(user);
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Saving a Produit : " + e.getMessage());
-        }
-        return response;
-    }
-
-
-    @Override
-    public Response findByName(String name) {
-        Response response = new Response();
-
-        try {
-            Produit produit = produitRepository.findByName(name).orElseThrow(()-> new OurExeption("Produit not found"));
-            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
-            response.setStatusCode(200);
-            response.setMessage("Success");
+            Produit savedProduit = produitRepository.save(produit);
+            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(savedProduit);
             response.setProduit(produitDTO);
+           // produitRepository.save(produit);
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Finding a Produit : " + e.getMessage());
-        }
         return response;
     }
 
-    @Override
-    public Response getAllProduits() {
-        Response response = new Response();
 
-        try {
+//    @Override
+//    public Response1 findByName(String name) {
+//        Response1 response = new Response1();
+//
+//            Produit produit = produitRepository.findByName(name).orElseThrow(()-> new OurExeption("Produit not found"));
+//            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
+//            response.setProduit(produitDTO);
+//
+//        return response;
+//    }
+
+    @Override
+    public Response1 getAllProduits() {
+        Response1 response = new Response1();
+
             List<Produit> produitList = produitRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
             List<ProduitDTO> produitDTOList = Mapper.mapProduitListToProduitListDTO(produitList);
-            response.setStatusCode(200);
-            response.setMessage("Success");
             response.setProduitList(produitDTOList);
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting all Produits : " + e.getMessage());
-        }
         return response;
     }
 
     @Override
-    public Response deleteProduit(Long produitId) {
-        Response response = new Response();
+    public Response1 deleteProduit(Long produitId) {
+        Response1 response = new Response1();
 
-        try {
             produitRepository.findById(produitId).orElseThrow(()-> new OurExeption("Produit Does not Exist"));
             produitRepository.deleteById(produitId);
 
-            response.setStatusCode(200);
-            response.setMessage("Success");
+            response.setMessage("Produit Deleted Successful");
 
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Deleting a Produit : " + e.getMessage());
-        }
         return response;
     }
 

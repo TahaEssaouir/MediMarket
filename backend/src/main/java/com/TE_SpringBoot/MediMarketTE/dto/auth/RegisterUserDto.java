@@ -9,8 +9,9 @@ import lombok.*;
 @Setter
 public class RegisterUserDto {
 
+    private Long id;
     private String email;
-    private String password;
+   // private String password;
     private String fullName;
     private String phone;
     private Role role;

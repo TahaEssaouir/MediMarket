@@ -5,11 +5,12 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.CommandeRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
-import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.Response;
+import com.TE_SpringBoot.MediMarketTE.dto.Commandes.CommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.ICommandeService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class CommandeService implements ICommandeService {
 
     @Autowired
@@ -24,91 +26,59 @@ public class CommandeService implements ICommandeService {
     @Autowired
     private CommandeRepository commandeRepository;
 
-
     @Override
-    public Response saveCommande(Long userId, Commande commandeRequest) {
-        Response response = new Response();
+    public Response1 saveCommande(Long userId, Commande commandeRequest) {
+        Response1 response = new Response1();
 
-        try {
-            User user = userRepository.findById(userId).orElseThrow(()-> new OurExeption("User not found"));
+        User user = userRepository.findById(userId).orElseThrow(()-> new OurExeption("User not found"));
 
-            commandeRequest.setUser(user);
-            commandeRepository.save(commandeRequest);
-            response.setStatusCode(200);
-            response.setMessage("Success");
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Saving a Commande : " + e.getMessage());
-        }
+        commandeRequest.setUser(user);
+        Commande savedCommande = commandeRepository.save(commandeRequest);
+        CommandeDTO commandeDTO = Mapper.mapCommandeToCommandeDTO(savedCommande);
+        response.setCommande(commandeDTO);
         return response;
     }
 
-    @Override
-    public Response findByNomCommande(String nomCommande) {
-        Response response = new Response();
-
-        try {
-            Commande commande = commandeRepository.findByNomCommande(nomCommande).orElseThrow(()-> new OurExeption("Commande not found"));
-            CommandeDTO commandeDTO = Mapper.mapCommandeToCommandeDTO(commande);
-            response.setStatusCode(200);
-            response.setMessage("Success");
-            response.setCommande(commandeDTO);
-
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Finding a Produit : " + e.getMessage());
-        }
-        return response;
-    }
+//    @Override
+//    public Response1 findByNomCommande(String nomCommande) {
+//        Response1 response = new Response1();
+//
+//            Commande commande = commandeRepository.findByNomCommande(nomCommande).orElseThrow(()-> new OurExeption("Commande not found"));
+//            CommandeDTO commandeDTO = Mapper.mapCommandeToCommandeDTO(commande);
+//            response.setCommande(commandeDTO);
+//
+//        return response;
+//    }
 
 
     @Override
-    public Response deleteCommande(Long commandeId) {
-        Response response = new Response();
+    public Response1 deleteCommande(Long commandeId) {
+        Response1 response = new Response1();
 
         try {
             commandeRepository.findById(commandeId).orElseThrow(()-> new OurExeption("Commande Does not Exist"));
             commandeRepository.deleteById(commandeId);
-
-            response.setStatusCode(200);
-            response.setMessage("Success");
-
+            response.setMessage("Commande Deleted Successful");
 
         }catch (OurExeption e){
-            response.setStatusCode(404);
             response.setMessage(e.getMessage());
+
         }catch (Exception e){
-            response.setStatusCode(500);
             response.setMessage("Error Deleting a Commande : " + e.getMessage());
         }
         return response;
     }
 
     @Override
-    public Response getAllCommandes() {
-        Response response = new Response();
+    public Response1 getAllCommandes() {
+        Response1 response = new Response1();
 
-        try {
+
             List<Commande> commandeList = commandeRepository.findAll(Sort.by(Sort.Direction.DESC, "id"));
             List<CommandeDTO> commandeDTOList = Mapper.mapCommandeListToCommandeListDTO(commandeList);
-            response.setStatusCode(200);
-            response.setMessage("Success");
             response.setCommandeList(commandeDTOList);
 
-        }catch (OurExeption e){
-            response.setStatusCode(404);
-            response.setMessage(e.getMessage());
-        }catch (Exception e){
-            response.setStatusCode(500);
-            response.setMessage("Error Getting all Commandes : " + e.getMessage());
-        }
-        return response;
+         return response;
     }
+
 }

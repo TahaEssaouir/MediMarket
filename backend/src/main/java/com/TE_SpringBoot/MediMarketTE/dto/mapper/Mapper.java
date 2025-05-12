@@ -2,10 +2,14 @@ package com.TE_SpringBoot.MediMarketTE.dto.mapper;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.*;
 import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Commandes.CommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.LigneCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.auth.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.auth.RegisterUserDto;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,6 +25,38 @@ public class Mapper {
         userDTO.setPhone(user.getPhone());
         userDTO.setRole(user.getRole());
         return userDTO;
+    }
+
+    public static RegisterUserDto mapRegisterUserDtoToRegisterUserDto(User user) {
+        RegisterUserDto registerUserDto = new RegisterUserDto();
+
+        registerUserDto.setId(user.getId());
+        registerUserDto.setFullName(user.getFullName());
+        registerUserDto.setEmail(user.getEmail());
+        registerUserDto.setPhone(user.getPhone());
+        registerUserDto.setRole(user.getRole());
+        return registerUserDto;
+    }
+
+    public static UserGetDTO mapUserGetToUserGetDTO(User user) {
+        UserGetDTO userGetDTO = new UserGetDTO();
+
+        userGetDTO.setId(user.getId());
+        userGetDTO.setFullName(user.getFullName());
+        userGetDTO.setEmail(user.getEmail());
+        userGetDTO.setPhone(user.getPhone());
+        return userGetDTO;
+    }
+
+    public static UserProduitDTO mapUserProduitToUserProduitDTO(User user) {
+        UserProduitDTO userProduitDTO = new UserProduitDTO();
+
+       // userProduitDTO.setId(user.getId());
+        userProduitDTO.setFullName(user.getFullName());
+        userProduitDTO.setEmail(user.getEmail());
+        userProduitDTO.setPhone(user.getPhone());
+        //userProduitDTO.setRole(user.getRole());
+        return userProduitDTO;
     }
 
     public static CategorieDTO mapCategorieToCategorieDTO(Categorie categorie) {
@@ -79,14 +115,23 @@ public class Mapper {
     }
 
     //Get User-by-Commandes-------------------------
-    public static UserDTO mapUserToUserDTOPlusCommandes(User user) {
-        UserDTO userDTO = new UserDTO();
+    public static UserCommandeDTO mapUserCommandeToUserCommandeDTO(User user) {
+        UserCommandeDTO userDTO = new UserCommandeDTO();
+
+        userDTO.setId(user.getId());
+        userDTO.setFullName(user.getFullName());
+        userDTO.setEmail(user.getEmail());
+        userDTO.setPhone(user.getPhone());
+        return userDTO;
+    }
+
+    public static UserCommandeDTO mapUserToUserDTOPlusCommandes(User user) {
+        UserCommandeDTO userDTO = new UserCommandeDTO();
 
         userDTO.setId(user.getId());
         userDTO.setFullName(user.getUsername());
         userDTO.setEmail(user.getEmail());
         userDTO.setPhone(user.getPhone());
-        userDTO.setRole(user.getRole());
 
         if (user.getCommandes() != null) {
             userDTO.setCommande(user.getCommandes().stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList()));
@@ -95,19 +140,19 @@ public class Mapper {
     }
 
     //-------------get-user-Produits and Catégorie-----------------------------------
-    public static UserDTO mapUserToUserDTOPlusUserProduitsAndCategorie(User user) {
-        UserDTO userDTO = new UserDTO();
+    public static UserProduitDTO mapUserToUserDTOPlusUserProduitsAndCategorie(User user) {
+        UserProduitDTO userProduitDTO = new UserProduitDTO();
 
-        userDTO.setId(user.getId());
-        userDTO.setFullName(user.getUsername());
-        userDTO.setEmail(user.getEmail());
-        userDTO.setPhone(user.getPhone());
-        userDTO.setRole(user.getRole());
+      //  userProduitDTO.setId(user.getId());
+        userProduitDTO.setFullName(user.getFullName());
+        userProduitDTO.setEmail(user.getEmail());
+        userProduitDTO.setPhone(user.getPhone());
+       // userProduitDTO.setRole(user.getRole());
 
         if (!user.getProduits().isEmpty()){
-            userDTO.setProduits(user.getProduits().stream().map(produit -> mapProduitToProduitDTOPlusCategories(produit,false)).collect(Collectors.toList()));
+            userProduitDTO.setProduits(user.getProduits().stream().map(produit -> mapProduitToProduitDTOPlusCategories(produit,false)).collect(Collectors.toList()));
         }
-        return userDTO;
+        return userProduitDTO;
     }
 
     public static ProduitDTO mapProduitToProduitDTOPlusCategories(Produit produit, boolean mapUser){
@@ -122,14 +167,14 @@ public class Mapper {
         produitDTO.setIconPath(produit.getIconPath());
         produitDTO.setIcon(produit.getIcon());
         if (mapUser){
-            produitDTO.setUser(Mapper.mapUserToUserDTO(produit.getUser()));
+            produitDTO.setUserProduit(Mapper.mapUserProduitToUserProduitDTO(produit.getUser()));
         }
         if (produit.getCategorie() != null){
             CategorieDTO categorieDTO = new CategorieDTO();
 
-            categorieDTO.setId(produit.getCategorie().getId());
+          //  categorieDTO.setId(produit.getCategorie().getId());
             categorieDTO.setNonCategorie(produit.getCategorie().getNonCategorie());
-            categorieDTO.setDescription(produit.getCategorie().getDescription());
+          //  categorieDTO.setDescription(produit.getCategorie().getDescription());
             produitDTO.setCategorie(categorieDTO);
         }
         return produitDTO;
@@ -138,9 +183,10 @@ public class Mapper {
 
 
     //List ou getAll---
-    public static List<UserDTO> mapUserListToUserListDTO(List<User> userList) {
-        return userList.stream().map(Mapper::mapUserToUserDTO).collect(Collectors.toList());
+    public static List<UserGetDTO> mapUserListToUserListDTO(List<User> userList) {
+        return userList.stream().map(Mapper::mapUserGetToUserGetDTO).collect(Collectors.toList());
     }
+
 
     public static List<CategorieDTO> mapCategorieListToCategorieListDTO(List<Categorie> categorieList) {
         return categorieList.stream().map(Mapper::mapCategorieToCategorieDTO).collect(Collectors.toList());
