@@ -20,5 +20,6 @@ public class UserProduitDTO {
     private String phone;
    // private Role role;
     private List<ProduitDTO> produits= new ArrayList<>();
-    private UserDTO userDTO;
+
+  //  private UserDTO userDTO;
 }

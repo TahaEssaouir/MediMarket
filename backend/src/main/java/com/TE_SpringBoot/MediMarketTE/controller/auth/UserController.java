@@ -18,7 +18,7 @@ public class UserController {
     private IUserService userService;
 
     @GetMapping("/all")
-   // @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response1> getAllUsers() {
         Response1 response = userService.getAllUsers();
         return ResponseEntity.ok(response);
@@ -54,7 +54,7 @@ public class UserController {
     }
 
     @GetMapping("/user-by-Commandes/{userId}")
-  //  @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response1> getUserCommandes(@PathVariable String userId) {
         Response1 response = userService.getUserCommandes(userId);
         return ResponseEntity.ok(response);

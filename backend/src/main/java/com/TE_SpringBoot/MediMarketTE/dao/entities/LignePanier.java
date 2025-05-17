@@ -13,13 +13,14 @@ public class LignePanier {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name ="produitId")
     private Produit produit;
 
-//    @ManyToOne
-//    public Panier panier;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name ="panierId")
+    public Panier panier;
 
     // Quantité de ce produit dans le panier
-    private int quantity;
+    private Integer  quantity;
 }

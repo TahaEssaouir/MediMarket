@@ -1,6 +1,6 @@
-package com.TE_SpringBoot.MediMarketTE.dto;
+package com.TE_SpringBoot.MediMarketTE.dto.Panier;
 
-import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
+import com.TE_SpringBoot.MediMarketTE.dto.LignePanierDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;

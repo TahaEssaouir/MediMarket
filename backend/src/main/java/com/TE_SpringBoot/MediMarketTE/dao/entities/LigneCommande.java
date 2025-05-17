@@ -11,9 +11,8 @@ public class LigneCommande {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "produitId")
+    @JoinColumn(name = "produitName")
     private Produit produit;
 
     @ManyToOne(fetch = FetchType.LAZY)

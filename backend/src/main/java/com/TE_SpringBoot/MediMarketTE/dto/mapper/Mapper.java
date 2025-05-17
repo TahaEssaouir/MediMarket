@@ -5,6 +5,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.LigneCommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Panier.PanierDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.RegisterUserDto;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
@@ -103,6 +104,12 @@ public class Mapper {
         return ligneCommandeDTO;
     }
 
+    public static PanierDTO mapPanierToPanierDTO(Panier panier) {
+        PanierDTO panierDTO = new PanierDTO();
+
+        panierDTO.setId(panier.getId());
+        return panierDTO;
+    }
 
     //Get Categorie-by-produits-----------------------
     public static CategorieDTO mapCategorieToCategorieDTOPlusProduits(Categorie categorie) {

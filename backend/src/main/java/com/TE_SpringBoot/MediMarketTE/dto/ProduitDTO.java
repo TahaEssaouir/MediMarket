@@ -23,8 +23,9 @@ public class ProduitDTO {
     private String iconPath;
     @JsonIgnore
     private String icon;
+
     private UserProduitDTO userProduit;
-   // private UserDTO user;
     private CategorieDTO categorie;
+    // private UserDTO user;
 
 }

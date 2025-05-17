@@ -1,6 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.dto.Commandes;
 
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
+import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +16,7 @@ public class CommandeDTO {
     private Long id;
     private String nomCommande;
     private LocalDateTime dateCommande;
-    private String Statut;
+    private StatutCommande Statut;
     private String adresseLivraison;
     private Double montantTotal;
     private UserDTO user;

@@ -1,13 +1,13 @@
 package com.TE_SpringBoot.MediMarketTE.service.interfaces;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.LigneCommande;
-import com.TE_SpringBoot.MediMarketTE.dto.LigneCommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 
 public interface ILigneCommandeService {
 
-    LigneCommande saveLigneCommande(Long produitId,Long commandeId, LigneCommandeDTO ligneCommandeDTO);
+    Response1 saveLigneCommande(String produitName, Long commandeId, LigneCommande ligneCommande);
 
-//    Response getLigneCommandeById(Long ligneComId);
-//
-//    Response deleteLigneCommande(Long ligneComId);
+    Response1 getLigneCommandeById(Long ligneComId);
+
+    Response1 deleteLigneCommande(Long ligneComId);
 }

@@ -6,7 +6,6 @@ import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.*;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
-import com.TE_SpringBoot.MediMarketTE.dto.user.UserDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;

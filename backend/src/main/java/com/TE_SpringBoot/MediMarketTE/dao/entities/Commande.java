@@ -1,5 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.dao.entities;
 
+import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -15,7 +16,8 @@ public class Commande {
 
     private String nomCommande; //En peut Enlever
     private LocalDateTime dateCommande;
-    private String statut; //EN ATTENTE, PAYÉ, EXPÉDIÉ, LIVRÉ, ANNULÉE
+    @Enumerated(EnumType.STRING)
+    private StatutCommande statut; //EN ATTENTE, PAYÉ, EXPÉDIÉ, LIVRÉ, ANNULÉE
     private String adresseLivraison;
     private Double montantTotal;
 

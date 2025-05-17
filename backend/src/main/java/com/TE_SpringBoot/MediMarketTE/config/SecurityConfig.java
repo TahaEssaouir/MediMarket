@@ -44,7 +44,6 @@ public class SecurityConfig {
             "/commandes/**",
             "/ligneCommandes/**",
 
-            "/api/**"
 
     };
 

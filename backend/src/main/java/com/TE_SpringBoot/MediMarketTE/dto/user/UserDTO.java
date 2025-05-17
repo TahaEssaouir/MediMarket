@@ -19,8 +19,8 @@ public class UserDTO {
     private String email;
     private String phone;
     private Role role;
-    private List<ProduitDTO> produits= new ArrayList<>();
-    private List<CommandeDTO> commande= new ArrayList<>();
+    private List<ProduitDTO> produits = new ArrayList<>();
+    private List<CommandeDTO> commande = new ArrayList<>();
     //    private UserProduitDTO userProduitDto;
 
     // @JsonIgnore
