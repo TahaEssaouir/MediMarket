@@ -64,8 +64,8 @@ public class Mapper {
         CategorieDTO categorieDTO = new CategorieDTO();
 
         categorieDTO.setId(categorie.getId());
-        categorieDTO.setNonCategorie(categorie.getNonCategorie());
-        categorieDTO.setDescription(categorie.getDescription());
+        categorieDTO.setNomCategorie(categorie.getNomCategorie());
+     //   categorieDTO.setDescription(categorie.getDescription());
         return categorieDTO;
     }
 
@@ -180,7 +180,7 @@ public class Mapper {
             CategorieDTO categorieDTO = new CategorieDTO();
 
           //  categorieDTO.setId(produit.getCategorie().getId());
-            categorieDTO.setNonCategorie(produit.getCategorie().getNonCategorie());
+            categorieDTO.setNomCategorie(produit.getCategorie().getNomCategorie());
           //  categorieDTO.setDescription(produit.getCategorie().getDescription());
             produitDTO.setCategorie(categorieDTO);
         }

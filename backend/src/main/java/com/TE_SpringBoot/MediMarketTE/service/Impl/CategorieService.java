@@ -23,16 +23,16 @@ public class CategorieService implements ICategorieService {
     private CategorieRepository categorieRepository;
 
     @Override
-    public Response1 addNewCategorie(String nonCategorie, String description) {
+    public Response1 addNewCategorie(String nonCategorie) {
         Response1 response = new Response1();
 
         try {
             Categorie categorie = new Categorie();
-            categorie.setNonCategorie(nonCategorie);
-            categorie.setDescription(description);
+            categorie.setNomCategorie(nonCategorie);
+          //  categorie.setDescription(description);
 
-        if (categorieRepository.existsByNonCategorie(categorie.getNonCategorie()) ) {
-            throw new OurExeption(categorie.getNonCategorie() + " is already Exists");
+        if (categorieRepository.existsByNomCategorie(categorie.getNomCategorie()) ) {
+            throw new OurExeption(categorie.getNomCategorie() + " is already Exists");
         }
             Categorie sevedCategorie =categorieRepository.save(categorie);
             CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTO(sevedCategorie);
@@ -76,8 +76,8 @@ public class CategorieService implements ICategorieService {
 
 
             Categorie categorie =  categorieRepository.findById(categorieId).orElseThrow(() -> new OurExeption("Categorie not found"));
-            if (nonCategorie != null) categorie.setNonCategorie(nonCategorie);
-            if (description != null) categorie.setDescription(description);
+            if (nonCategorie != null) categorie.setNomCategorie(nonCategorie);
+          //  if (description != null) categorie.setDescription(description);
 
             Categorie updatedCategorie =categorieRepository.save(categorie);
             CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTO(updatedCategorie);
@@ -87,10 +87,10 @@ public class CategorieService implements ICategorieService {
     }
 
     @Override
-    public Response1 getCategorieProduitsByNom(String nonCategorie) {
+    public Response1 getCategorieProduitsByNom(String nomCategorie) {
         Response1 response = new Response1();
 
-        Categorie categorie = categorieRepository.findByNonCategorie(nonCategorie);
+        Categorie categorie = categorieRepository.findByNomCategorie(nomCategorie);
         if (categorie == null) throw new OurExeption("Categorie not found");
 
         CategorieDTO categorieDTO = Mapper.mapCategorieToCategorieDTOPlusProduits(categorie);

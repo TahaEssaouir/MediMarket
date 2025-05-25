@@ -11,12 +11,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-import { ProduitComponent } from './produit/produit.component';
-import { CategorieComponent } from './categorie/categorie.component';
-import { HomeComponent } from './home/home.component';
+import { ProduitComponent } from './components/produits/produit/produit.component';
+import { CategorieComponent } from './components/categories/categorie/categorie.component';
+import { HomeComponent } from './components/home/home.component';
 import { MatMenuModule } from '@angular/material/menu';
-import { LoginComponent } from './login/login.component';
+import { LoginComponent } from './authentication/login/login.component';
 import { FormsModule } from '@angular/forms';
+import {MatCard, MatCardContent, MatCardHeader, MatCardModule} from "@angular/material/card";
+import {MatPaginator, MatPaginatorModule} from '@angular/material/paginator';
+import {MatTable, MatTableModule} from "@angular/material/table";
 
 @NgModule({
   declarations: [
@@ -27,19 +30,24 @@ import { FormsModule } from '@angular/forms';
     HomeComponent,
     LoginComponent
   ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    HttpClientModule,
-    AppRoutingModule,
-    MatToolbarModule,
-    MatButtonModule,
-    MatIconModule,
-    MatSidenavModule,
-    MatListModule,
-    MatMenuModule,
-    FormsModule,
-  ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        HttpClientModule,
+        AppRoutingModule,
+        MatToolbarModule,
+        MatButtonModule,
+        MatIconModule,
+        MatSidenavModule,
+        MatListModule,
+        MatMenuModule,
+        FormsModule,
+        MatCardModule,
+        MatCardHeader,
+        MatCardContent,
+        MatPaginatorModule,
+        MatTableModule,
+    ],
   providers: [],
   bootstrap: [AppComponent]
 })

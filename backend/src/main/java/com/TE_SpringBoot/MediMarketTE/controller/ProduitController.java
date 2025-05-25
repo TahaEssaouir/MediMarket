@@ -1,5 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.controller;
 
+import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
+import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,8 @@ public class ProduitController {
 
     @Autowired
     IProduitService produitService;
+    @Autowired
+    ProduitRepository produitRepository;
 
     //  @PreAuthorize("hasAuthority('ADMIN')")
     @PostMapping("/add/{userId}/{categorieId}")
@@ -39,11 +43,17 @@ public class ProduitController {
         return ResponseEntity.ok(response);
     }
 
-//    @GetMapping("/get-by-titre/{name}")
-//    public ResponseEntity<Response1> findByTitre(@PathVariable String name) {
-//        Response1 response = produitService.findByName(name);
-//        return ResponseEntity.ok(response);
-//    }
+    @GetMapping("/get-by-id/{produitId}")
+    public ResponseEntity<Response1> getProduitById(@PathVariable("produitId") String produitId) {
+        Response1 response = produitService.getProduitById(produitId);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/get-by-titre/{name}")
+    public ResponseEntity<Response1> findByTitre(@PathVariable String name) {
+        Response1 response = produitService.findByName(name);
+        return ResponseEntity.ok(response);
+    }
 
     @DeleteMapping("/delete/{produitId}")
   //  @PreAuthorize("hasAuthority('ADMIN')")
@@ -53,5 +63,16 @@ public class ProduitController {
     }
 
 
+    @PutMapping("/update/{produitId}")
+    public ResponseEntity<Response1> updateProduitWithImage(@PathVariable Long produitId,
+                                                            @RequestParam("name") String name,
+                                                            @RequestParam("description") String description,
+                                                            @RequestParam("prix") BigDecimal prix,
+                                                            @RequestParam("quantite") Integer quantite,
+                                                            @RequestParam("icon") MultipartFile icon) throws IOException {
+        // créer une méthode spéciale dans ProduitService pour mettre à jour aussi l’image
+        Response1 response = produitService.updateProduitWithImage(produitId, name, description, prix, quantite, icon);
+        return ResponseEntity.ok(response);
+    }
 
 }

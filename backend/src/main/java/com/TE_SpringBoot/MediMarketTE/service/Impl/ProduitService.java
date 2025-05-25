@@ -20,6 +20,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import org.apache.commons.io.FilenameUtils;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -39,7 +41,12 @@ public class ProduitService implements IProduitService {
      private UserRepository userRepository;
 
     private static final String UPLOAD_DIR = System.getProperty("user.dir").replace("\\", "/") + "/uploads/images/produit";
-    private static final String imageUrl = "http://localhost:9099/api/produits/upload/image";
+    private static final String imageUrl = "http://localhost:9097/produits/upload/image";
+//    private static final String imageUrl = ServletUriComponentsBuilder.fromCurrentContextPath()
+//            .path("/api/produits/upload/image/")
+//            .path(uniqueFileName)
+//            .toUriString();
+
 
     @Override
     public Response1 saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException {
@@ -57,7 +64,7 @@ public class ProduitService implements IProduitService {
 
             String uniqueFileName = saveFileToDisk(icon,name.trim());
             produit.setIconData(icon.getBytes());
-            produit.setIcon(imageUrl+'/'+name);
+            produit.setIcon(imageUrl + '/' + uniqueFileName); // uniqueFileName contient l'extension
             produit.setIconPath(UPLOAD_DIR+'/'+name);
 
             produit.setCategorie(categorie);
@@ -71,17 +78,49 @@ public class ProduitService implements IProduitService {
         return response;
     }
 
+    @Override
+    public Response1 getProduitById(String produitId) {
+        Response1 response = new Response1();
 
-//    @Override
-//    public Response1 findByName(String name) {
-//        Response1 response = new Response1();
-//
-//            Produit produit = produitRepository.findByName(name).orElseThrow(()-> new OurExeption("Produit not found"));
-//            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
-//            response.setProduit(produitDTO);
-//
-//        return response;
-//    }
+        Produit produit = produitRepository.findById(Long.valueOf(produitId)).orElseThrow(() -> new OurExeption("Produit not found"));
+        ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
+        response.setProduit(produitDTO);
+        return response;
+    }
+
+    public Response1 updateProduitWithImage(Long produitId, String name, String description, BigDecimal prix, Integer quantite, MultipartFile icon) throws IOException {
+        Response1 response = new Response1();
+        Produit produit = produitRepository.findById(produitId).orElseThrow(() -> new OurExeption("Produit not found"));
+
+        if (name != null) produit.setName(name);
+        if (description != null) produit.setDescription(description);
+        if (prix != null) produit.setPrix(prix);
+        if (quantite != null) produit.setQuantite(quantite);
+
+        if (icon != null && !icon.isEmpty()) {
+            String uniqueFileName = saveFileToDisk(icon, name.trim());
+            produit.setIconData(icon.getBytes());
+            produit.setIcon(imageUrl + '/' + uniqueFileName);
+            produit.setIconPath(UPLOAD_DIR + '/' + name);
+        }
+
+        Produit updatedProduit = produitRepository.save(produit);
+        ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(updatedProduit);
+        response.setProduit(produitDTO);
+        return response;
+    }
+
+
+    @Override
+    public Response1 findByName(String name) {
+        Response1 response = new Response1();
+
+        Produit produit = produitRepository.findFirstByName(name).orElseThrow(() -> new OurExeption("Produit not found"));
+            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
+            response.setProduit(produitDTO);
+
+        return response;
+    }
 
     @Override
     public Response1 getAllProduits() {

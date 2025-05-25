@@ -31,14 +31,9 @@ public class LigneCommandeService implements ILigneCommandeService {
     public Response1 saveLigneCommande(String produitName, Long commandeId, LigneCommande ligneCommande) {
         Response1 response = new Response1();
 
-        // Récupère la liste des produits qui portent le même nom
-        List<Produit> produits = produitRepository.findByName(produitName);
-        if (produits.isEmpty()) {
-            throw new OurExeption("Produit not found with name: " + produitName);
-        }
-
-        // Prend le premier trouvé
-        Produit produit = produits.get(0);
+        // Corriger ici : utiliser Optional et non List
+        Produit produit = produitRepository.findFirstByName(produitName)
+                .orElseThrow(() -> new OurExeption("Produit not found with name: " + produitName));
 
         Commande commande = commandeRepository.findById(commandeId)
                 .orElseThrow(() -> new OurExeption("Commande not found with ID: " + commandeId));
@@ -52,6 +47,33 @@ public class LigneCommandeService implements ILigneCommandeService {
 
         return response;
     }
+
+
+//    @Override
+//    public Response1 saveLigneCommande(String produitName, Long commandeId, LigneCommande ligneCommande) {
+//        Response1 response = new Response1();
+//
+//        // Récupère la liste des produits qui portent le même nom
+//        List<Produit> produits = produitRepository.findFirstByName(produitName);
+//        if (produits.isEmpty()) {
+//            throw new OurExeption("Produit not found with name: " + produitName);
+//        }
+//
+//        // Prend le premier trouvé
+//        Produit produit = produits.get(0);
+//
+//        Commande commande = commandeRepository.findById(commandeId)
+//                .orElseThrow(() -> new OurExeption("Commande not found with ID: " + commandeId));
+//
+//        ligneCommande.setProduit(produit);
+//        ligneCommande.setCommande(commande);
+//
+//        LigneCommande saved = ligneCommandeRepo.save(ligneCommande);
+//        LigneCommandeDTO dto = Mapper.mapLigneCommandeToLigneCommandeDTO(saved);
+//        response.setLigneCommande(dto);
+//
+//        return response;
+//    }
 
     @Override
     public Response1 deleteLigneCommande(Long ligneComId) {

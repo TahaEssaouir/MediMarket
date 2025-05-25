@@ -43,6 +43,7 @@ public class SecurityConfig {
             "/produits/**",
             "/commandes/**",
             "/ligneCommandes/**",
+            "/produits/upload/**",
 
 
     };

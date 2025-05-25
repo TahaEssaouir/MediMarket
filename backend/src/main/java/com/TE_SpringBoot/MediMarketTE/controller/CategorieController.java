@@ -22,17 +22,17 @@ public class CategorieController {
     @PostMapping("/add")
    // @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response1> addNewCategorie(
-            @RequestParam(value = "nonCategorie", required = false)String nonCategorie,
-            @RequestParam(value = "description", required = false)String description
+            @RequestParam(value = "nonCategorie", required = false)String nonCategorie
+           // @RequestParam(value = "description", required = false)String description
     ) {
 
-        if (nonCategorie == null || nonCategorie.isEmpty() || description == null || description.isEmpty()) {
+        if (nonCategorie == null || nonCategorie.isEmpty() ) {
             Response1 response = new Response1();
 
             response.setMessage("Please fill all the required fields");
             return ResponseEntity.ok(response);
         }
-        Response1 response = categorieService.addNewCategorie(nonCategorie, description);
+        Response1 response = categorieService.addNewCategorie(nonCategorie);
         return ResponseEntity.ok(response);
     }
 

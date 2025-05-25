@@ -21,7 +21,7 @@ public class ProduitDTO {
     private byte[] iconData;
     @JsonIgnore
     private String iconPath;
-    @JsonIgnore
+
     private String icon;
 
     private UserProduitDTO userProduit;

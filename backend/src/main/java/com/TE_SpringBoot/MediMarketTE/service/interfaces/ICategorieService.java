@@ -4,7 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 
 public interface ICategorieService {
 
-    Response1 addNewCategorie(String nonCategorie, String description);
+    Response1 addNewCategorie(String nonCategorie);
 
     Response1 getAllCategories();
 
@@ -12,7 +12,7 @@ public interface ICategorieService {
 
     Response1 updateCategorie(Long categorieId, String nonCategorie, String description);
 
-    Response1 getCategorieProduitsByNom(String nonCategorie);
+    Response1 getCategorieProduitsByNom(String nomCategorie);
 
     //Response getByNom(String nonCategorie);
 

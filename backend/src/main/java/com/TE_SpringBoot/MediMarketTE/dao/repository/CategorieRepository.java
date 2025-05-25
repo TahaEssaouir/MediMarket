@@ -7,9 +7,9 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface CategorieRepository extends JpaRepository<Categorie, Long> {
 
-    boolean existsByNonCategorie(String nonCategorie);
+    boolean existsByNomCategorie(String nomCategorie);
 
-    @Query("SELECT c FROM Categorie c WHERE c.nonCategorie = :nonCategorie")
-    Categorie findByNonCategorie(String nonCategorie);
+    @Query("SELECT c FROM Categorie c WHERE c.nomCategorie = :nomCategorie")
+    Categorie findByNomCategorie(String nomCategorie);
 
 }

@@ -15,8 +15,8 @@ public class Categorie {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nonCategorie;
-    private String description ;
+    private String nomCategorie;
+   // private String description ;
 
     @OneToMany(mappedBy = "categorie", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Produit> produits= new ArrayList<>();

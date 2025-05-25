@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { LoginComponent } from './login/login.component';
-import { HomeComponent } from './home/home.component';
-import { ProduitComponent } from './produit/produit.component';
-import { CategorieComponent } from './categorie/categorie.component';
+import { LoginComponent } from './authentication/login/login.component';
+import { HomeComponent } from './components/home/home.component';
+import { ProduitComponent } from './components/produits/produit/produit.component';
+import { CategorieComponent } from './components/categories/categorie/categorie.component';
 import { AdminTemplateComponent } from './admin-template/admin-template.component'; // Main layout
-import { AuthGuard } from './guards/auth.guard'; // AuthGuard à créer/adapter si pas encore fait
+import { AuthGuard } from './authentication/guards/auth.guard'; // AuthGuard à créer/adapter si pas encore fait
 
 const routes: Routes = [
   { path: '', redirectTo: 'admin/login', pathMatch: 'full' },

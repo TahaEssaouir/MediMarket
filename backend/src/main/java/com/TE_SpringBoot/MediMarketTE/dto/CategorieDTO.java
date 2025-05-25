@@ -11,7 +11,7 @@ import java.util.List;
 public class CategorieDTO {
 
     private Long id;
-    private String nonCategorie;
-    private String description ;
+    private String nomCategorie;
+  //  private String description ;
     private List<ProduitDTO> produits;
 }

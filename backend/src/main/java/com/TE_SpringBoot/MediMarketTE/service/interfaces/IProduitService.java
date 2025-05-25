@@ -11,7 +11,11 @@ public interface IProduitService {
 
     Response1 saveProduit(Long categorieId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException;
 
-   // Response1 findByName(String name);
+    Response1 getProduitById(String produitId);
+
+    Response1 updateProduitWithImage(Long produitId, String name, String description,BigDecimal prix, Integer  quantite, MultipartFile icon) throws IOException ;
+
+    Response1 findByName(String name);
 
     Response1 getAllProduits();
 
