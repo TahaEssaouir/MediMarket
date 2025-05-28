@@ -53,12 +53,12 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/user-by-Commandes/{userId}")
-    @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<Response1> getUserCommandes(@PathVariable String userId) {
-        Response1 response = userService.getUserCommandes(userId);
-        return ResponseEntity.ok(response);
-    }
+//    @GetMapping("/user-by-Commandes/{userId}")
+//    @PreAuthorize("hasAuthority('ADMIN')")
+//    public ResponseEntity<Response1> getUserCommandes(@PathVariable String userId) {
+//        Response1 response = userService.getUserCommandes(userId);
+//        return ResponseEntity.ok(response);
+//    }
 
     @PutMapping("/update/{userId}")
     //  @PreAuthorize("hasAuthority('ADMIN')")

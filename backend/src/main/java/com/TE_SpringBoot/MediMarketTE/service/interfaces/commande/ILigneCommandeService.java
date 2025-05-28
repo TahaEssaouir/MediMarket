@@ -1,4 +1,4 @@
-package com.TE_SpringBoot.MediMarketTE.service.interfaces;
+package com.TE_SpringBoot.MediMarketTE.service.interfaces.commande;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.LigneCommande;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;

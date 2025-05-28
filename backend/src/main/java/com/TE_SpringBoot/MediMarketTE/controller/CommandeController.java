@@ -1,12 +1,20 @@
 package com.TE_SpringBoot.MediMarketTE.controller;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
+import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
-import com.TE_SpringBoot.MediMarketTE.service.interfaces.ICommandeService;
+import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
+import com.TE_SpringBoot.MediMarketTE.service.interfaces.commande.ICommandeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/commandes")
 public class CommandeController {
@@ -14,34 +22,37 @@ public class CommandeController {
     @Autowired
     ICommandeService commandeService;
 
-    @PostMapping("/add/{userId}")
-   //@PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<Response1> saveCommande(
-                                                @PathVariable Long userId,
-                                                @RequestBody Commande commande){
-        Response1 response = commandeService.saveCommande(userId, commande);
-        return ResponseEntity.ok(response);
-
+    @PostMapping("/add")
+    public ResponseEntity<ApiResponse> createOrder(@RequestParam Long userId) {
+        try {
+            Commande order = commandeService.placeOrder(userId);
+            CommandeDTO orderDto = commandeService.convertToDto(order);
+            return ResponseEntity.ok(new ApiResponse("Item Order Success", orderDto));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ApiResponse("Error Occured", e.getMessage()));
+        }
     }
 
 
-//    @ExceptionHandler(OurExeption.class)
-//    @GetMapping("/get-by-Nom/{nomCommande}")
-//    public ResponseEntity<Response1> findByNomCommande(@PathVariable String nomCommande) {
-//        Response1 response = commandeService.findByNomCommande(nomCommande);
-//        return ResponseEntity.ok(response);
-//    }
-
-    @DeleteMapping("/delete/{commandeId}")
-    //  @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<Response1> deleteProduit(@PathVariable Long commandeId){
-        Response1 response = commandeService.deleteCommande(commandeId);
-        return ResponseEntity.ok(response);
+    @GetMapping("/{orderId}/order")
+    public ResponseEntity<ApiResponse> getOrderById(@PathVariable Long orderId) {
+        try {
+            CommandeDTO order= commandeService.getOrder(orderId);
+            return ResponseEntity.ok(new ApiResponse("Item Order Success", order));
+        } catch (RessourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse("Oops!", e.getMessage()));
+        }
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<Response1> getAllCommandes() {
-        Response1 response = commandeService.getAllCommandes();
-        return ResponseEntity.ok(response);
+
+    @GetMapping("/{userId}/orders")
+    public ResponseEntity<ApiResponse> getUserOrders(@PathVariable Long userId) {
+        try {
+            List<CommandeDTO> orders= commandeService.getUserOrders(userId);
+            return ResponseEntity.ok(new ApiResponse("Item Order Success", orders));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ApiResponse("Error Occured", e.getMessage()));
+        }
+
     }
 }

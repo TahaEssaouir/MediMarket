@@ -15,6 +15,9 @@ import com.TE_SpringBoot.MediMarketTE.config.JWTService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -145,15 +148,15 @@ public class UserService implements IUserService {
         return response;
     }
 
-    @Override
-    public Response1 getUserCommandes(String userId) {
-        Response1 response = new Response1();
-
-            User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-        UserCommandeDTO userCommandeDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
-            response.setUserCommandeDTO(userCommandeDTO );
-        return response;
-    }
+//    @Override
+//    public Response1 getUserCommandes(String userId) {
+//        Response1 response = new Response1();
+//
+//            User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
+//        UserCommandeDTO userCommandeDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
+//            response.setUserCommandeDTO(userCommandeDTO );
+//        return response;
+//    }
 
     @Override
     public Response1 updateUser(Long userId, String fullName, String email, String phone) {
@@ -171,6 +174,15 @@ public class UserService implements IUserService {
             response.setUserGetDTO(userDTO);
 
         return response;
+    }
+
+    @Override
+    public User getAuthenticatedUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
     }
 
 

@@ -7,21 +7,22 @@ import com.TE_SpringBoot.MediMarketTE.dao.repository.CategorieRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.Response.Response;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
+import com.TE_SpringBoot.MediMarketTE.exceptions.ProductNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 
 import lombok.AllArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import org.apache.commons.io.FilenameUtils;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.awt.*;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -39,6 +40,7 @@ public class ProduitService implements IProduitService {
     private CategorieRepository categorieRepository;
     @Autowired
      private UserRepository userRepository;
+    private final ModelMapper modelMapper;
 
     private static final String UPLOAD_DIR = System.getProperty("user.dir").replace("\\", "/") + "/uploads/images/produit";
     private static final String imageUrl = "http://localhost:9097/produits/upload/image";
@@ -86,6 +88,12 @@ public class ProduitService implements IProduitService {
         ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
         response.setProduit(produitDTO);
         return response;
+    }
+
+    @Override
+    public Produit getProductById1(Long produitId) {
+        return produitRepository.findById(produitId)
+                .orElseThrow(() -> new ProductNotFoundException("Product not found with id: " + produitId));
     }
 
     public Response1 updateProduitWithImage(Long produitId, String name, String description, BigDecimal prix, Integer quantite, MultipartFile icon) throws IOException {
@@ -189,4 +197,20 @@ public class ProduitService implements IProduitService {
             return filePath.getFileName().toString();
         }
 
+    @Override
+    public ProduitDTO convertToDto(Produit product) {
+        //Mappage entre objet product et objet productDTO
+        //on utilise ModelMapper pour convertir l'objet product de type Product en un nouvel objet productDto de type ProductDto
+        //Syntaxe Générale de ModelMapper
+        //T targetObject = modelMapper.map(sourceObject, TargetClass.class);
+        //Correspondance directe : Pour que le mappage automatique fonctionne correctement, il est conseillé que les noms des attributs dans les deux classes soient identiques
+        ProduitDTO productDto= modelMapper.map(product, ProduitDTO.class);
+     //   List<Image> images= imageRepository.findByProductId(product.getId());
+        //stream().map(...) est très utile pour transformer les éléments d'une collection en appliquant une fonction de transformation
+      //  List<ImageDto> imageDtos= images.stream().map(image -> modelMapper.map(image,ImageDto.class)).toList();
+     //   productDto.setImages(imageDtos);
+        return productDto;
+
+
     }
+}

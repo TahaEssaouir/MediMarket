@@ -1,6 +1,8 @@
 package com.TE_SpringBoot.MediMarketTE.service.interfaces;
 
 
+import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
+import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,6 +15,10 @@ public interface IProduitService {
 
     Response1 getProduitById(String produitId);
 
+    Produit getProductById1(Long produitId);
+
+    ProduitDTO convertToDto(Produit product);
+
     Response1 updateProduitWithImage(Long produitId, String name, String description,BigDecimal prix, Integer  quantite, MultipartFile icon) throws IOException ;
 
     Response1 findByName(String name);
@@ -20,6 +26,8 @@ public interface IProduitService {
     Response1 getAllProduits();
 
     Response1 deleteProduit(Long produitId);
+
+
 }
 
 

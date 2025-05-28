@@ -42,9 +42,9 @@ public class SecurityConfig {
             "/categories/**",
             "/produits/**",
             "/commandes/**",
-            "/ligneCommandes/**",
-            "/produits/upload/**",
-
+            "/panierItems/**",
+            "/carts/**",
+                "/produits/upload/**",
 
     };
 

@@ -84,25 +84,25 @@ public class Mapper {
     }
 
 
-    public static CommandeDTO mapCommandeToCommandeDTO(Commande commande) {
-        CommandeDTO commandeDTO = new CommandeDTO();
-
-        commandeDTO.setId(commande.getId());
-        commandeDTO.setNomCommande(commande.getNomCommande());
-        commandeDTO.setDateCommande(commande.getDateCommande());
-        commandeDTO.setStatut(commande.getStatut());
-        commandeDTO.setAdresseLivraison(commande.getAdresseLivraison());
-        commandeDTO.setMontantTotal(commande.getMontantTotal());
-        return commandeDTO;
-    }
-
-    public static LigneCommandeDTO mapLigneCommandeToLigneCommandeDTO(LigneCommande ligneCommande) {
-        LigneCommandeDTO ligneCommandeDTO = new LigneCommandeDTO();
-
-        ligneCommandeDTO.setId(ligneCommande.getId());
-        ligneCommandeDTO.setQuantite(ligneCommande.getQuantite());
-        return ligneCommandeDTO;
-    }
+//    public static CommandeDTO mapCommandeToCommandeDTO(Commande commande) {
+//        CommandeDTO commandeDTO = new CommandeDTO();
+//
+//        commandeDTO.setId(commande.getId());
+//        commandeDTO.setNomCommande(commande.get());
+//        commandeDTO.setDateCommande(commande.getDateCommande());
+//        commandeDTO.setStatut(commande.getStatut());
+//        commandeDTO.setAdresseLivraison(commande.getAdresseLivraison());
+//        commandeDTO.setMontantTotal(commande.getMontantTotal());
+//        return commandeDTO;
+//    }
+//
+//    public static LigneCommandeDTO mapLigneCommandeToLigneCommandeDTO(LigneCommande ligneCommande) {
+//        LigneCommandeDTO ligneCommandeDTO = new LigneCommandeDTO();
+//
+//        ligneCommandeDTO.setId(ligneCommande.getId());
+//        ligneCommandeDTO.setQuantite(ligneCommande.getQuantite());
+//        return ligneCommandeDTO;
+//    }
 
     public static PanierDTO mapPanierToPanierDTO(Panier panier) {
         PanierDTO panierDTO = new PanierDTO();
@@ -132,19 +132,19 @@ public class Mapper {
         return userDTO;
     }
 
-    public static UserCommandeDTO mapUserToUserDTOPlusCommandes(User user) {
-        UserCommandeDTO userDTO = new UserCommandeDTO();
-
-        userDTO.setId(user.getId());
-        userDTO.setFullName(user.getUsername());
-        userDTO.setEmail(user.getEmail());
-        userDTO.setPhone(user.getPhone());
-
-        if (user.getCommandes() != null) {
-            userDTO.setCommande(user.getCommandes().stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList()));
-        }
-        return userDTO;
-    }
+//    public static UserCommandeDTO mapUserToUserDTOPlusCommandes(User user) {
+//        UserCommandeDTO userDTO = new UserCommandeDTO();
+//
+//        userDTO.setId(user.getId());
+//        userDTO.setFullName(user.getUsername());
+//        userDTO.setEmail(user.getEmail());
+//        userDTO.setPhone(user.getPhone());
+//
+//        if (user.getCommandes() != null) {
+//            userDTO.setCommande(user.getCommandes().stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList()));
+//        }
+//        return userDTO;
+//    }
 
     //-------------get-user-Produits and Catégorie-----------------------------------
     public static UserProduitDTO mapUserToUserDTOPlusUserProduitsAndCategorie(User user) {
@@ -203,11 +203,11 @@ public class Mapper {
         return produitList.stream().map(Mapper::mapProduitToProduitDTO).collect(Collectors.toList());
     }
 
-    public static List<CommandeDTO> mapCommandeListToCommandeListDTO(List<Commande> commandeList) {
-        return commandeList.stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList());
-    }
-
-    public static List<LigneCommandeDTO> mapLigneCommandeListToLigneCommandeListDTO(List<LigneCommande> ligneCommandesList) {
-        return ligneCommandesList.stream().map(Mapper::mapLigneCommandeToLigneCommandeDTO).collect(Collectors.toList());
-    }
+//    public static List<CommandeDTO> mapCommandeListToCommandeListDTO(List<Commande> commandeList) {
+//        return commandeList.stream().map(Mapper::mapCommandeToCommandeDTO).collect(Collectors.toList());
+//    }
+//
+//    public static List<LigneCommandeDTO> mapLigneCommandeListToLigneCommandeListDTO(List<LigneCommande> ligneCommandesList) {
+//        return ligneCommandesList.stream().map(Mapper::mapLigneCommandeToLigneCommandeDTO).collect(Collectors.toList());
+//    }
 }

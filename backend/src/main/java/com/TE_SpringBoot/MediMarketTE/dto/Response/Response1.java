@@ -22,6 +22,7 @@ import java.util.List;
 public class Response1 {
 
     private String message;
+    private Object data;
     private String token;
     private String role;
     private Date expirationDate;

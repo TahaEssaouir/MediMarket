@@ -42,6 +42,9 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Produit> produits= new ArrayList<>();
 
+    @OneToOne(mappedBy="user", cascade = CascadeType.ALL,orphanRemoval = true)
+    private Panier panier;
+
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Commande> commandes= new ArrayList<>();
 
@@ -88,11 +91,6 @@ public class User implements UserDetails {
 
 //    @OneToMany(mappedBy = "user" , fetch = FetchType.LAZY)
 //    private List<Avis> avis;
-
-
-//    @OneToMany(mappedBy = "user")
-//    private List<Panier> paniers;
-
 
 //    @OneToMany(mappedBy = "user")
 //    private List<Commande> commandes;

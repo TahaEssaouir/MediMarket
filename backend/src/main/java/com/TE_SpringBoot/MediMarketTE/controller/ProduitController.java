@@ -2,7 +2,10 @@ package com.TE_SpringBoot.MediMarketTE.controller;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
+import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
+import com.TE_SpringBoot.MediMarketTE.exceptions.ProductNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +14,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+
+import static org.springframework.http.HttpStatus.NOT_FOUND;
 
 
 @RestController
@@ -47,6 +52,17 @@ public class ProduitController {
     public ResponseEntity<Response1> getProduitById(@PathVariable("produitId") String produitId) {
         Response1 response = produitService.getProduitById(produitId);
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/getById/{productId}")
+    public ResponseEntity<ApiResponse> getProductById1(@PathVariable Long productId) {
+        try {
+            Produit product = produitService.getProductById1(productId);
+            ProduitDTO productDto=produitService.convertToDto(product);
+            return ResponseEntity.ok(new ApiResponse("Product found",productDto));
+        } catch (ProductNotFoundException e) {
+            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
+        }
     }
 
     @GetMapping("/get-by-titre/{name}")
