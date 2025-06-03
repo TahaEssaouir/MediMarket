@@ -1,0 +1,33 @@
+import React from 'react';
+import {BrowserRouter, Routes, Route} from "react-router-dom";
+import Home from "./pages/Home.jsx";
+import Products from "./pages/product/Products.jsx";
+import About from "./pages/About.jsx";
+import Cart from "./pages/Cart.jsx";
+import NavBar from "./components/NavBar.jsx";
+import Footer from "./components/Footer.jsx";
+import ProductDetails from "./pages/product/ProductDetails.jsx";
+import Login from "./pages/auth/Login.jsx";
+import Register from "./pages/auth/Register.jsx";
+import {ToastContainer} from "react-toastify";
+
+const App = () => {
+    return (
+        <BrowserRouter>
+            <NavBar/>
+            <Routes>
+                <Route path="/" element={<Home/>}/>
+                <Route path="/products" element={<Products/>}/>
+                <Route path="/products/:id" element={<ProductDetails />} />
+                <Route path="/about" element={<About/>}/>
+                <Route path="/cart" element={<Cart/>}/>
+                <Route path="/login" element={<Login/>}/>
+                <Route path="/register" element={<Register />} />
+
+            </Routes>
+            <Footer/>
+            <ToastContainer/>
+        </BrowserRouter>
+    )
+}
+export default App;

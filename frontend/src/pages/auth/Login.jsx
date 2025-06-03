@@ -1,0 +1,104 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+const Login = () => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        try {
+            // ➤ 1. Authentifier l’utilisateur
+            const res = await axios.post("http://localhost:9097/auth/login", {
+                email,
+                password,
+            });
+
+            const { token } = res.data;
+
+            // ➤ 2. Stocker le token
+            localStorage.setItem("token", token);
+
+            // ➤ 3. Décoder le token pour extraire l’ID
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            const userId = payload.id;
+
+            localStorage.setItem("userId", userId);
+
+            // ➤ 4. (Optionnel) Tu peux aussi récupérer le panier ici si tu veux
+            // const panierRes = await axios.get(`http://localhost:9097/carts/user/${userId}`, {
+            //     headers: { Authorization: `Bearer ${token}` }
+            // });
+            // const panierId = panierRes.data.data.id;
+            // localStorage.setItem("panierId", panierId);
+
+            alert("Connexion réussie");
+            window.location.href = "/";
+
+        } catch (err) {
+            console.error("Erreur login :", err);
+            setError("Email ou mot de passe invalide.");
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+            <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+                <h2 className="text-3xl font-bold text-teal-500 text-center mb-6">Se connecter</h2>
+
+                <form onSubmit={handleLogin} className="space-y-5">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                            placeholder="exemple@domaine.com"
+                            required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                            placeholder="••••••••"
+                            required
+                        />
+                    </div>
+
+                    <div className="flex items-center justify-between text-sm">
+                        <label className="flex items-center space-x-2">
+                            <input type="checkbox" className="rounded border-gray-300" />
+                            <span className="text-gray-600">Se souvenir de moi</span>
+                        </label>
+                        <a href="#" className="text-teal-600 hover:underline">Mot de passe oublié ?</a>
+                    </div>
+
+                    {error && <div className="text-red-500 text-sm">{error}</div>}
+
+                    <button
+                        type="submit"
+                        className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 rounded-lg transition duration-200"
+                    >
+                        Login
+                    </button>
+
+                    <p className="text-sm text-center text-gray-600 mt-4">
+                        Vous n’avez pas de compte ?{" "}
+                        <a href="/register" className="text-teal-600 font-semibold hover:underline">
+                            Créer un compte
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default Login;
