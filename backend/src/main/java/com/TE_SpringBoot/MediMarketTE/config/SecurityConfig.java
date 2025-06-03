@@ -31,7 +31,7 @@ public class SecurityConfig {
     @Autowired
     private JWTAuthFilter jwtAuthFilter;
 
-        private static final String[] AUTH_WHITELIST = {
+    private static final String[] AUTH_WHITELIST = {
             "/h2-console/**",
             "/swagger-ui.html",
             "/swagger-ui/**",
@@ -44,7 +44,7 @@ public class SecurityConfig {
             "/commandes/**",
             "/panierItems/**",
             "/carts/**",
-                "/produits/upload/**",
+            "/produits/upload/**",
 
     };
 
@@ -54,22 +54,22 @@ public class SecurityConfig {
         httpSecurity.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 . authorizeHttpRequests(request -> request
-                                .requestMatchers(AUTH_WHITELIST).permitAll()
-                                .anyRequest().authenticated())
+                        .requestMatchers(AUTH_WHITELIST).permitAll()
+                        .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return httpSecurity.build();
-   }
+    }
 
-   @Bean
-   public  AuthenticationProvider authenticationProvider() {
+    @Bean
+    public  AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider daoAuthenticationProvider = new DaoAuthenticationProvider();
         daoAuthenticationProvider.setUserDetailsService(customUserDetailsService);
         daoAuthenticationProvider.setPasswordEncoder(passwordEncoder());
         return daoAuthenticationProvider;
-   }
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {

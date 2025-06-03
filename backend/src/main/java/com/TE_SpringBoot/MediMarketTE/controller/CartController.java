@@ -1,7 +1,10 @@
 package com.TE_SpringBoot.MediMarketTE.controller;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Panier;
+//import com.TE_SpringBoot.MediMarketTE.dto.Panier.CartResponseDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Panier.PanierDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
+import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
 import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.panier.ICartService;
 import lombok.RequiredArgsConstructor;
@@ -20,14 +23,18 @@ public class CartController {
     private final ICartService cartService;
 
     @GetMapping("/{cartId}/my-cart")
-    public ResponseEntity<ApiResponse> getCart(@PathVariable Long cartId){
+    public ResponseEntity<ApiResponse> getCart(@PathVariable Long cartId) {
         try {
             Panier cart = cartService.getCart(cartId);
-            return ResponseEntity.ok(new ApiResponse("Success",cart));
+
+            PanierDTO cartDTO = Mapper.mapPanierWithItemsToPanierDTO(cart); // méthode à ajouter
+            return ResponseEntity.ok(new ApiResponse("Success", cartDTO));
         } catch (RessourceNotFoundException e) {
-            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(),null));
+            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
         }
     }
+
+
 
     @DeleteMapping("/{cartId}/clear")
     public ResponseEntity<ApiResponse> clearCart(@PathVariable Long cartId){

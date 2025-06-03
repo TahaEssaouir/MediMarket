@@ -1,6 +1,6 @@
-package com.TE_SpringBoot.MediMarketTE.dto;
+package com.TE_SpringBoot.MediMarketTE.dto.Panier;
 
-import com.TE_SpringBoot.MediMarketTE.dto.Panier.PanierDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Getter;
 import lombok.Setter;

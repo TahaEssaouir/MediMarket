@@ -2,9 +2,10 @@ package com.TE_SpringBoot.MediMarketTE.dto.mapper;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.*;
 import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.Commandes.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
-import com.TE_SpringBoot.MediMarketTE.dto.LigneCommandeDTO;
+//import com.TE_SpringBoot.MediMarketTE.dto.Panier.CartResponseDTO;
+//import com.TE_SpringBoot.MediMarketTE.dto.Panier.CartResponseDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.Panier.LignePanierDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Panier.PanierDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.RegisterUserDto;
@@ -46,6 +47,8 @@ public class Mapper {
         userGetDTO.setFullName(user.getFullName());
         userGetDTO.setEmail(user.getEmail());
         userGetDTO.setPhone(user.getPhone());
+        //userGetDTO.setPanierId(user.getPanier() != null ? user.getPanier().getId() : null);
+
         return userGetDTO;
     }
 
@@ -104,6 +107,28 @@ public class Mapper {
 //        return ligneCommandeDTO;
 //    }
 
+    public static PanierDTO mapPanierWithItemsToPanierDTO(Panier panier) {
+        PanierDTO dto = new PanierDTO();
+        dto.setId(panier.getId());
+        dto.setUserGetDTO(mapUserGetToUserGetDTO(panier.getUser()));
+
+        List<LignePanierDTO> items = panier.getItems().stream().map(item -> {
+            LignePanierDTO ligneDTO = new LignePanierDTO();
+            ligneDTO.setId(item.getId());
+            ligneDTO.setQuantity(item.getQuantity());
+
+            ProduitDTO produitDTO = mapProduitToProduitDTOPlusCategorie(item.getProduit());
+            ligneDTO.setProduitDTO(produitDTO);
+
+            return ligneDTO;
+        }).collect(Collectors.toList());
+
+        dto.setLignePaniers(items);
+        return dto;
+    }
+
+
+
     public static PanierDTO mapPanierToPanierDTO(Panier panier) {
         PanierDTO panierDTO = new PanierDTO();
 
@@ -119,6 +144,21 @@ public class Mapper {
             categorieDTO.setProduits(categorie.getProduits().stream().map(Mapper::mapProduitToProduitDTO).collect(Collectors.toList()));
         }
         return categorieDTO;
+    }
+
+    //Get produits-by-Categorie-----------------------
+    public static ProduitDTO mapProduitToProduitDTOPlusCategorie(Produit produit) {
+        ProduitDTO produitDTO = mapProduitToProduitDTO(produit);
+
+        produitDTO.setId(produit.getId());
+        produitDTO.setName(produit.getName());
+        produitDTO.setDescription(produit.getDescription());
+        produitDTO.setPrix(produit.getPrix());
+        produitDTO.setIcon(produit.getIcon());
+        produitDTO.setCategorie(Mapper.mapCategorieToCategorieDTO(produit.getCategorie()));
+
+
+        return produitDTO;
     }
 
     //Get User-by-Commandes-------------------------

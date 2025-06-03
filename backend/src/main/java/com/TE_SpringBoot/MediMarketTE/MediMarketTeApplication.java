@@ -28,7 +28,30 @@ public class MediMarketTeApplication {
 				admin.setRole(Role.ADMIN);
 				userRepository.save(admin);
 
+
+
 			}
+
+			if(userRepository.findByEmail("Ahmed@gmail.com").isEmpty()) {
+			User user1 = new User();
+			user1.setFullName("Essaouir Ahmed");
+			user1.setEmail("Ahmed@gmail.com");
+			user1.setPassword(bCryptPasswordEncoder.encode("Ahmed"));
+			user1.setPhone("0620071433");
+			user1.setRole(Role.USER);
+			userRepository.save(user1);
+			}
+
+			if(userRepository.findByEmail("Rachid@gmail.com").isEmpty()) {
+				User user2 = new User();
+				user2.setFullName("Essaouir Rachid");
+				user2.setEmail("Rachid@gmail.com");
+				user2.setPassword(bCryptPasswordEncoder.encode("Rachid"));
+				user2.setPhone("065057165");
+				user2.setRole(Role.FOURNISSEUR);
+				userRepository.save(user2);
+			}
+
 		};
 	}
 }

@@ -31,6 +31,8 @@ public class Response1 {
     private UserProduitDTO userProduitDto;
     private UserGetDTO userGetDTO;
     private UserCommandeDTO userCommandeDTO;
+    //private Long panierId; // ✅ Ajoute ceci
+
 
     private UserDTO user;
     private CategorieDTO categorie;

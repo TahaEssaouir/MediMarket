@@ -15,6 +15,8 @@ public interface IProduitService {
 
     Response1 getProduitById(String produitId);
 
+    Response1 getProductById2(String produitId);
+
     Produit getProductById1(Long produitId);
 
     ProduitDTO convertToDto(Produit product);

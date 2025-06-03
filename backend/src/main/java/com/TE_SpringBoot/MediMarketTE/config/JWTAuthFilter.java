@@ -33,8 +33,8 @@ public class JWTAuthFilter extends OncePerRequestFilter {
 
         if (authHeader == null || authHeader.isBlank()) {
             filterChain.doFilter(request, response);
-             return;
-   }
+            return;
+        }
 
         jwtToken = authHeader.substring(7);
         userEmail= jwtService.extractUsername(jwtToken);
@@ -44,7 +44,7 @@ public class JWTAuthFilter extends OncePerRequestFilter {
             if (jwtService.isTokenValid(jwtToken, userDetails)) {
                 SecurityContext securityContext = SecurityContextHolder.createEmptyContext();
                 UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
-                      userDetails, null, userDetails.getAuthorities());
+                        userDetails, null, userDetails.getAuthorities());
                 token.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 securityContext.setAuthentication(token);
                 SecurityContextHolder.setContext(securityContext);

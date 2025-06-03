@@ -15,7 +15,6 @@ public interface ICartService {
 
     Panier initializeNewCart(User user);
 
-    //new
     Panier getCartByUserId(Long userId);
 
     void resetCartTotalAmount(Long id);

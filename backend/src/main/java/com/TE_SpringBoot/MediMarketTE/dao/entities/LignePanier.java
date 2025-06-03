@@ -1,5 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.dao.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,6 +22,7 @@ public class LignePanier {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name ="panierId")
+    @JsonIgnore
     public Panier panier;
 
     @ManyToOne(fetch = FetchType.EAGER)

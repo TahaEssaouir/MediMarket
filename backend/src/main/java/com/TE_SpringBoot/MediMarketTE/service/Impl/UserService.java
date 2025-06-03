@@ -78,14 +78,14 @@ public class UserService implements IUserService {
         Response1 response = new Response1();
 
 
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
-            var user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new OurExeption("User not found"));
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
+        var user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new OurExeption("User not found"));
 
-            var token = jwtService.generateToken(user);
-            response.setToken(token);
-            //response.setRole(user.getRole().name());
-            response.setExpirationDate(jwtService.getExpirationDate());
-            response.setMessage("Successfully logged in");
+        var token = jwtService.generateToken(user);
+        response.setToken(token);
+        //response.setRole(user.getRole().name());
+        response.setExpirationDate(jwtService.getExpirationDate());
+        response.setMessage("Successfully logged in");
 
 
         return response;
@@ -96,9 +96,9 @@ public class UserService implements IUserService {
     public Response1 getAllUsers() {
         Response1 response = new Response1();
 
-            List<User> userList = userRepository.findAll();
-            List<UserGetDTO> userDTOList = Mapper.mapUserListToUserListDTO(userList);
-            response.setUserGetList(userDTOList);
+        List<User> userList = userRepository.findAll();
+        List<UserGetDTO> userDTOList = Mapper.mapUserListToUserListDTO(userList);
+        response.setUserGetList(userDTOList);
 
         return response;
     }
@@ -130,9 +130,9 @@ public class UserService implements IUserService {
     public Response1 deleteUser(String userId) {
         Response1 response = new Response1();
 
-            userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-            userRepository.deleteById(Long.valueOf(userId));
-            response.setMessage("Successfull");
+        userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
+        userRepository.deleteById(Long.valueOf(userId));
+        response.setMessage("Successfull");
         return response;
     }
 
@@ -162,16 +162,16 @@ public class UserService implements IUserService {
     public Response1 updateUser(Long userId, String fullName, String email, String phone) {
         Response1 response = new Response1();
 
-            User user =  userRepository.findById(userId).orElseThrow(() -> new OurExeption("User not found"));
-            if (fullName != null) user.setFullName(fullName);
-            if (email != null) user.setEmail(email);
-            if (phone != null) user.setPhone(phone);
+        User user =  userRepository.findById(userId).orElseThrow(() -> new OurExeption("User not found"));
+        if (fullName != null) user.setFullName(fullName);
+        if (email != null) user.setEmail(email);
+        if (phone != null) user.setPhone(phone);
 
-            User updateUser =userRepository.save(user);
+        User updateUser =userRepository.save(user);
         UserGetDTO userDTO = Mapper.mapUserGetToUserGetDTO(updateUser);
 
-            //response.setMessage("successful");
-            response.setUserGetDTO(userDTO);
+        //response.setMessage("successful");
+        response.setUserGetDTO(userDTO);
 
         return response;
     }

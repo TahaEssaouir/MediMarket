@@ -20,7 +20,7 @@ public class CartService implements ICartService {
 
     private final PanierRepository cartRepository;
     private final LignePanierRepository cartItemRepository;
-    private final AtomicLong cartIdGenerator = new AtomicLong(0);
+    //  private final AtomicLong cartIdGenerator = new AtomicLong(0);
 
 
     @Override
@@ -62,14 +62,11 @@ public class CartService implements ICartService {
         return cartRepository.findByUserId(userId);
     }
 
-
     @Override
     public void resetCartTotalAmount(Long id) {
         Panier cart = getCart(id);  // Obtenir le panier par ID
         cart.setTotalAmount(BigDecimal.ZERO);  // Réinitialiser le montant total à 0.00
         cartRepository.save(cart);  // Enregistrer les modifications dans la base de données
     }
-
-
 
 }

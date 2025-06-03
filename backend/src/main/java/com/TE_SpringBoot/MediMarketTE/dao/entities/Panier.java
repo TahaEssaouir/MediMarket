@@ -6,9 +6,8 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+
 
 @Entity
 @Table(name ="panier")
@@ -28,9 +27,8 @@ public class Panier {
     @JoinColumn(name = "userID")
     private User user;
 
-    @OneToMany(mappedBy = "panier", orphanRemoval = true, cascade = CascadeType.ALL)
-    private Set<LignePanier> items= new HashSet<>();
-
+    @OneToMany(mappedBy = "panier", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<LignePanier> items = new ArrayList<>();
 
     public void addItem(LignePanier item) {
         this.items.add(item);

@@ -96,6 +96,18 @@ public class ProduitService implements IProduitService {
                 .orElseThrow(() -> new ProductNotFoundException("Product not found with id: " + produitId));
     }
 
+    @Override
+    public Response1 getProductById2(String produitId) {
+        Response1 response = new Response1();
+
+        Produit produit = produitRepository.findById(Long.valueOf(produitId)).orElseThrow(() -> new OurExeption("User not found"));
+        if (produit == null) throw new OurExeption("Produit not found");
+        ProduitDTO produitDTO = Mapper.mapProduitToProduitDTOPlusCategorie(produit);
+        response.setProduit(produitDTO);
+        return response;
+
+    }
+
     public Response1 updateProduitWithImage(Long produitId, String name, String description, BigDecimal prix, Integer quantite, MultipartFile icon) throws IOException {
         Response1 response = new Response1();
         Produit produit = produitRepository.findById(produitId).orElseThrow(() -> new OurExeption("Produit not found"));

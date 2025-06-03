@@ -9,6 +9,7 @@ import com.TE_SpringBoot.MediMarketTE.exceptions.ProductNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -64,6 +65,14 @@ public class ProduitController {
             return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
         }
     }
+
+
+    @GetMapping("/getProduitsEndCategorie/{produitId}")
+    public ResponseEntity<Response1> getProductById2(@PathVariable("produitId") String produitId) {
+        Response1 response = produitService.getProductById2(produitId);
+        return ResponseEntity.ok(response);
+    }
+
 
     @GetMapping("/get-by-titre/{name}")
     public ResponseEntity<Response1> findByTitre(@PathVariable String name) {
