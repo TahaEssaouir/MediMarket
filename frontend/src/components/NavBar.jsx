@@ -141,8 +141,9 @@ const NavBar = () => {
                                                             className="text-red-500 text-xl absolute right-0 top-0 opacity-0 group-hover:opacity-100 transition"
                                                             onMouseDown={async () => {
                                                                 try {
-                                                                    await axios.delete('http://localhost:9097/panierItems/cart/1/item/${item.produitDTO.id}/remove');
-                                                                    fetchCartPreview();
+                                                                    {/**/}   const cartId = localStorage.getItem("panierId"); // 🔑 le bon ID du panier
+                                                                    await axios.delete(`http://localhost:9097/panierItems/cart/${cartId}/item/${item.produitDTO.id}/remove`);
+                                                                    fetchCartPreview(); // 🔁 recharge les données
                                                                 } catch (e) {
                                                                     console.error("Erreur suppression :", e);
                                                                 }
@@ -150,6 +151,7 @@ const NavBar = () => {
                                                         >
                                                             ✕
                                                         </button>
+
 
                                                     </li>
                                                 ))}
