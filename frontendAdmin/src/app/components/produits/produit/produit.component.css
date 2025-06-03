@@ -1,0 +1,80 @@
+.produits-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #f5f5f5;
+}
+
+.produit-card {
+  width: 360px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.produit-card:hover {
+  transform: scale(1.03);
+}
+
+.produit-image {
+  margin: auto;
+  width: 70%;
+ /* height: 200px; */
+  object-fit: cover;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+/* Barre de recherche */
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-button {
+  height: 56px; /* même hauteur que mat-form-field */
+  width: 56px;
+}
+
+.btn-outline-danger {
+  border: 2px solid #d32f2f;
+   background-color: #f23939;
+  color: white;
+}
+
+.btn-outline-danger:hover {
+  background-color:  #d32f2f;
+  color: #ffffff;
+}
+
+.btn-outline-normal{
+  border: 2px solid #0f8be3;
+  background-color: #3ca2f6;
+  color: white;
+}
+
+.btn-outline-normal:hover {
+  background-color: #0f8be3;
+  color: #f1efef;
+}
+
+.btn-outline-voir{
+    border: 2px solid #fffb04;
+  background-color: #dcd909;
+  color: white;
+}
+
+.btn-outline-voir:hover {
+  background-color: #d6d303;
+  color: #f1f1ef;
+}

@@ -1,0 +1,52 @@
+body, :host {
+  background: #f5f8fd;
+}
+
+
+.welcome-card {
+  height: 500px; /* ou 400px ou 100vh selon ton besoin */
+  margin-bottom: 24px; /* pour espacer du reste */
+}
+
+.image-overlay-container {
+  position: relative;
+  width: 100%;
+  height: 500px; /* ajuste selon ton besoin */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.background-img {
+  width: 100%;
+  height: 100%;
+
+  filter: brightness(0.5); /* rend l'image plus sombre pour faire ressortir le texte */
+}
+
+.overlay-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(159, 181, 255);
+  text-align: center;
+  padding: 10px;
+}
+
+
+mat-card-content {
+  padding: 28px 40px 32px 40px;
+}
+
+.badge {
+  display: inline-block;
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 6px 22px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+

@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  max-width: 500px;
+}
+
+h2[mat-dialog-title] {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #1976d2; /* Bleu Material pour l'édition */
+  text-align: center;
+}
+
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+button[mat-button] {
+  font-weight: 500;
+}
+
+.text-danger {
+  color: #e53935;
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* 🔴 Annuler */
+.btn-cancel {
+  background-color: #e53935;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(229, 57, 53, 0.3);
+}
+
+.btn-cancel:hover {
+  background-color: #f44336;
+  box-shadow: 0 0 12px rgba(229, 57, 53, 0.6),
+              0 0 20px rgba(229, 57, 53, 0.3);
+}
+
+/* 🔵 Modifier */
+.btn-update {
+  background-color: #1976d2;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(25, 118, 210, 0.3);
+}
+
+.btn-update:hover {
+  background-color: #2196f3;
+  box-shadow: 0 0 12px rgba(25, 118, 210, 0.6),
+              0 0 20px rgba(25, 118, 210, 0.3);
+}

@@ -1,0 +1,61 @@
+<div class="user-container">
+    <h1 class="section-title">👤 Rechercher un Utilisateur</h1>
+
+    <div class="search-section">
+      <input [(ngModel)]="searchId" type="number" placeholder="ID utilisateur..." />
+      <button (click)="getUserById()">Rechercher</button>
+      <button (click)="getUserProduits()">Voir Produits</button>
+      <button (click)="loadAllUsers()">📋 Voir tous les utilisateurs</button>
+
+    </div>
+
+    <div *ngIf="userNotFound" class="not-found">Aucun utilisateur trouvé avec cet ID.</div>
+
+    <div *ngIf="selectedUser" class="user-card">
+      <h3>{{ selectedUser.fullName }}</h3>
+      <p><strong>Email :</strong> {{ selectedUser.email }}</p>
+      <p><strong>Téléphone :</strong> {{ selectedUser.phone }}</p>
+      <p><strong>ID :</strong> {{ selectedUser.id }}</p>
+    </div>
+
+    <div *ngIf="showProduits && userProduits.length">
+      <h3>🛒 Produits de l'utilisateur :</h3>
+      <ul>
+        <li *ngFor="let produit of userProduits">
+          <strong>{{ produit.name }}</strong> - {{ produit.prix }} DH ({{ produit.quantite }} en stock)
+        </li>
+      </ul>
+    </div>
+
+
+    <div *ngIf="showProduits && !userProduits.length">
+      <p>Aucun produit trouvé pour cet utilisateur.</p>
+    </div>
+    <div *ngIf="showAllUsers && allUsers.length">
+      <h3>👥 Liste des utilisateurs :</h3>
+        <table class="user-table">
+        <thead>
+          <tr>
+            <th>Nom Complet</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of allUsers">
+            <td>{{ user.fullName }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.id }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+      <div *ngIf="showAllUsers && !allUsers.length">
+        <p>Aucun utilisateur trouvé.</p>
+      </div>
+
+
+</div>

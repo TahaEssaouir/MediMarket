@@ -1,0 +1,34 @@
+<h2 mat-dialog-title>Modifier Produit</h2>
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Prix</mat-label>
+      <input matInput type="number" formControlName="prix">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Quantité</mat-label>
+      <input matInput type="number" formControlName="quantite">
+    </mat-form-field>
+
+    <label for="icon">Changer l’image (optionnel)</label>
+    <input type="file" (change)="onFileSelected($event)" class="w-100" />
+
+    <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button class="btn-cancel"  (click)="onCancel()">Annuler</button>
+  <button mat-raised-button class="btn-update" (click)="onSubmit()">Modifier</button>
+</mat-dialog-actions>

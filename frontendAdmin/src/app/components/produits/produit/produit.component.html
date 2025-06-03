@@ -1,0 +1,55 @@
+<div class="container">
+<mat-card>
+      <mat-card-header>
+        <mat-card-title>
+          <div>
+            <h2>Produits</h2>
+            <div class="neww">
+              <button (click)="newProduit()" mat-raised-button class="btn btn-newCll">          
+                New Produit
+              </button>
+            </div>
+          </div>
+
+          <div class="search-container">
+          <mat-form-field appearance="outline" class="search-input">
+          <input matInput placeholder="Rechercher un produit..." [(ngModel)]="searchTerm" (keyup.enter)="searchProduit()" />
+          </mat-form-field>
+            <button mat-icon-button color="primary" (click)="searchProduit()" class="search-button">
+          <mat-icon>search</mat-icon>
+            </button>
+          </div>
+        
+      </mat-card-title>
+    </mat-card-header>
+
+    <div class="produits-container">
+    <mat-card *ngFor="let p of produits" class="produit-card">
+        <img *ngIf="p.icon" [src]="p.icon" alt="{{p.name}}" class="produit-image" />
+        <mat-card-title>{{ p.name }}</mat-card-title>
+        <mat-card-content>
+        <p>{{ p.description }}</p>
+        <p><strong>{{ p.prix }} DH</strong></p>
+        <p>Quantité: {{ p.quantite }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+
+        <button mat-button class="btn btn-outline-voir" (click)="viewProduit(p)">
+        <mat-icon>visibility</mat-icon>  
+        Voir
+      </button>
+
+        <button (click)="deleteProduit(p.id)" mat-button  class="btn btn-outline-danger">
+            <mat-icon>delete</mat-icon>
+            delete
+        </button>
+
+        <button (click)="updateProduit(p)" mat-button class="btn btn-outline-normal">
+            <mat-icon>edit</mat-icon>
+            update
+        </button>
+        </mat-card-actions>
+    </mat-card>
+    </div>
+</mat-card>
+</div>

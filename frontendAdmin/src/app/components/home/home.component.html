@@ -1,0 +1,59 @@
+<mat-toolbar color="primary"> </mat-toolbar>
+<div class="dashboard-container">
+  
+
+<mat-card class="welcome-card">
+  <div class="image-overlay-container">
+    <img src="assets/background-medicale.jpg" alt="img" class="background-img" />
+    <div class="overlay-content">
+      <mat-card-title class="mat-mdc-card-title">BIENVENUE SUR L'APPLICATION ADMIN</mat-card-title>
+      <h4>Gérez vos utilisateurs, commandes et produits depuis ce tableau de bord.</h4>
+    </div>
+  </div>
+</mat-card>
+
+
+  <mat-grid-list cols="3" rowHeight="1:1" gutterSize="16px">
+
+
+    <mat-grid-tile>
+      <mat-card>
+        <mat-card-header>
+          <mat-icon mat-card-avatar color="accent">person</mat-icon>
+          <mat-card-title>Utilisateurs</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+        <h2 class="stat-number">{{ totalUsers }}</h2>
+             <p>Nombre total</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-grid-tile>
+
+        <mat-grid-tile>
+      <mat-card>
+        <mat-card-header>
+          <mat-icon mat-card-avatar color="accent">receipt_long</mat-icon>
+          <mat-card-title>Commande</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+        <h2 class="stat-number">{{ totalUsers }}</h2>
+             <p>Commandes d'Aujourd'hui</p> 
+        </mat-card-content>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile>
+      <mat-card>
+        <mat-card-header>
+          <mat-icon mat-card-avatar color="warn">local_grocery_store</mat-icon>
+          <mat-card-title>Produits</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+         <h2 class="stat-number">{{ totalProduits }}</h2>
+          <p>Ce mois-ci</p>
+        </mat-card-content>
+      </mat-card>
+    </mat-grid-tile>
+
+  </mat-grid-list>
+</div>

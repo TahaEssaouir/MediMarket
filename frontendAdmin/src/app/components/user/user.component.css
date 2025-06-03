@@ -1,0 +1,73 @@
+.user-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.search-section input {
+  padding: 10px;
+  width: 200px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.search-section button {
+  padding: 10px 16px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.user-card {
+  background-color: #f1f1f1;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.not-found {
+  color: red;
+  text-align: center;
+}
+
+
+.user-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Espace entre les lignes */
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.user-table th,
+.user-table td {
+  padding: 12px 20px; /* Espace interne entre le texte et les bords */
+  background-color: #f4f6fb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.user-table thead tr {
+  background-color: #e0e4ec;
+  font-weight: bold;
+}
+
+.user-table tbody tr:hover {
+  background-color: #dee7f5;
+  transition: background-color 0.3s ease;
+}

@@ -1,0 +1,37 @@
+<mat-drawer-container class="app-container" autosize>
+  <mat-drawer  mode="side" opened class="app-sidenav" style="background-color: #dddbf8;">
+    <h3 class="logo"> <mat-icon>shield_person</mat-icon>  Admin Dashboard </h3>
+    <mat-nav-list class="sidenav-wrapper">
+
+      <div class="sidenav-links">
+        <a mat-list-item routerLink="/admin/home" routerLinkActive="active"><mat-icon>home</mat-icon>Home</a>
+        <a mat-list-item routerLink="/admin/produit" routerLinkActive="active">
+            <mat-icon>storefront</mat-icon> Produits</a>
+
+        <a mat-list-item routerLink="/admin/categorie" routerLinkActive="active">
+          <mat-icon>category</mat-icon> Categories</a>
+
+        <a mat-list-item routerLink="/admin/user" routerLinkActive="active">   
+          <mat-icon>manage_accounts</mat-icon> Users</a>
+      </div>
+
+      <div class="logout-section">
+        <button  mat-raised-button style="background-color: #e30f0f; color: white;" (click)="logout()">
+         <mat-icon>logout</mat-icon> 
+           Logout
+      </button>
+      </div>
+
+    </mat-nav-list>
+  </mat-drawer>
+
+  <mat-drawer-content>
+    <mat-toolbar color="primary" class="app-toolbar">
+      <img src="assets/images/ChatGPT Image 22 mai 2025, 13_01_09.png" alt="MediMarket Logo" style="height:50px; margin-right: 5px;">
+    <!--  <span class="toolbar-title">MediMarket</span> -->
+    </mat-toolbar>
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

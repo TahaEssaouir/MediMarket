@@ -1,0 +1,15 @@
+<h1 mat-dialog-title>Détails du Produit</h1>
+<mat-dialog-content>
+  <div class="detail-container">
+    <img [src]="produit.icon" alt="{{ produit.name }}" class="produit-image" />
+    <div class="produit-info">
+      <h3>{{ produit.name }}</h3>
+      <p><strong>Description :</strong> {{ produit.description }}</p>
+      <p><strong>Prix :</strong> {{ produit.prix }} DH</p>
+      <p><strong>Quantité :</strong> {{ produit.quantite }}</p>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Fermer</button>
+</mat-dialog-actions>
