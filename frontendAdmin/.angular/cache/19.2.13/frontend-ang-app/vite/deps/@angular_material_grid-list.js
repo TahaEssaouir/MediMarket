@@ -1,11 +1,11 @@
 import "./chunk-IBYU652R.js";
 import {
   MatCommonModule
-} from "./chunk-727EI46X.js";
+} from "./chunk-HGOXQGC2.js";
+import "./chunk-P54K24I5.js";
 import {
   Directionality
 } from "./chunk-QUXJLUYP.js";
-import "./chunk-P54K24I5.js";
 import {
   coerceNumberProperty
 } from "./chunk-2UTCC5V6.js";

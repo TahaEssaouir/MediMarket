@@ -81,9 +81,11 @@ const Cart = () => {
                         </div>
                         <div className="flex items-center space-x-4">
                             <div className="flex items-center border rounded px-2">
-                                <button onClick={() => handleQuantityChange(item.produitDTO.id, item.quantity - 1)} className="px-2">−</button>
+                                <button onClick={() => handleQuantityChange(item.produitDTO.id, item.quantity - 1)}
+                                        className="px-2 py-1 hover:bg-red-100 text-red-600 transition-colors duration-200 rounded cursor-pointer">−</button>
                                 <span>{item.quantity}</span>
-                                <button onClick={() => handleQuantityChange(item.produitDTO.id, item.quantity + 1)} className="px-2">+</button>
+                                <button onClick={() => handleQuantityChange(item.produitDTO.id, item.quantity + 1)}
+                                        className="px-2 py-1 hover:bg-green-100 text-green-600 transition-colors duration-200 rounded cursor-pointer">+</button>
                             </div>
                             <div className="text-teal-700 font-semibold">{(item.produitDTO.prix * item.quantity).toFixed(2)} DH</div>
                             <button onClick={() => handleRemoveItem(item.produitDTO.id)} className="text-gray-500 hover:text-red-600">
@@ -93,11 +95,11 @@ const Cart = () => {
                     </div>
                 ))}
 
-                <div className="flex items-center space-x-3 mt-6">
+                {/* <div className="flex items-center space-x-3 mt-6">
                     <input type="text" placeholder="Coupon code" className="border px-4 py-2 rounded w-full max-w-xs" />
                     <button className="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded">Apply coupon</button>
                     <button onClick={fetchCart} className="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded">Update cart</button>
-                </div>
+                </div>*/}
             </div>
 
             {/* Cart Totals */}
