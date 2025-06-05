@@ -1,6 +1,7 @@
 package com.TE_SpringBoot.MediMarketTE.dto.mapper;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.*;
+import com.TE_SpringBoot.MediMarketTE.dto.AvisDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
 //import com.TE_SpringBoot.MediMarketTE.dto.Panier.CartResponseDTO;
@@ -127,6 +128,15 @@ public class Mapper {
         return dto;
     }
 
+    public static AvisDTO mapAvisToAvisDTO(Avis avis) {
+        AvisDTO avisDTO = new AvisDTO();
+
+        avisDTO.setId(avis.getId());
+        avisDTO.setNote(avis.getNote());
+        avisDTO.setCommentaire(avis.getCommentaire());
+        avisDTO.setDate(avis.getDate());
+        return avisDTO;
+    }
 
 
     public static PanierDTO mapPanierToPanierDTO(Panier panier) {

@@ -1,5 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.dto.Response;
 
+import com.TE_SpringBoot.MediMarketTE.dto.AvisDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.CategorieDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
@@ -39,6 +40,7 @@ public class Response1 {
     private ProduitDTO produit;
     private CommandeDTO commande;
     private LigneCommandeDTO ligneCommande;
+    private AvisDTO avis;
 
     private List<UserDTO> userList;
     private List<UserGetDTO> userGetList;
