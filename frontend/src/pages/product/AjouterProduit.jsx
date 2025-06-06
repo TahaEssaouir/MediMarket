@@ -135,17 +135,33 @@ const AjouterProduit = () => {
 
                 <div>
                     <label className="block text-gray-700 font-medium mb-1">Catégorie</label>
-                    <select
-                        value={categorieId}
-                        onChange={(e) => setCategorieId(e.target.value)}
-                        required
-                        className="appearance-none w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none bg-white text-gray-800"
-                    >
-                        <option value="" disabled>-- Choisir une catégorie --</option>
-                        {categories.map(cat => (
-                            <option key={cat.id} value={cat.id}>{cat.nomCategorie}</option>
-                        ))}
-                    </select>
+
+                    <div className="relative">
+                        <select
+                            value={categorieId}
+                            onChange={(e) => setCategorieId(e.target.value)}
+                            required
+                            className="appearance-none w-full border border-gray-300 rounded-lg px-4 py-2 pr-10 focus:ring-2 focus:ring-teal-500 outline-none bg-white text-gray-800"
+                        >
+                            <option value="" disabled>-- Choisir une catégorie --</option>
+                            {categories.map(cat => (
+                                <option key={cat.id} value={cat.id}>{cat.nomCategorie}</option>
+                            ))}
+                        </select>
+
+                        {/* Flèche SVG */}
+                        <div className="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+                            <svg
+                                className="w-5 h-5 text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
 
 
