@@ -29,5 +29,6 @@ export class UserService {
       return this.http.get<{ userGetList: any[] }>(this.apiUrl1);
     }
 
- 
+
+
 }

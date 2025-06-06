@@ -34,6 +34,7 @@ import { UserComponent } from './components/user/user.component';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './authentication/interceptors/auth.interceptor';
 import { MatGridListModule } from '@angular/material/grid-list';
+import { DevenirVendorComponent } from './components/devenir-vendor/devenir-vendor.component';
 
 
 
@@ -51,7 +52,8 @@ import { MatGridListModule } from '@angular/material/grid-list';
     EditProduitDialogComponent,
     ViewProduitDialogComponent,
     UserComponent,
-    MainLayoutComponent
+    MainLayoutComponent,
+    DevenirVendorComponent
 
     
   ],

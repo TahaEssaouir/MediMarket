@@ -4,6 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.entities.VendorRequest;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.VendorRequestRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
+import com.TE_SpringBoot.MediMarketTE.dto.user.VendorRequestDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.VendorRequestService;
@@ -25,10 +26,10 @@ public class VendorController {
     private final VendorRequestRepository vendorRequestRepository;
     private final IUserService userService;
 
-    @GetMapping
-  //  @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<List<VendorRequest>> getAllRequests() {
-        return ResponseEntity.ok(vendorRequestRepository.findAll());
+    @GetMapping("/all-vendors")
+    //@PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<List<VendorRequestDTO>> getAllRequests() {
+        return ResponseEntity.ok(vendorRequestService.getAllRequests());
     }
 
     @PutMapping("/accept/{userId}")

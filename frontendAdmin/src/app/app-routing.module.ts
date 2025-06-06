@@ -13,6 +13,7 @@ import { AddProduitDialogComponent } from './components/produits/add-produit-dia
 import { EditProduitDialogComponent } from './components/produits/edit-produit-dialog/edit-produit-dialog.component';
 import { ViewProduitDialogComponent } from './components/produits/view-produit-dialog/view-produit-dialog.component';
 import { UserComponent } from './components/user/user.component';
+import {DevenirVendorComponent} from "./components/devenir-vendor/devenir-vendor.component";
 
 
 
@@ -38,6 +39,7 @@ const routes: Routes = [
           { path: 'edit-produit', component: EditProduitDialogComponent},
           { path: 'view-produit', component: ViewProduitDialogComponent},
           { path: 'user', component: UserComponent},
+          { path: 'vendor', component: DevenirVendorComponent},
           { path: '', redirectTo: 'home', pathMatch: 'full' }
         ]
       }
