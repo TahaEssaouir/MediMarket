@@ -10,6 +10,7 @@ import ProductDetails from "./pages/product/ProductDetails.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
 import {ToastContainer} from "react-toastify";
+import MonCompte from "./pages/MonCompte.jsx";
 
 const App = () => {
     return (
@@ -23,6 +24,8 @@ const App = () => {
                 <Route path="/cart" element={<Cart/>}/>
                 <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register />} />
+                <Route path="/mon-compte" element={<MonCompte />} />
+
 
             </Routes>
             <Footer/>

@@ -45,6 +45,7 @@ public class SecurityConfig {
             "/panierItems/**",
             "/carts/**",
             "/avis/**",
+            "/vendor/**",
             "/produits/upload/**",
 
     };

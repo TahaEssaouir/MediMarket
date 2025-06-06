@@ -48,6 +48,8 @@ public class Mapper {
         userGetDTO.setFullName(user.getFullName());
         userGetDTO.setEmail(user.getEmail());
         userGetDTO.setPhone(user.getPhone());
+        userGetDTO.setRole(user.getRole().name()); // ✅ Ajouté
+
         //userGetDTO.setPanierId(user.getPanier() != null ? user.getPanier().getId() : null);
 
         return userGetDTO;

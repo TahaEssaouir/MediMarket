@@ -290,7 +290,7 @@ const NavBar = () => {
 
                         <div className="ml-auto flex space-x-6 text-sm text-gray-600 font-medium">
                             <NavLink to="/orders" className="hover:text-teal-600">MES COMMANDES</NavLink>
-                            <NavLink to="/account" className="hover:text-green-600 font-bold">MON COMPTE</NavLink>
+                            <NavLink to="/mon-compte" className="hover:text-green-600 font-bold">MON COMPTE</NavLink>
                         </div>
                     </div>
                 </div>
