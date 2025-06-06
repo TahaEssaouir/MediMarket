@@ -83,7 +83,7 @@ public class UserService implements IUserService {
 
         var token = jwtService.generateToken(user);
         response.setToken(token);
-        //response.setRole(user.getRole().name());
+        response.setRole(user.getRole().name());
         response.setExpirationDate(jwtService.getExpirationDate());
         response.setMessage("Successfully logged in");
 

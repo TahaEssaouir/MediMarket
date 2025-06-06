@@ -16,16 +16,17 @@ const Login = () => {
                 password,
             });
 
-            const { token } = res.data;
+            const { token, role } = res.data;
 
             // ➤ 2. Stocker le token
             localStorage.setItem("token", token);
+            localStorage.setItem("role", role);
 
             // ➤ 3. Décoder le token pour extraire l’ID
             const payload = JSON.parse(atob(token.split('.')[1]));
             const userId = payload.id;
-
             localStorage.setItem("userId", userId);
+
 
             // ➤ 4. (Optionnel) Tu peux aussi récupérer le panier ici si tu veux
             // const panierRes = await axios.get(`http://localhost:9097/carts/user/${userId}`, {

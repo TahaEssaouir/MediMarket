@@ -11,6 +11,8 @@ import { FaCheck } from 'react-icons/fa';
 
 
 
+
+
 const NavBar = () => {
     const [showCategories, setShowCategories] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
@@ -55,6 +57,32 @@ const NavBar = () => {
         "Consommables Médicaux",
         "Orthopédie Et Diabète",
     ];
+
+    const [userRole, setUserRole] = useState("");
+
+    useEffect(() => {
+        const role = localStorage.getItem("role");
+        setUserRole(role);
+    }, []);
+
+
+
+    const [isFournisseur, setIsFournisseur] = useState(false);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                if (payload.role === "FOURNISSEUR") {
+                    setIsFournisseur(true);
+                }
+            } catch (e) {
+                console.error("Erreur décodage token", e);
+            }
+        }
+    }, []);
+
 
     return (
         <div>
@@ -285,6 +313,14 @@ const NavBar = () => {
 
                         <NavLink to="/" className="text-gray-700 hover:text-teal-600">ACCUEIL</NavLink>
                         <NavLink to="/products" className="text-gray-700 hover:text-teal-600">PRODUITS</NavLink>
+
+                        {userRole === "FOURNISSEUR" && (
+                            <NavLink to="/ajouter-produit" className="text-gray-700 hover:text-teal-600">
+                                AJOUTER PRODUIT
+                            </NavLink>
+                        )}
+
+
                         <NavLink to="/faq" className="text-gray-700 hover:text-teal-600">FAQ</NavLink>
                         <NavLink to="/contact" className="text-gray-700 hover:text-teal-600">CONTACT</NavLink>
 

@@ -1,5 +1,6 @@
 package com.TE_SpringBoot.MediMarketTE.config;
 
+import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.Getter;
@@ -11,6 +12,8 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 @Component
 @Getter
@@ -20,6 +23,7 @@ public class JWTService {
     private Date expirationDate= new Date(System.currentTimeMillis() + EXPIRATION_TIME);
     private final SecretKey Key;
 
+
     //  @Autowired
     public JWTService() {
         String SecretString = "3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b";
@@ -27,14 +31,20 @@ public class JWTService {
         this.Key = new SecretKeySpec(keyBytes, "HmacSHA256");
     }
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(User user) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("id", user.getId()); // Ajoute l'id
+        claims.put("role", user.getRole().name()); // Ajoute le rôle
+
         return Jwts.builder()
-                .subject(userDetails.getUsername())
+                .claims(claims)
+                .subject(user.getEmail()) // identifiant principal
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(expirationDate)
                 .signWith(Key)
                 .compact();
     }
+
 
     public String extractUsername(String token) {
         return extractClaims(token, Claims::getSubject);
