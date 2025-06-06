@@ -1,0 +1,10 @@
+.btn-outline-accepter {
+    border: 2px solid #2fd34a;
+    background-color: #04ae37;
+    color: white;
+}
+
+.btn-outline-accepter:hover {
+    background-color: #14bf1d;
+    color: #ffffff;
+}

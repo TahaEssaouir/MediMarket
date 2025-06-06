@@ -31,7 +31,7 @@
         <ng-container matColumnDef="action">
             <th mat-header-cell *matHeaderCellDef> Action </th>
             <td mat-cell *matCellDef="let req">
-                <button mat-raised-button color="primary" (click)="acceptRequest(req.userId)">
+                <button class="btn btn-outline-accepter"  mat-raised-button color="primary" (click)="acceptRequest(req.userId)">
                     Accepter
                 </button>
             </td>
