@@ -15,6 +15,7 @@
       <h3>{{ selectedUser.fullName }}</h3>
       <p><strong>Email :</strong> {{ selectedUser.email }}</p>
       <p><strong>Téléphone :</strong> {{ selectedUser.phone }}</p>
+      <p><strong>Role :</strong> {{ selectedUser.role }}</p>
       <p><strong>ID :</strong> {{ selectedUser.id }}</p>
     </div>
 
@@ -39,6 +40,7 @@
             <th>Nom Complet</th>
             <th>Email</th>
             <th>Téléphone</th>
+            <th>Role</th>
             <th>ID</th>
           </tr>
         </thead>
@@ -47,6 +49,7 @@
             <td>{{ user.fullName }}</td>
             <td>{{ user.email }}</td>
             <td>{{ user.phone }}</td>
+            <td>{{ user.role }}</td>
             <td>{{ user.id }}</td>
           </tr>
         </tbody>
