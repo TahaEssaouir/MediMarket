@@ -131,6 +131,39 @@ public class ProduitService implements IProduitService {
     }
 
 
+//    @Override
+//    public Response1 updateProduit(Long produitId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException {
+//        Response1 response = new Response1();
+//
+//        Produit produit = produitRepository.findById(produitId)
+//                .orElseThrow(() -> new OurExeption("Produit not found"));
+//
+//        if (!produit.getUser().getId().equals(userId)) {
+//            response.setMessage("Vous n'êtes pas autorisé à modifier ce produit.");
+//            return response;
+//        }
+//
+//        if (name != null) produit.setName(name);
+//        if (description != null) produit.setDescription(description);
+//        if (quantite != null) produit.setQuantite(quantite);
+//        if (prix != null) produit.setPrix(prix);
+//
+//        if (icon != null && !icon.isEmpty()) {
+//            String uniqueFileName = saveFileToDisk(icon, name.trim());
+//            produit.setIconData(icon.getBytes());
+//            produit.setIcon(imageUrl + '/' + uniqueFileName);
+//            produit.setIconPath(UPLOAD_DIR + '/' + name);
+//        }
+//
+//        Produit updatedProduit = produitRepository.save(produit);
+//        ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(updatedProduit);
+//        response.setProduit(produitDTO);
+//        response.setMessage("Produit mis à jour");
+//
+//        return response;
+//    }
+
+
     @Override
     public Response1 findByName(String name) {
         Response1 response = new Response1();

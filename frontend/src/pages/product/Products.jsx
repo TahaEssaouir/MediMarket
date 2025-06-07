@@ -41,6 +41,18 @@ const Products = () => {
         }
     };
 
+
+    {/*  const [userId, setUserId] = useState(null);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            setUserId(payload.id); // ou .userId selon ton token
+        }
+    }, []); */}
+
+
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
             <h2 className="text-3xl font-bold text-center text-gray-500 mb-10">TOUS LES PRODUITS</h2>
@@ -56,6 +68,11 @@ const Products = () => {
                                         <FaEye className="text-teal-600 text-xl" />
                                     </div>
                                 </Link>
+
+                                {/*  <Link to={`/update-produit/${prod.id}`} className="text-blue-500 hover:underline text-sm mt-2 block">
+                                    Modifier
+                                </Link>*/}
+
                             </div>
                         </div>
 

@@ -21,6 +21,8 @@ public interface IProduitService {
 
     ProduitDTO convertToDto(Produit product);
 
+    //Response1 updateProduit(Long produitId, Long userId, String name, String description, Integer quantite, BigDecimal prix, MultipartFile icon) throws IOException;
+
     Response1 updateProduitWithImage(Long produitId, String name, String description,BigDecimal prix, Integer  quantite, MultipartFile icon) throws IOException ;
 
     Response1 findByName(String name);

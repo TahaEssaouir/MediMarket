@@ -15,6 +15,7 @@ import AjouterProduit from "./pages/product/AjouterProduit.jsx";
 import AccountDetails from "./pages/AccountDetails.jsx";
 
 
+
 const App = () => {
     return (
         <BrowserRouter>
@@ -30,6 +31,7 @@ const App = () => {
                 <Route path="/mon-compte" element={<MonCompte />} />
                 <Route path="/ajouter-produit" element={<AjouterProduit />} />
                 <Route path="/mon-compte/details" element={<AccountDetails />} />
+                {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
 
 

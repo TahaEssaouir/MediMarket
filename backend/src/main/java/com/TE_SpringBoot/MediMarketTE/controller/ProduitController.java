@@ -1,13 +1,17 @@
 package com.TE_SpringBoot.MediMarketTE.controller;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Produit;
+import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
+import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.ProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.exceptions.ProductNotFoundException;
+import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.security.Principal;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
@@ -27,6 +32,8 @@ public class ProduitController {
     IProduitService produitService;
     @Autowired
     ProduitRepository produitRepository;
+    @Autowired
+    UserRepository userRepository;
 
     //  @PreAuthorize("hasAuthority('ADMIN')")
     @PostMapping("/add/{userId}/{categorieId}")
@@ -86,6 +93,31 @@ public class ProduitController {
         Response1 response = produitService.deleteProduit(produitId);
         return ResponseEntity.ok(response);
     }
+
+
+//    @PutMapping("/update/{id}")
+//    @PreAuthorize("hasAuthority('FOURNISSEUR')")
+//    public ResponseEntity<Response1> updateProduit(
+//            @PathVariable Long id,
+//            @RequestParam String name,
+//            @RequestParam String description,
+//            @RequestParam Integer quantite,
+//            @RequestParam BigDecimal prix,
+//            @RequestParam(required = false) MultipartFile icon,
+//            Principal principal) throws IOException {
+//
+//        User user = userRepository.findByEmail(principal.getName())
+//                .orElseThrow(() -> new RessourceNotFoundException("Utilisateur non trouvé"));
+//
+//        Response1 response = produitService.updateProduit(id, user.getId(), name, description, quantite, prix, icon);
+//
+//        if ("Vous n'êtes pas autorisé à modifier ce produit.".equals(response.getMessage())) {
+//            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
+//        }
+//
+//        return ResponseEntity.ok(response);
+//    }
+
 
 
     @PutMapping("/update/{produitId}")
