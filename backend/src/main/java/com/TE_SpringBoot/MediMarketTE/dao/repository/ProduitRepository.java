@@ -16,4 +16,6 @@ public interface ProduitRepository extends JpaRepository<Produit, Long> {
     @Query("SELECT p FROM Produit p WHERE p.name = :name")
     Optional<Produit> findFirstByName(String name);
 
+    List<Produit> findByNameContainingIgnoreCase(String name);
+
 }

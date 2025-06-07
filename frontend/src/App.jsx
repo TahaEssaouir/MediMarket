@@ -13,6 +13,7 @@ import {ToastContainer} from "react-toastify";
 import MonCompte from "./pages/MonCompte.jsx";
 import AjouterProduit from "./pages/product/AjouterProduit.jsx";
 import AccountDetails from "./pages/AccountDetails.jsx";
+import ProductDetailsName from "./pages/product/ProductDetailsName.jsx";
 
 
 
@@ -23,7 +24,7 @@ const App = () => {
             <Routes>
                 <Route path="/" element={<Home/>}/>
                 <Route path="/products" element={<Products/>}/>
-                <Route path="/products/:id" element={<ProductDetails />} />
+                <Route path="/products/:name" element={<ProductDetails />} />
                 <Route path="/about" element={<About/>}/>
                 <Route path="/cart" element={<Cart/>}/>
                 <Route path="/login" element={<Login/>}/>
@@ -31,6 +32,7 @@ const App = () => {
                 <Route path="/mon-compte" element={<MonCompte />} />
                 <Route path="/ajouter-produit" element={<AjouterProduit />} />
                 <Route path="/mon-compte/details" element={<AccountDetails />} />
+                <Route path="/produit/:slug" element={<ProductDetailsName />} />
                 {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
 

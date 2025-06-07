@@ -108,6 +108,16 @@ public class ProduitService implements IProduitService {
 
     }
 
+    @Override
+    public Response1 findByName(String name) {
+        Response1 response = new Response1();
+        List<Produit> produits = produitRepository.findByNameContainingIgnoreCase(name);
+        response.setProduitList(Mapper.mapProduitListToProduitListDTO(produits));
+        return response;
+    }
+
+
+
     public Response1 updateProduitWithImage(Long produitId, String name, String description, BigDecimal prix, Integer quantite, MultipartFile icon) throws IOException {
         Response1 response = new Response1();
         Produit produit = produitRepository.findById(produitId).orElseThrow(() -> new OurExeption("Produit not found"));
@@ -164,16 +174,16 @@ public class ProduitService implements IProduitService {
 //    }
 
 
-    @Override
-    public Response1 findByName(String name) {
-        Response1 response = new Response1();
-
-        Produit produit = produitRepository.findFirstByName(name).orElseThrow(() -> new OurExeption("Produit not found"));
-            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
-            response.setProduit(produitDTO);
-
-        return response;
-    }
+//    @Override
+//    public Response1 findByName(String name) {
+//        Response1 response = new Response1();
+//
+//        Produit produit = produitRepository.findFirstByName(name).orElseThrow(() -> new OurExeption("Produit not found"));
+//            ProduitDTO produitDTO = Mapper.mapProduitToProduitDTO(produit);
+//            response.setProduit(produitDTO);
+//
+//        return response;
+//    }
 
     @Override
     public Response1 getAllProduits() {

@@ -7,8 +7,7 @@ import { MdKeyboardArrowDown } from 'react-icons/md';
 import axios from "axios";
 import { FaRegEye } from 'react-icons/fa';
 import { FaCheck } from 'react-icons/fa';
-
-
+import { useNavigate } from "react-router-dom";
 
 
 
@@ -48,8 +47,53 @@ const NavBar = () => {
         }
     };
 
-    {/**/}
+    {/*Pour chercher un produit par son nom*/}
+    const [searchTerm, setSearchTerm] = useState("");
+    const [searchResults, setSearchResults] = useState([]);
+    const [showSearchResults, setShowSearchResults] = useState(false);
 
+    const slugify = (name) => {
+        return name
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '') // retirer caractères spéciaux
+            .replace(/\s+/g, '-')         // remplacer espaces par -
+            .replace(/-+/g, '-');         // éviter les tirets doublés
+    };
+
+    const navigate = useNavigate();
+
+
+
+    useEffect(() => {
+        const delayDebounceFn = setTimeout(() => {
+            if (searchTerm.trim() !== "") {
+                axios.get(`http://localhost:9097/produits/get-by-titre/${searchTerm}`)
+                    .then(res => {
+                        if (res.data.produitList) {
+                            setSearchResults(res.data.produitList);
+                            setShowSearchResults(true);
+                        } else {
+                            setSearchResults([]);
+                            setShowSearchResults(false);
+                        }
+                    })
+                    .catch(err => {
+                        console.error("Erreur recherche dynamique :", err);
+                        setSearchResults([]);
+                        setShowSearchResults(false);
+                    });
+            } else {
+                setSearchResults([]);
+                setShowSearchResults(false);
+            }
+        }, 300); // anti-spam de 300ms
+
+        return () => clearTimeout(delayDebounceFn);
+    }, [searchTerm]);
+
+
+
+    {/**/}
     const categories = [
         "Autre",
         "Consommable Dentaire",
@@ -90,27 +134,71 @@ const NavBar = () => {
             </div>
 
             <header className="bg-white shadow-md sticky top-0 z-50">
+                {/*LOGO*/}
                 <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
                     <NavLink to="/" className="flex items-center space-x-2">
-                        <img src="/logo.png" alt="logo" className="h-10 w-auto" />
+                        <img src="/logo.png" alt="logo" className="h-10 w-auto"/>
                     </NavLink>
 
-                    <div className="flex-grow max-w-2xl w-full">
-                        <div className="flex rounded-md overflow-hidden border border-gray-300">
-                            <input
-                                type="text"
-                                placeholder="Search for products"
-                                className="flex-grow p-2 text-gray-700 outline-none"
-                            />
-                            <div className="flex items-center px-3 bg-gray-100 border-l border-gray-300 text-gray-600">
-                                <span>ALL</span>
-                                <MdKeyboardArrowDown />
+                    <div className="flex-grow max-w-2xl w-full relative">
+                        {/* Champ de recherche */}
+                        <input
+                            type="text"
+                            placeholder="Search for products"
+                            className="w-full p-3 border border-gray-300 rounded-md shadow-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-teal-500"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+
+                        {/* Résultats dynamiques */}
+                        {showSearchResults && searchResults.length > 0 && (
+                            <div
+                                className="absolute w-full bg-white mt-1 rounded-md shadow-lg border border-gray-200 z-50 max-h-96 overflow-y-auto">
+                                {searchResults.map((product) => (
+                                    <div
+                                        key={product.id}
+                                        className="flex items-center justify-between px-4 py-3 hover:bg-gray-50 border-b"
+                                    >
+                                        {/* Image + nom + prix */}
+                                        <div
+                                            className="flex items-center space-x-3 cursor-pointer"
+                                            onClick={() => navigate(`/produit/${slugify(product.name)}`)}
+                                        >
+                                            <img
+                                                src={product.icon}
+                                                alt={product.name}
+                                                className="w-16 h-16 rounded border object-contain"
+                                            />
+                                            <div className="flex flex-col">
+                                                <p className="text-sm font-semibold uppercase text-gray-800">
+                                                    {product.name}
+                                                </p>
+                                                <div className="flex items-center space-x-2">
+                                                    {product.ancienPrix && (
+                                                        <p className="text-xs line-through text-gray-400">
+                                                            {product.ancienPrix} DH
+                                                        </p>
+                                                    )}
+                                                    <p className="text-sm font-bold text-teal-600">{product.prix} DH</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        {/* Bouton add to cart */}
+                                        <button
+                                            onClick={() => handleAddToCart(product.id)}
+                                            className="text-sm text-blue-600 hover:underline"
+                                        >
+                                            Add to cart
+                                        </button>
+                                    </div>
+                                ))}
+
                             </div>
-                            <button className="bg-teal-500 hover:bg-teal-600 text-white px-4">
-                                🔍
-                            </button>
-                        </div>
+                        )}
                     </div>
+
 
                     <div className="flex items-center space-x-5 text-gray-700">
                         <div className="flex items-center space-x-2">
@@ -169,7 +257,9 @@ const NavBar = () => {
                                                             className="text-red-500 text-xl absolute right-0 top-0 opacity-0 group-hover:opacity-100 transition"
                                                             onMouseDown={async () => {
                                                                 try {
-                                                                    {/**/}   const cartId = localStorage.getItem("panierId"); // 🔑 le bon ID du panier
+                                                                    {/**/
+                                                                    }
+                                                                    const cartId = localStorage.getItem("panierId"); // 🔑 le bon ID du panier
                                                                     await axios.delete(`http://localhost:9097/panierItems/cart/${cartId}/item/${item.produitDTO.id}/remove`);
                                                                     fetchCartPreview(); // 🔁 recharge les données
                                                                 } catch (e) {
@@ -295,9 +385,9 @@ const NavBar = () => {
                         <div className="relative">
                             <button onClick={toggleCategories}
                                     className="bg-teal-600 text-white px-4 py-2 rounded flex items-center space-x-2">
-                                <FaBars />
+                                <FaBars/>
                                 <span>CATÉGORIES</span>
-                                <MdKeyboardArrowDown />
+                                <MdKeyboardArrowDown/>
                             </button>
                             {showCategories && (
                                 <ul className="absolute left-0 mt-2 bg-white border rounded shadow-md w-60 z-50">

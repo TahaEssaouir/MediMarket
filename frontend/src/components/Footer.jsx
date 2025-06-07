@@ -65,7 +65,7 @@ const Footer = () => {
                         <h4 className="text-lg font-semibold mt-7 mb-3 border-b border-white pb-1">Mon Espace</h4>
                         <ul className="space-y-2 text-sm text-green-100">
                             {[
-                                { href: '#', label: 'Mon compte' },
+                                { href: '/mon-compte', label: 'Mon compte' },
                                 { href: '#', label: 'Mes commandes' }
                             ].map((item, index) => (
                                 <li

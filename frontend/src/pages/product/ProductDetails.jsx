@@ -5,23 +5,76 @@ import { FaShoppingCart } from "react-icons/fa";
 import { toast } from 'react-toastify';
 
 const ProductDetails = () => {
-    const { id } = useParams();
+    const { name } = useParams();
     const navigate = useNavigate();
     const [produit, setProduit] = useState(null);
 
     useEffect(() => {
         const fetchProduct = async () => {
             try {
-                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${id}`);
+                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${name}`);
+                console.log("Réponse backend :", res.data); // 👈 ajoute ceci
                 if (res.data && res.data.produit) {
                     setProduit(res.data.produit);
+                } else {
+                    console.warn("Produit introuvable ou vide");
                 }
             } catch (err) {
                 console.error("Erreur lors du chargement du produit :", err);
             }
         };
         fetchProduct();
-    }, [id]);
+    }, [name]);
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${name}`);
+                console.log("Réponse backend :", res.data); // 👈 ajoute ceci
+                if (res.data && res.data.produit) {
+                    setProduit(res.data.produit);
+                } else {
+                    console.warn("Produit introuvable ou vide");
+                }
+            } catch (err) {
+                console.error("Erreur lors du chargement du produit :", err);
+            }
+        };
+        fetchProduct();
+    }, [name]);
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${name}`);
+                console.log("Réponse backend :", res.data); // 👈 ajoute ceci
+                if (res.data && res.data.produit) {
+                    setProduit(res.data.produit);
+                } else {
+                    console.warn("Produit introuvable ou vide");
+                }
+            } catch (err) {
+                console.error("Erreur lors du chargement du produit :", err);
+            }
+        };
+        fetchProduct();
+    }, [name]);
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${name}`);
+                console.log("Réponse backend :", res.data); // 👈 ajoute ceci
+                if (res.data && res.data.produit) {
+                    setProduit(res.data.produit);
+                } else {
+                    console.warn("Produit introuvable ou vide");
+                }
+            } catch (err) {
+                console.error("Erreur lors du chargement du produit :", err);
+            }
+        };
+        fetchProduct();
+    }, [name]);
+
+
 
     const handleAddToCart = async () => {
         try {
