@@ -55,7 +55,7 @@ const Cart = () => {
     return (
         <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="md:col-span-2">
-                <h1 className="text-3xl font-bold mb-6">CART</h1>
+                <h1 className="text-3xl text-gray-600 font-bold mb-6">CART</h1>
 
                 <div className="bg-blue-100 border border-dashed border-blue-400 p-4 rounded mb-6">
                     <p className="text-blue-800 font-semibold text-sm">
@@ -75,7 +75,7 @@ const Cart = () => {
                             <img src={item.produitDTO.icon} alt={item.produitDTO.name} className="w-16 h-16 object-contain rounded" />
                             <div>
                                 <h3 className="font-semibold">{item.produitDTO.name}</h3>
-                                <p className="text-sm text-gray-500">VENDOR:</p>
+                                {/*    <p className="text-sm text-gray-500">VENDOR:</p> */}
                                 <p className="text-teal-600">{item.produitDTO.prix} DH x {item.quantity}</p>
                             </div>
                         </div>

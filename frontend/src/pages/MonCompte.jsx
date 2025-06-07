@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { NavLink } from 'react-router-dom';
+import AccountDetails from "./AccountDetails";
+
 
 
 const MonCompte = () => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [activeTab, setActiveTab] = useState("dashboard");
 
 
     useEffect(() => {
@@ -54,18 +56,23 @@ const MonCompte = () => {
                 {/* Sidebar */}
                 <div className="w-1/4 border-r pr-6">
                     <ul className="space-y-4 text-gray-700 font-medium">
-                        <li className="text-black-600 hover:bg-teal-100 hover:text-teal-800 px-3 py-2 rounded cursor-pointer transition">
+                        <li
+                            className={`cursor-pointer px-3 py-2 rounded transition ${activeTab === 'dashboard' ? 'bg-teal-100 text-teal-800' : 'hover:bg-teal-100 text-black-600'}`}
+                            onClick={() => setActiveTab("dashboard")}
+                        >
                             Dashboard
                         </li>
+
                         <li className="text-black-600 hover:bg-teal-100 hover:text-teal-800 px-3 py-2 rounded cursor-pointer transition">
                             Orders
                         </li>
-                        <NavLink
-                            to="/mon-compte/details"
-                            className="text-black-600 hover:bg-teal-100 hover:text-teal-800 px-3 py-2 rounded cursor-pointer transition block"
+                        <li
+                            className={`cursor-pointer px-3 py-2 rounded transition ${activeTab === 'details' ? 'bg-teal-100 text-teal-800' : 'hover:bg-teal-100 text-black-600'}`}
+                            onClick={() => setActiveTab("details")}
                         >
                             Account details
-                        </NavLink>
+                        </li>
+
 
                         <li
                             className="text-red-500 hover:bg-red-100 hover:text-red-700 px-3 py-2 rounded cursor-pointer transition"
@@ -78,31 +85,34 @@ const MonCompte = () => {
                 </div>
 
                 {/* Main Content */}
-                <div className="flex-1  space-y-4">
-                    <p className="text-2xl">
-                        Bienvenue <strong className="text-green-600 text-xl"> {user.fullName}</strong>
-                    </p>
+                <div className="flex-1 space-y-4">
+                    {activeTab === "dashboard" && user && (
+                        <>
+                            <p className="text-2xl">Bienvenue <strong
+                                className="text-green-600 text-xl">{user.fullName}</strong></p>
+                            <p>Depuis le tableau de bord de votre compte, vous pouvez consulter vos commandes récentes,
+                                modifier votre mot de passe et les détails de votre compte.</p>
+                            <p className="text-2xl mt-15">
+                                Votre rôle : <span className="font-semibold text-green-600 text-xl">{user.role}</span>
+                            </p>
+                            <p>Les vendeurs peuvent vendre des produits et gérer un magasin avec un tableau de bord de
+                                vendeur.</p>
 
-                    <p>Depuis le tableau de bord de votre compte, vous pouvez consulter vos commandes récentes,
-                        modifier votre mot de passe et les détails de votre compte.</p>
-
-                    <p className="text-2xl mt space-y-4 mt-15">
-                        Votre rôle : <span className="font-semibold text-green-600 mt-6 text-xl">{user.role}</span>
-                    </p>
-                    <p>Les vendeurs peuvent vendre des produits et gérer un magasin avec un tableau de bord de
-                        vendeur.</p>
-
-                    {/* Become a Vendor Button */}
-                    {user.role?.toUpperCase() === "USER" && (
-                        <button
-                            className="mt-4 px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700"
-                            onClick={handleBecomeVendor}
-                        >
-                            Become a Vendor
-                        </button>
-
+                            {user.role?.toUpperCase() === "USER" && (
+                                <button
+                                    className="mt-4 px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700"
+                                    onClick={handleBecomeVendor}
+                                >
+                                    Become a Vendor
+                                </button>
+                            )}
+                        </>
                     )}
+
+                    {activeTab === "details" && <AccountDetails/>}
                 </div>
+
+
             </div>
         </div>
     );

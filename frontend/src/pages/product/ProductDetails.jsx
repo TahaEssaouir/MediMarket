@@ -59,7 +59,7 @@ const ProductDetails = () => {
                 <img src={produit.icon} alt={produit.name} className="w-full h-auto object-contain rounded shadow"/>
                 <div>
 
-                    <h1 className="text-2xl font-bold text-gray-700 mb-2">{produit.name}</h1>
+                    <h1 className="text-2xl font-bold text-gray-600 mb-2">{produit.name}</h1>
                     <p className="text-xl font-bold text-teal-600 mb-4">{produit.prix} DH</p>
                     <p className="text-gray-700 mb-4 text-lg">{produit.description}</p>
                     {produit.categorie && (
