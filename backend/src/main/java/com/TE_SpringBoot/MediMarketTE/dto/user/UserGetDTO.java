@@ -13,6 +13,6 @@ public class UserGetDTO {
     private String fullName;
     private String email;
     private String phone;
-    private String role;// ✅ Ajouté
+    private String role;
 
 }

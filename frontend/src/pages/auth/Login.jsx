@@ -1,6 +1,6 @@
-
 import React, { useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 const Login = () => {
     const [email, setEmail] = useState("");
@@ -10,7 +10,6 @@ const Login = () => {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
-            // ➤ 1. Authentifier l’utilisateur
             const res = await axios.post("http://localhost:9097/auth/login", {
                 email,
                 password,
@@ -18,29 +17,20 @@ const Login = () => {
 
             const { token, role } = res.data;
 
-            // ➤ 2. Stocker le token
             localStorage.setItem("token", token);
             localStorage.setItem("role", role);
 
-            // ➤ 3. Décoder le token pour extraire l’ID
             const payload = JSON.parse(atob(token.split('.')[1]));
             const userId = payload.id;
             localStorage.setItem("userId", userId);
 
-
-            // ➤ 4. (Optionnel) Tu peux aussi récupérer le panier ici si tu veux
-            // const panierRes = await axios.get(`http://localhost:9097/carts/user/${userId}`, {
-            //     headers: { Authorization: `Bearer ${token}` }
-            // });
-            // const panierId = panierRes.data.data.id;
-            // localStorage.setItem("panierId", panierId);
-
-            alert("Connexion réussie");
-            window.location.href = "/";
-
+            toast.success("Connexion réussie !");
+            setTimeout(() => {
+                window.location.href = "/";
+            }, 1000); // Laisse le toast s'afficher
         } catch (err) {
             console.error("Erreur login :", err);
-            setError("Email ou mot de passe invalide.");
+            toast.error("Email ou mot de passe invalide.");
         }
     };
 
