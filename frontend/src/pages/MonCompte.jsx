@@ -4,7 +4,6 @@ import { toast } from "react-toastify";
 import AccountDetails from "./AccountDetails";
 
 
-
 const MonCompte = () => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -43,9 +42,13 @@ const MonCompte = () => {
     };
 
     const handleLogout = () => {
-        localStorage.clear();
-        window.location.href = "/login";
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("panierId"); // 👈 Ajoute ceci pour vider le panier de l'ancien user
+        window.location.href = "/login"; // redirection vers login
     };
+
 
     if (loading) return <div className="text-center py-10">Chargement...</div>;
 

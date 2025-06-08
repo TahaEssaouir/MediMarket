@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
+
 
 const Register = () => {
     const [fullName, setFullName] = useState("");
@@ -20,17 +22,45 @@ const Register = () => {
             });
 
             if (res.data?.registerUserDto) {
-                setSuccess("Compte créé avec succès !");
+                const loginRes = await axios.post("http://localhost:9097/auth/login", {
+                    email,
+                    password,
+                });
+
+                const { token, role } = loginRes.data;
+
+                localStorage.setItem("token", token);
+                localStorage.setItem("role", role);
+
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const userId = payload.id;
+                localStorage.setItem("userId", userId);
+
+                // Récupération panier
+                try {
+                    const cartRes = await axios.get(`http://localhost:9097/carts/user/${userId}/my-cart-id`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    const panierId = cartRes.data.data;
+                    localStorage.setItem("panierId", panierId);
+                } catch (error) {
+                    console.error("Erreur récupération panier :", error);
+                }
+
+                // ✅ Rechargement global pour que NavBar, Cart, etc. soient bien mis à jour
+                toast.success("Inscription réussie !");
                 setTimeout(() => {
-                    window.location.href = "/login";
-                }, 1500);
+                    window.location.href = "/";
+                }, 1000);
             } else {
                 setError(res.data.message || "Une erreur s’est produite.");
             }
         } catch (err) {
+            console.error("Erreur inscription :", err);
             setError("Erreur lors de l’inscription.");
         }
     };
+
 
     return (
         <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">

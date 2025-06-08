@@ -25,7 +25,7 @@ const NavBar = () => {
 
     const fetchCartPreview = async () => {
         const token = localStorage.getItem("token");
-        const cartId = 1; // À adapter selon l'utilisateur connecté
+        const cartId = localStorage.getItem("panierId");
 
         if (!token || !cartId) return;
 

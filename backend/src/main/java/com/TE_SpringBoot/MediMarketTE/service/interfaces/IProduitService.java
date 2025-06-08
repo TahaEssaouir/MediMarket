@@ -15,7 +15,7 @@ public interface IProduitService {
 
     Response1 getProduitById(String produitId);
 
-    Response1 getProductById2(String name);
+    Response1 getProductById2(String produitId);
 
     Produit getProductById1(Long produitId);
 

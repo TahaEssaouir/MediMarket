@@ -35,21 +35,34 @@ public class CommandeService implements ICommandeService {
 
     @Transactional
     @Override
-    public Commande placeOrder(Long userId)  {
+    public Commande placeOrder(Long userId, String adresseLivraison) {
         Panier panier = cartService.getCartByUserId(userId);
-        Commande commande = createOrder(panier);
+        Commande commande = createOrder(panier, adresseLivraison);
         List<LigneCommande> orderItemList = createOrderItems(commande, panier);
         commande.setLigneCommandes(new HashSet<>(orderItemList));
         commande.setTotalAmount(calculateTotalAmount(orderItemList));
-        Commande saveOrder= commandeRepository.save(commande);
+
+        Commande saveOrder = commandeRepository.save(commande);
 
         // Réinitialiser le montant total du panier à 0.00
         cartService.resetCartTotalAmount(panier.getId());
 
         // Vider le panier après la commande
         cartService.clearCart(panier.getId());
+
         return saveOrder;
     }
+
+    // 🔧 Méthode modifiée pour inclure l'adresse de livraison
+    private Commande createOrder(Panier panier, String adresseLivraison) {
+        Commande order = new Commande();
+        order.setUser(panier.getUser());
+        order.setStatut(StatutCommande.EN_ATTENTE);
+        order.setOrderDate(LocalDate.now());
+        order.setAdresseLivraison(adresseLivraison); // Correction ici
+        return order;
+    }
+
 
 //pour changer
     @Override

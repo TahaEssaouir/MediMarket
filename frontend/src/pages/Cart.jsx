@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { FaTrash } from 'react-icons/fa';
+import {FaCheck, FaTrash} from 'react-icons/fa';
+import {NavLink} from "react-router-dom";
 
 const Cart = () => {
-    const cartId = 1;
+    const cartId = localStorage.getItem("panierId");
+
     const FREE_SHIPPING_THRESHOLD = 500;
     const [cart, setCart] = useState(null);
     const [shippingCost, setShippingCost] = useState(35); // Autres villes par défaut
@@ -140,9 +142,14 @@ const Cart = () => {
                     <span className="text-teal-700 font-bold">{total.toFixed(2)} DH</span>
                 </div>
 
-                <button className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 rounded shadow">
-                    Proceed to checkout
-                </button>
+                <NavLink
+                    to="/checkout"
+                    className="group mt-4 w-1/2 bg-teal-400 hover:bg-green-400 text-white py-4 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300">
+                    Checkout
+                    <FaCheck
+                        className="opacity-0 group-hover:opacity-100 translate-x-3 group-hover:translate-x-2 transition duration-300"/>
+
+                </NavLink>
             </div>
         </div>
     );

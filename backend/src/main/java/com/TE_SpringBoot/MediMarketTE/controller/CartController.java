@@ -55,4 +55,17 @@ public class CartController {
         }
     }
 
+    @GetMapping("/user/{userId}/my-cart-id")
+    public ResponseEntity<ApiResponse> getCartIdByUserId(@PathVariable Long userId) {
+        try {
+            Panier cart = cartService.getCartByUserId(userId);
+            if (cart == null) throw new RessourceNotFoundException("Panier non trouvé");
+
+            return ResponseEntity.ok(new ApiResponse("Success", cart.getId()));
+        } catch (RessourceNotFoundException e) {
+            return ResponseEntity.status(NOT_FOUND).body(new ApiResponse(e.getMessage(), null));
+        }
+    }
+
+
 }

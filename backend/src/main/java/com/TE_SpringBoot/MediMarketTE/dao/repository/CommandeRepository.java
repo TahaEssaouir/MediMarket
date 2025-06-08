@@ -9,7 +9,5 @@ public interface CommandeRepository extends JpaRepository<Commande, Long> {
 
       //Récupérer les produits par user
       List<Commande> findByUserId(Long userId);
-
         //  Optional<Commande> findByNomCommande(String nomCommande);
-
 }

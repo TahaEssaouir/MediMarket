@@ -7,8 +7,7 @@ import java.util.List;
 
 public interface ICommandeService {
 
-
-    Commande placeOrder(Long userId);
+    Commande placeOrder(Long userId,String adresseLivraison);
 
     CommandeDTO getOrder(Long commandeId);
 
@@ -16,15 +15,4 @@ public interface ICommandeService {
 
     //Convert Order object to OrderDto object
     CommandeDTO convertToDto(Commande order);
-
-
-//
-//    Response1 saveCommande(Long userId, Commande commande);
-//
-//   // Response1 findByNomCommande(String nomCommande);
-//
-//    Response1 deleteCommande(Long commandeId);
-//
-//    Response1 getAllCommandes();
-
 }

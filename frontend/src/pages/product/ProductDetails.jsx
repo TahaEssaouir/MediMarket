@@ -12,7 +12,7 @@ const ProductDetails = () => {
     useEffect(() => {
         const fetchProduct = async () => {
             try {
-                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${id}`);
+                const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${id}`)
                 if (res.data && res.data.produit) {
                     setProduit(res.data.produit);
                 }

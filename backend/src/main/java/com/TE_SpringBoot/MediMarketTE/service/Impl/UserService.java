@@ -12,6 +12,7 @@ import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
 import com.TE_SpringBoot.MediMarketTE.config.JWTService;
+import com.TE_SpringBoot.MediMarketTE.service.interfaces.panier.ICartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -34,6 +35,9 @@ public class UserService implements IUserService {
     private JWTService jwtService;
     @Autowired
     private AuthenticationManager authenticationManager;
+    @Autowired
+    private ICartService cartService;
+
 
 
     @Override
@@ -42,36 +46,30 @@ public class UserService implements IUserService {
         try {
             if (user.getRole() == null) {
                 user.setRole(Role.USER);
-            } else {
-                // Vérifier que le rôle fourni est bien un des rôles valides
-                boolean roleValide = false;
-                for (Role r : Role.values()) {
-                    if (r == user.getRole()) {
-                        roleValide = true;
-                        break;
-                    }
-                }
-                if (!roleValide) {
-                    throw new OurExeption("Rôle non valide : " + user.getRole());
-                }
             }
 
-            if (userRepository.existsByEmail(user.getEmail()) ) {
+            if (userRepository.existsByEmail(user.getEmail())) {
                 throw new OurExeption(user.getEmail() + " is already registered");
             }
+
             user.setPassword(passwordEncoder.encode(user.getPassword()));
-            User saveUser = userRepository.save(user);
-            RegisterUserDto registerUserDto = Mapper.mapRegisterUserDtoToRegisterUserDto(saveUser);
+            User savedUser = userRepository.save(user);
+
+            //  Ajoute automatiquement un panier
+            cartService.initializeNewCart(savedUser);
+
+            RegisterUserDto registerUserDto = Mapper.mapRegisterUserDtoToRegisterUserDto(savedUser);
             response.setRegisterUserDto(registerUserDto);
 
-        }catch (OurExeption e){
+        } catch (OurExeption e) {
             response.setMessage(e.getMessage());
-
-        } catch (Exception e){
-            response.setMessage("Error Registration" + e.getMessage());
+        } catch (Exception e) {
+            response.setMessage("Error Registration: " + e.getMessage());
         }
+
         return response;
     }
+
 
     @Override
     public Response1 login(LoginRequest loginRequest) {
@@ -169,8 +167,6 @@ public class UserService implements IUserService {
 
         User updateUser =userRepository.save(user);
         UserGetDTO userDTO = Mapper.mapUserGetToUserGetDTO(updateUser);
-
-        //response.setMessage("successful");
         response.setUserGetDTO(userDTO);
 
         return response;
@@ -184,7 +180,5 @@ public class UserService implements IUserService {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
     }
-
-
 }
 

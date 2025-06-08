@@ -81,7 +81,6 @@ public class CartItemService  implements ICartItemService {
 
     }
 
-
     @Override
     public LignePanier getCartItem(Long cartId, Long productId) {
         Panier cart=cartService.getCart(cartId);

@@ -15,5 +15,6 @@ public class CommandeDTO {
     private LocalDate orderDate;
     private BigDecimal totalAmount;
     private StatutCommande statut;
+    private String adresseLivraison;
     private List<LigneCommandeDTO> items;
 }

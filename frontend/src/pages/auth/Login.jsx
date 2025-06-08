@@ -10,6 +10,10 @@ const Login = () => {
     const handleLogin = async (e) => {
         e.preventDefault();
         try {
+            // 🔁 ÉTAPE 1 : Nettoyer toutes les anciennes données
+            localStorage.clear(); // important pour éviter conflits de panier/token précédents
+
+            // 🔐 ÉTAPE 2 : Connexion
             const res = await axios.post("http://localhost:9097/auth/login", {
                 email,
                 password,
@@ -24,15 +28,29 @@ const Login = () => {
             const userId = payload.id;
             localStorage.setItem("userId", userId);
 
+            // 🛒 ÉTAPE 3 : Récupérer le panierId de cet utilisateur
+            try {
+                const cartRes = await axios.get(`http://localhost:9097/carts/user/${userId}/my-cart-id`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                const panierId = cartRes.data.data;
+                localStorage.setItem("panierId", panierId);
+            } catch (error) {
+                console.error("Erreur récupération panier :", error);
+            }
+
             toast.success("Connexion réussie !");
             setTimeout(() => {
                 window.location.href = "/";
-            }, 1000); // Laisse le toast s'afficher
+            }, 1000);
         } catch (err) {
             console.error("Erreur login :", err);
             toast.error("Email ou mot de passe invalide.");
         }
     };
+
+
+
 
     return (
         <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
