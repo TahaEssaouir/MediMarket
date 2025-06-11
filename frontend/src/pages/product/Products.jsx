@@ -4,9 +4,11 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { FaEye, FaShoppingCart } from "react-icons/fa";
 import { toast } from 'react-toastify';
+import { useCart } from "../../context/CartContext.jsx";
 
 const Products = () => {
     const [produits, setProduits] = useState([]);
+    const { updateCartCount } = useCart();
 
     useEffect(() => {
         const fetchProduits = async () => {
@@ -35,6 +37,7 @@ const Products = () => {
                     Authorization: `Bearer ${token}`
                 }
             });
+            updateCartCount(); // 🔁 MAJ immédiate du NavBar
             toast.success("Produit ajouté au panier !");
         } catch (error) {
             console.error("Erreur ajout panier:", error);
@@ -56,7 +59,7 @@ const Products = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
-            <h2 className="text-3xl font-bold text-center text-gray-500 mb-10">TOUS LES PRODUITS</h2>
+            <h2 className="text-3xl font-bold text-center text-gray-700 mb-10">TOUS LES PRODUITS</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
                 {produits.map(prod => (
                     <div key={prod.id} className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
@@ -86,6 +89,7 @@ const Products = () => {
                             <ul className="text-xs text-gray-600 mt-2 space-y-1">
                                 <li>✓ LIVRAISON PARTOUT AU MAROC</li>
                                 <li>✓ FLEXIBILITÉ DE PAIEMENT</li>
+                                <li>✓ PAIEMENT CASH À LA LIVRAISON</li>
                             </ul>
                             <button
                                 onClick={() => handleAddToCart(prod.id)}

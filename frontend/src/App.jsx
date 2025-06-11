@@ -15,34 +15,35 @@ import AjouterProduit from "./pages/product/AjouterProduit.jsx";
 import AccountDetails from "./pages/AccountDetails.jsx";
 import ProductDetailsName from "./pages/product/ProductDetailsName.jsx";
 import Checkout from "./pages/Checkout.jsx"; {/**/}
-
+import { CartProvider } from "./context/CartContext.jsx";
 
 
 const App = () => {
     return (
-        <BrowserRouter>
-            <NavBar/>
-            <Routes>
-                <Route path="/" element={<Home/>}/>
-                <Route path="/products" element={<Products/>}/>
-                <Route path="/products/:id" element={<ProductDetails />} />
-                <Route path="/about" element={<About/>}/>
-                <Route path="/cart" element={<Cart/>}/>
-                <Route path="/login" element={<Login/>}/>
-                <Route path="/register" element={<Register />} />
-                <Route path="/mon-compte" element={<MonCompte />} />
-                <Route path="/ajouter-produit" element={<AjouterProduit />} />
-                <Route path="/mon-compte/details" element={<AccountDetails />} />
-                <Route path="/produit/:slug" element={<ProductDetailsName />} />
-               <Route path="/checkout" element={<Checkout />} />
-                {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
+        <CartProvider>
+            <BrowserRouter>
+                <NavBar/>
+                <Routes>
+                    <Route path="/" element={<Home/>}/>
+                    <Route path="/products" element={<Products/>}/>
+                    <Route path="/products/:id" element={<ProductDetails />} />
+                    <Route path="/about" element={<About/>}/>
+                    <Route path="/cart" element={<Cart/>}/>
+                    <Route path="/login" element={<Login/>}/>
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/mon-compte" element={<MonCompte />} />
+                    <Route path="/ajouter-produit" element={<AjouterProduit />} />
+                    <Route path="/mon-compte/details" element={<AccountDetails />} />
+                    <Route path="/produit/:slug" element={<ProductDetailsName />} />
+                   <Route path="/checkout" element={<Checkout />} />
+                    {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
+                </Routes>
 
-
-            </Routes>
-            <Footer/>
-            <ToastContainer/>
-        </BrowserRouter>
-    )
-}
+                <Footer/>
+                <ToastContainer/>
+            </BrowserRouter>
+        </CartProvider>
+    );
+};
 export default App;

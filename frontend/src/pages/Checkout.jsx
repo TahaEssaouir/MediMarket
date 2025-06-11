@@ -6,6 +6,8 @@ const Checkout = () => {
     const [adresseLivraison, setAdresseLivraison] = useState("");
     const [shippingCost, setShippingCost] = useState(35);
     const [cart, setCart] = useState(null);
+    const [adresseError, setAdresseError] = useState(false);
+
 
     const userId = localStorage.getItem("userId");
     const cartId = localStorage.getItem("panierId");
@@ -30,12 +32,17 @@ const Checkout = () => {
     const total = totalAmount + shippingCost;
 
     const handlePlaceOrder = async () => {
+        if (!adresseLivraison.trim()) {
+            setAdresseError(true);
+            toast.error("Veuillez saisir votre adresse de livraison.");
+            return;
+        }
+
+        setAdresseError(false); // reset error si valide
+
         try {
             const res = await axios.post("http://localhost:9097/commandes/add", null, {
-                params: {
-                    userId,
-                    adresseLivraison
-                }
+                params: { userId, adresseLivraison }
             });
             toast.success("Commande passée avec succès !");
         } catch (err) {
@@ -43,86 +50,107 @@ const Checkout = () => {
         }
     };
 
+
     if (!cart) return <div className="text-center py-10">Chargement...</div>;
 
     return (
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 px-6 py-10">
-            {/* COLONNE GAUCHE */}
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-6 py-12">
+            {/* ⬅️ COLONNE GAUCHE - Formulaire Adresse */}
             <div>
-                <h2 className="text-2xl font-bold mb-6">Finaliser votre commande</h2>
+                <h2 className="text-3xl font-bold text-gray-800 mb-6">🚚 Livraison</h2>
 
-                <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Adresse de Livraison</label>
-                    <input
-                        type="text"
+                <div className="mb-6">
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Adresse de Livraison
+                    </label>
+                    <textarea
+                        rows={4}
                         value={adresseLivraison}
                         onChange={(e) => setAdresseLivraison(e.target.value)}
-                        className="w-full border border-gray-300 px-4 py-2 rounded"
-                        placeholder="Entrez votre adresse complète"
+                        className={`w-full border px-4 py-3 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-500 ${
+                            adresseError ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                        placeholder="Rue, Lot, N° appartement, Ville..."
                     />
+                    {adresseError && (
+                        <p className="text-red-500 text-sm mt-1">Ce champ est requis.</p>
+                    )}
+                </div>
+
+                <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded text-sm">
+                    ⚠️ Assurez-vous que l’adresse est complète et précise pour éviter les retards de livraison.
                 </div>
             </div>
 
-            {/* COLONNE DROITE : Your Order */}
-            <div className="bg-white shadow-md p-6 rounded-md">
-                <h2 className="text-xl font-semibold mb-4">Your order</h2>
-                <hr className="mb-4" />
+            {/* ➡️ COLONNE DROITE - Récapitulatif */}
+            <div className="bg-white shadow-xl border border-gray-100 rounded-xl p-6">
+                <h2 className="text-2xl font-semibold text-gray-700 mb-5">🛒 Récapitulatif</h2>
 
                 {cart.lignePaniers.map(item => (
-                    <div key={item.id} className="flex justify-between items-center mb-3">
-                        <div className="flex items-center space-x-3">
-                            <img src={item.produitDTO.icon} alt={item.produitDTO.name} className="w-12 h-12 object-contain" />
+                    <div key={item.id} className="flex justify-between items-center mb-4">
+                        <div className="flex items-center gap-4">
+                            <img
+                                src={item.produitDTO.icon}
+                                alt={item.produitDTO.name}
+                                className="w-14 h-14 rounded object-contain border"
+                            />
                             <div>
-                                <p className="font-medium">{item.produitDTO.name}</p>
-                                <p className="text-sm text-gray-400">× {item.quantity}</p>
+                                <p className="font-medium text-gray-800">{item.produitDTO.name}</p>
+                                <p className="text-xs text-gray-400">× {item.quantity}</p>
                             </div>
                         </div>
-                        <div className="text-teal-600 font-semibold">
+                        <div className="text-teal-600 font-semibold text-sm">
                             {(item.produitDTO.prix * item.quantity).toFixed(2)} DH
                         </div>
                     </div>
                 ))}
 
-                <div className="mt-4">
-                    <div className="flex justify-between py-2 text-sm">
-                        <span>Subtotal</span>
+                <hr className="my-4" />
+
+                <div className="space-y-2 text-sm text-gray-700">
+                    <div className="flex justify-between">
+                        <span>Sous-total</span>
                         <span>{totalAmount.toFixed(2)} DH</span>
                     </div>
-
-                    <div className="bg-gray-50 border rounded p-4 mt-2 text-sm">
-                        <p className="font-semibold mb-2">Shipping:</p>
-                        <label className="block mb-1">
-                            <input type="radio" name="shipping" checked={shippingCost === 35}
-                                   onChange={() => setShippingCost(35)} />
-                            <span className="ml-2">Autres villes: 35,00 DH</span>
-                        </label>
-                        <label className="block">
-                            <input type="radio" name="shipping" checked={shippingCost === 20}
-                                   onChange={() => setShippingCost(20)} />
-                            <span className="ml-2">Casablanca: 20,00 DH</span>
-                        </label>
+                    <div className="flex justify-between">
+                        <span>Livraison</span>
+                        <span>{shippingCost} DH</span>
                     </div>
-
-                    <div className="flex justify-between mt-4 font-semibold text-lg">
-                        <span>TOTAL</span>
-                        <span className="text-teal-700">{total.toFixed(2)} DH</span>
-                    </div>
-
-                    <div className="bg-gray-100 p-4 mt-4 text-sm rounded">
-                        <strong>Paiement Cash à la livraison</strong>
-                        <p className="text-gray-600">Paiement Cash à la livraison</p>
-                    </div>
-
-                    <button
-                        onClick={handlePlaceOrder}
-                        className="w-full mt-5 py-3 bg-teal-500 hover:bg-teal-600 text-white rounded font-semibold"
-                    >
-                        Passer la commande
-                    </button>
                 </div>
+
+                <div className="mt-5 bg-gray-50 p-4 rounded-md border text-sm">
+                    <p className="font-semibold mb-2">Options de livraison :</p>
+                    <label className="flex items-center mb-1 gap-2">
+                        <input type="radio" name="shipping" checked={shippingCost === 35}
+                               onChange={() => setShippingCost(35)} />
+                        <span>Autres villes (35 DH)</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                        <input type="radio" name="shipping" checked={shippingCost === 20}
+                               onChange={() => setShippingCost(20)} />
+                        <span>Casablanca (20 DH)</span>
+                    </label>
+                </div>
+
+                <div className="flex justify-between text-lg font-bold text-gray-800 mt-6">
+                    <span>Total à payer</span>
+                    <span className="text-teal-600">{total.toFixed(2)} DH</span>
+                </div>
+
+                <div className="bg-green-50 text-sm text-green-700 px-4 py-3 rounded mt-4">
+                    💵 Paiement à la livraison
+                </div>
+
+                <button
+                    onClick={handlePlaceOrder}
+                    className="mt-6 w-full bg-teal-400 hover:bg-green-400 text-white py-3 rounded-lg font-semibold shadow transition duration-200"
+                >
+                    🧾 Passer la commande
+                </button>
             </div>
         </div>
     );
+
 };
 
 export default Checkout;

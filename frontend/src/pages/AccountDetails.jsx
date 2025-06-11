@@ -1,7 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { FaUserEdit } from "react-icons/fa";
 
 const AccountDetails = () => {
     const [user, setUser] = useState({ fullName: "", email: "", phone: "" });
@@ -30,18 +30,14 @@ const AccountDetails = () => {
     const handleUpdate = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.put(
-                `http://localhost:9097/users/update/${userId}`,
-                null,
-                {
-                    params: {
-                        fullName: user.fullName,
-                        email: user.email,
-                        phone: user.phone,
-                    },
-                }
-            );
-            toast.success("Informations mises à jour , Tu doit Refaire LogIn !!!");
+            await axios.put(`http://localhost:9097/users/update/${userId}`, null, {
+                params: {
+                    fullName: user.fullName,
+                    email: user.email,
+                    phone: user.phone,
+                },
+            });
+            toast.success("Informations mises à jour. Tu dois te reconnecter !");
         } catch (err) {
             toast.error("Erreur mise à jour utilisateur");
         }
@@ -50,45 +46,54 @@ const AccountDetails = () => {
     if (loading) return <p className="text-center py-10">Chargement...</p>;
 
     return (
-        <div className="max-w-2xl mx-auto py-10 px-6 bg-white rounded-xl shadow">
-            <h2 className="text-2xl font-bold mb-6 text-teal-600 text-center">Détails du compte</h2>
-            <form onSubmit={handleUpdate} className="space-y-5">
+        <div className="max-w-2xl mx-auto py-10 px-6 bg-white rounded-3xl shadow-xl border border-gray-100">
+            <div className="flex items-center justify-center mb-6">
+                <FaUserEdit className="text-teal-600 text-3xl mr-2" />
+                <h2 className="text-3xl font-bold text-teal-700">Modifier Mes Informations</h2>
+            </div>
+
+            <form onSubmit={handleUpdate} className="space-y-6">
                 <div>
-                    <label className="block text-gray-700 font-medium mb-1">Nom complet</label>
+                    <label className="block text-gray-700 font-semibold mb-2">Nom complet</label>
                     <input
                         type="text"
                         value={user.fullName}
                         onChange={(e) => setUser({ ...user, fullName: e.target.value })}
-                        className="w-full px-4 py-2 border rounded-lg"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="Votre nom complet"
                         required
                     />
                 </div>
+
                 <div>
-                    <label className="block text-gray-700 font-medium mb-1">Email</label>
+                    <label className="block text-gray-700 font-semibold mb-2">Adresse email</label>
                     <input
                         type="email"
                         value={user.email}
                         onChange={(e) => setUser({ ...user, email: e.target.value })}
-                        className="w-full px-4 py-2 border rounded-lg"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="exemple@email.com"
                         required
                     />
                 </div>
+
                 <div>
-                    <label className="block text-gray-700 font-medium mb-1">Téléphone</label>
+                    <label className="block text-gray-700 font-semibold mb-2">Téléphone</label>
                     <input
-                        type="text"
+                        type="tel"
                         value={user.phone}
                         onChange={(e) => setUser({ ...user, phone: e.target.value })}
-                        className="w-full px-4 py-2 border rounded-lg"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="06 00 00 00 00"
                         required
                     />
                 </div>
 
                 <button
                     type="submit"
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition"
+                    className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
                 >
-                    Mettre à jour
+                     Enregistrer les modifications
                 </button>
             </form>
         </div>

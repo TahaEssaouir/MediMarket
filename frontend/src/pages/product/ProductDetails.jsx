@@ -3,11 +3,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FaShoppingCart } from "react-icons/fa";
 import { toast } from 'react-toastify';
+import { useCart } from "../../context/CartContext";
 
 const ProductDetails = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [produit, setProduit] = useState(null);
+    const { updateCartCount } = useCart();
+
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -35,6 +38,7 @@ const ProductDetails = () => {
                     Authorization: `Bearer ${token}`
                 }
             });
+            updateCartCount();
             toast.success("Produit ajouté au panier !");
         } catch (err) {
             console.error("Erreur ajout panier :", err);
@@ -59,7 +63,7 @@ const ProductDetails = () => {
                 <img src={produit.icon} alt={produit.name} className="w-full h-auto object-contain rounded shadow"/>
                 <div>
 
-                    <h1 className="text-2xl font-bold text-gray-600 mb-2">{produit.name}</h1>
+                    <h1 className="text-2xl font-bold text-gray-800 mb-2">{produit.name}</h1>
                     <p className="text-xl font-bold text-teal-600 mb-4">{produit.prix} DH</p>
                     <p className="text-gray-700 mb-4 text-lg">{produit.description}</p>
                     {produit.categorie && (

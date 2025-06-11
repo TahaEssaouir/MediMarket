@@ -8,6 +8,8 @@ import axios from "axios";
 import { FaRegEye } from 'react-icons/fa';
 import { FaCheck } from 'react-icons/fa';
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext.jsx"; // chemin selon ton projet
+
 
 
 
@@ -15,7 +17,8 @@ const NavBar = () => {
     const [showCategories, setShowCategories] = useState(false);
     const [showUserMenu, setShowUserMenu] = useState(false);
     const [showCartPreview, setShowCartPreview] = useState(false);
-    const [cartCount, setCartCount] = useState(0);
+    const { cartCount, updateCartCount } = useCart();
+    {/* const [cartCount, setCartCount] = useState(0);*/}
     const [cartItems, setCartItems] = useState([]);
     const [subtotal, setSubtotal] = useState(0);
 
@@ -23,6 +26,7 @@ const NavBar = () => {
         setShowCategories(!showCategories);
     };
 
+    //cart
     const fetchCartPreview = async () => {
         const token = localStorage.getItem("token");
         const cartId = localStorage.getItem("panierId");
@@ -46,6 +50,12 @@ const NavBar = () => {
             console.error("Erreur chargement panier :", error);
         }
     };
+
+    useEffect(() => {
+        updateCartCount();
+    }, []);
+
+
 
     {/*Pour chercher un produit par son nom*/}
     const [searchTerm, setSearchTerm] = useState("");
@@ -126,10 +136,15 @@ const NavBar = () => {
         }
     }, []);
 
+    //span cart le num
+    useEffect(() => {
+        updateCartCount(); // mise à jour au chargement
+    }, []);
+
 
     return (
         <div>
-            <div className="bg-gradient-to-r from-lime-400 to-green-500 text-white text-sm py-1 px-4 flex items-center justify-center">
+            <div className="bg-gradient-to-r from-teal-500 to-green-500  text-white text-sm py-1 px-4 flex items-center justify-center">
                 <span>Bienvenue sur MediMarket , MarketPlace Médicale !</span>
             </div>
 
@@ -139,7 +154,6 @@ const NavBar = () => {
                     <NavLink to="/" className="flex items-center space-x-2">
                         <img src="/logo.png" alt="logo" className="h-10 w-auto"/>
                     </NavLink>
-
                     <div className="flex-grow max-w-2xl w-full relative">
                         {/* Champ de recherche */}
                         <input
@@ -162,7 +176,13 @@ const NavBar = () => {
                                         {/* Image + nom + prix */}
                                         <div
                                             className="flex items-center space-x-3 cursor-pointer"
-                                            onClick={() => navigate(`/produit/${slugify(product.name)}`)}
+                                            onClick={() => {
+                                                navigate(`/produit/${slugify(product.name)}`);
+                                                setSearchTerm(""); // vider l'input
+                                                setSearchResults([]); // masquer les résultats
+                                                setShowSearchResults(false); // au cas où
+                                            }}
+
                                         >
                                             <img
                                                 src={product.icon}
@@ -184,14 +204,13 @@ const NavBar = () => {
                                             </div>
                                         </div>
 
-
                                         {/* Bouton add to cart */}
-                                        <button
+                                        {/*    <button
                                             onClick={() => handleAddToCart(product.id)}
                                             className="text-sm text-blue-600 hover:underline"
                                         >
                                             Add to cart
-                                        </button>
+                                        </button>*/}
                                     </div>
                                 ))}
 
@@ -223,9 +242,11 @@ const NavBar = () => {
 
                                 {/* ---------------------------------------------------------- a modifier---------------------------------------------------------- */}
                                 <span
-                                    className="absolute -top-2 -right-2 text-xs bg-teal-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
-                                      {cartCount}
-                                    </span>
+                                    className="absolute -top-2 -right-2 text-[10px] min-w-[18px] h-[18px] px-1 bg-gradient-to-r from-teal-500 to-emerald-500 text-white font-bold rounded-full flex items-center justify-center shadow-md ring-2 ring-white animate-pulse"
+                                >
+                                  {cartCount}
+                                </span>
+
                                 {/* ---------------------------------------------------------- a modifier---------------------------------------------------------- */}
                             </NavLink>
 
@@ -324,14 +345,14 @@ const NavBar = () => {
                         <div className="flex space-x-2">
                             <NavLink
                                 to="/login"
-                                className="px-3 py-2 bg-teal-100 text-sm font-medium  text-teal-600 border border-teal-500 hover:bg-teal-200 rounded transition"
+                                className="px-3 py-2  bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white rounded transition"
                             >
                                 Se connecter
                                 {/*   Login*/}
                             </NavLink>
                             <NavLink
                                 to="/register"
-                                className="px-3 py-2 bg-teal-100 text-sm font-medium text-teal-600 border border-teal-500 hover:bg-teal-200  rounded transition"
+                                className="px-3 py-2  bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white  rounded transition"
                             >
                                 {/*    Register*/}
                                 S’inscrire
@@ -380,19 +401,27 @@ const NavBar = () => {
                 </div>
 
                 {/* Categories Navigation */}
-                <div className="border-t border-gray-200 bg-white">
-                    <div className="max-w-7xl mx-auto px-4 flex items-center space-x-6 py-3">
+                <div className="border-t border-gray-200 bg-white shadow-sm">
+                    <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center gap-4 py-4">
+                        {/* Bouton Catégories */}
                         <div className="relative">
-                            <button onClick={toggleCategories}
-                                    className="bg-teal-600 text-white px-4 py-2 rounded flex items-center space-x-2">
-                                <FaBars/>
-                                <span>CATÉGORIES</span>
-                                <MdKeyboardArrowDown/>
+                            <button
+                                onClick={toggleCategories}
+                                className="bg-gradient-to-r from-teal-600 to-emerald-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow hover:shadow-md transition duration-300"
+                            >
+                                <FaBars className="text-lg"/>
+                                <span className="font-semibold uppercase tracking-wide text-sm">Catégories</span>
+                                <MdKeyboardArrowDown
+                                    className={`transition-transform duration-300 ${showCategories ? 'rotate-180' : ''}`}/>
                             </button>
+
                             {showCategories && (
-                                <ul className="absolute left-0 mt-2 bg-white border rounded shadow-md w-60 z-50">
+                                <ul className="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg z-50 overflow-hidden">
                                     {categories.map((cat, index) => (
-                                        <li key={index} className="px-4 py-2 hover:bg-gray-100 border-b">
+                                        <li
+                                            key={index}
+                                            className="px-4 py-3 text-sm text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition border-b last:border-0 cursor-pointer"
+                                        >
                                             {cat}
                                         </li>
                                     ))}
@@ -400,25 +429,33 @@ const NavBar = () => {
                             )}
                         </div>
 
-                        <NavLink to="/" className="text-gray-700 hover:text-teal-600">ACCUEIL</NavLink>
-                        <NavLink to="/products" className="text-gray-700 hover:text-teal-600">PRODUITS</NavLink>
+                        {/* Liens principaux */}
+                        <NavLink to="/"
+                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Accueil</NavLink>
+                        <NavLink to="/products"
+                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Produits</NavLink>
 
                         {userRole === "FOURNISSEUR" && (
-                            <NavLink to="/ajouter-produit" className="text-gray-700 hover:text-teal-600">
-                                AJOUTER PRODUIT
+                            <NavLink to="/ajouter-produit"
+                                     className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">
+                                Ajouter Produit
                             </NavLink>
                         )}
 
+                        <NavLink to="/faq"
+                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">FAQ</NavLink>
+                        <NavLink to="/contact"
+                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Contact</NavLink>
 
-                        <NavLink to="/faq" className="text-gray-700 hover:text-teal-600">FAQ</NavLink>
-                        <NavLink to="/contact" className="text-gray-700 hover:text-teal-600">CONTACT</NavLink>
-
-                        <div className="ml-auto flex space-x-6 text-sm text-gray-600 font-medium">
-                            <NavLink to="/orders" className="hover:text-teal-600">MES COMMANDES</NavLink>
-                            <NavLink to="/mon-compte" className="hover:text-green-600 font-bold">MON COMPTE</NavLink>
+                        {/* Liens utilisateur (à droite) */}
+                        <div className="ml-auto flex space-x-5 text-sm font-medium text-gray-600">
+                            <NavLink to="/orders" className="hover:text-teal-600 transition">Mes Commandes</NavLink>
+                            <NavLink to="/mon-compte" className="hover:text-green-600 font-bold transition">Mon
+                                Compte</NavLink>
                         </div>
                     </div>
                 </div>
+
             </header>
         </div>
     );

@@ -25,7 +25,7 @@ public class UserController {
     }
 
     @GetMapping("/get-by-id/{userId}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+  //  @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response1> getUserById(@PathVariable("userId") String userId) {
         Response1 response = userService.getUsersById(userId);
         return ResponseEntity.ok(response);

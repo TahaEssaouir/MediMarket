@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import AccountDetails from "./AccountDetails";
+import {exportToPDF} from "../utils/exportToPDF.js";
+
+
 
 
 const MonCompte = () => {
@@ -49,12 +52,119 @@ const MonCompte = () => {
         window.location.href = "/login"; // redirection vers login
     };
 
+    //afficher les commande par le user
+    const [orders, setOrders] = useState([]);
+    useEffect(() => {
+        const fetchOrders = async () => {
+            const userId = localStorage.getItem("userId");
+            const token = localStorage.getItem("token");
+            try {
+                const res = await axios.get(`http://localhost:9097/commandes/${userId}/orders`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setOrders(res.data.data);
+            } catch (err) {
+                toast.error("Erreur chargement commandes");
+                console.error(err);
+            }
+        };
+
+        if (activeTab === "orders") {
+            fetchOrders();
+        }
+    }, [activeTab]);
+
+
+    //pour afficher les info user
+    const [userFull, setUserFull] = useState(null);
+
+    useEffect(() => {
+        const fetchUserFullInfo = async () => {
+            const userId = localStorage.getItem("userId");
+            const token = localStorage.getItem("token");
+            try {
+                const res = await axios.get(`http://localhost:9097/users/get-by-id/${userId}`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setUserFull(res.data.userGetDTO);
+            } catch (err) {
+                toast.error("Erreur chargement info utilisateur");
+                console.error(err);
+            }
+        };
+
+        if (activeTab === "orders") {
+            fetchUserFullInfo();
+        }
+    }, [activeTab]);
+
+
+    const generateInvoicePDF = (order, userFull) => {
+        const doc = new jsPDF();
+
+        // Titre
+        doc.setFontSize(18);
+        doc.text(`Facture - Commande #${order.id}`, 14, 20);
+
+        // Infos utilisateur
+        doc.setFontSize(12);
+        doc.text(`Client : ${userFull.fullName}`, 14, 30);
+        doc.text(`Email : ${userFull.email}`, 14, 37);
+        doc.text(`ID Client : ${userFull.id}`, 14, 44);
+
+        // Infos commande
+        doc.text(`Date : ${order.orderDate}`, 14, 51);
+        doc.text(`Statut : ${order.statut}`, 14, 58);
+        doc.text(`Adresse : ${order.adresseLivraison}`, 14, 65);
+
+        // Articles
+        const items = order.ligneCommandes?.map((item) => [
+            item.produit.name,
+            item.quantite,
+            item.price.toFixed(2),
+            (item.price * item.quantite).toFixed(2),
+        ]) || [];
+
+        doc.autoTable({
+            startY: 75,
+            head: [["Produit", "Quantité", "Prix Unitaire", "Total"]],
+            body: items,
+        });
+
+        // Total
+        const finalY = doc.lastAutoTable.finalY || 90;
+        doc.setFontSize(14);
+        doc.text(`Montant total : ${order.totalAmount.toFixed(2)} DH`, 14, finalY + 10);
+
+        doc.save(`facture_commande_${order.id}.pdf`);
+    };
+
+
+    const handleSendInvoice = async (commandeId) => {
+        const token = localStorage.getItem("token");
+
+        try {
+            const res = await axios.post(
+                `http://localhost:9097/mail/send-invoice/${commandeId}`,
+                {}, // pas besoin de body
+                {
+                    headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+            toast.success(res.data); // "Facture envoyée à user@example.com"
+        } catch (err) {
+            console.error("Erreur envoi facture par mail", err);
+            toast.error("Échec de l'envoi de la facture par mail.");
+        }
+    };
+
+
 
     if (loading) return <div className="text-center py-10">Chargement...</div>;
 
     return (
         <div className="max-w-5xl mx-auto my-10 p-6 bg-white rounded shadow-md">
-            <h1 className="text-3xl font-bold text-gray-500 text-center mb-6">Mon Compte</h1>
+            {/* <h1 className="text-3xl font-bold text-gray-500 text-center mb-6">Mon Compte</h1>*/}
             <div className="flex gap-10">
                 {/* Sidebar */}
                 <div className="w-1/4 border-r pr-6">
@@ -66,9 +176,14 @@ const MonCompte = () => {
                             Dashboard
                         </li>
 
-                        <li className="text-black-600 hover:bg-teal-100 hover:text-teal-800 px-3 py-2 rounded cursor-pointer transition">
+                        <li
+                            className={`cursor-pointer px-3 py-2 rounded transition ${activeTab === 'orders' ? 'bg-teal-100 text-teal-800' : 'hover:bg-teal-100 text-black-600'}`}
+                            onClick={() => setActiveTab("orders")}
+                        >
                             Orders
                         </li>
+
+
                         <li
                             className={`cursor-pointer px-3 py-2 rounded transition ${activeTab === 'details' ? 'bg-teal-100 text-teal-800' : 'hover:bg-teal-100 text-black-600'}`}
                             onClick={() => setActiveTab("details")}
@@ -89,9 +204,10 @@ const MonCompte = () => {
 
                 {/* Main Content */}
                 <div className="flex-1 space-y-4">
+
                     {activeTab === "dashboard" && user && (
                         <>
-                            <p className="text-2xl">Bienvenue <strong
+                        <p className="text-2xl">Bienvenue <strong
                                 className="text-green-600 text-xl">{user.fullName}</strong></p>
                             <p>Depuis le tableau de bord de votre compte, vous pouvez consulter vos commandes récentes,
                                 modifier votre mot de passe et les détails de votre compte.</p>
@@ -103,7 +219,7 @@ const MonCompte = () => {
 
                             {user.role?.toUpperCase() === "USER" && (
                                 <button
-                                    className="mt-4 px-4 py-2 bg-teal-600 text-white rounded hover:bg-teal-700"
+                                    className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
                                     onClick={handleBecomeVendor}
                                 >
                                     Become a Vendor
@@ -111,6 +227,96 @@ const MonCompte = () => {
                             )}
                         </>
                     )}
+
+                    {activeTab === "orders" && (
+                        <div className="grid md:grid-cols-3 gap-8">
+                            {/* Colonne 1 - Liste des commandes */}
+                            <div className="md:col-span-2 space-y-6">
+                                <h2 className="text-2xl font-bold text-teal-700 mb-4">📦 Mes commandes</h2>
+                                {orders.length === 0 ? (
+                                    <div className="text-gray-500 italic">Aucune commande passée.</div>
+                                ) : (
+                                    orders.map((order) => (
+                                        <div
+                                            key={order.id}
+                                            className="backdrop-blur-sm bg-white/80 border border-gray-200 rounded-lg shadow-md p-6 hover:shadow-xl transition-all duration-300"
+                                        >
+                                            <div className="flex justify-between items-center mb-2">
+                                                <h4 className="text-lg font-semibold text-gray-700">
+                                                    Commande #{order.id}
+                                                </h4>
+                                                <span
+                                                    className={`text-xs font-bold px-3 py-1 rounded-full 
+                  ${order.statut === "EN_ATTENTE"
+                                                        ? "bg-yellow-100 text-yellow-800"
+                                                        : order.statut === "CONFIRMEE"
+                                                            ? "bg-green-100 text-green-700"
+                                                            : "bg-gray-100 text-gray-600"
+                                                    }`}
+                                                >
+                {order.statut}
+              </span>
+                                            </div>
+
+                                            <p className="text-sm text-gray-500 mb-1">🗓️ {order.orderDate}</p>
+                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse de Livraison
+                                                : {order.adresseLivraison}</p>
+                                            <p className="text-md text-teal-700 font-bold mb-2">💰 Total
+                                                : {order.totalAmount} DH</p>
+
+                                            <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside">
+                                                {order.ligneCommandes?.map((item, idx) => (
+                                                    <li key={idx}>
+                                                        {item.produit.name} × {item.quantite} = {(item.price * item.quantite).toFixed(2)} DH
+                                                    </li>
+                                                ))}
+                                            </ul>
+
+                                            {/*  Bouton PDF  */}
+                                            <button
+                                                onClick={() => exportToPDF(userFull, order)}
+                                                className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded hover:bg-teal-700"
+                                            >
+                                                Télécharger PDF
+                                            </button>
+
+
+                                            {/*  <button
+                                                onClick={() => handleSendInvoice(order.id)}
+                                                className="ml-3 inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded hover:bg-indigo-700 transition"
+                                            >
+                                                Envoyer par mail
+                                            </button>*/}
+
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            {/* Colonne 2 - Infos utilisateur */}
+                            <div className="bg-white/90 shadow-lg border border-gray-200 rounded-lg p-1
+                                 sticky top-10 h-fit max-h-[90vh]  overflow-y-auto ">
+
+                                <h3 className="text-xl font-semibold text-gray-800 mb-4">👤 Infos Utilisateur</h3>
+                                {userFull ? (
+                                    <ul className="text-sm text-gray-700 space-y-2 p-1">
+                                        <li><span className="font-semibold">Nom :</span> {userFull.fullName}</li>
+                                        <li><span className="font-semibold">Email :</span> {userFull.email}</li>
+                                        <li><span className="font-semibold">Téléphone :</span> {userFull.phone}</li>
+                                        <li><span className="font-semibold">Rôle :</span>
+                                            <span className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium
+              ${userFull.role === 'FOURNISSEUR' ? 'bg-purple-500' : 'bg-teal-500'}`}>
+              {userFull.role}
+            </span>
+                                        </li>
+                                    </ul>
+                                ) : (
+                                    <p className="text-gray-400 italic">Chargement des infos utilisateur...</p>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
 
                     {activeTab === "details" && <AccountDetails/>}
                 </div>
