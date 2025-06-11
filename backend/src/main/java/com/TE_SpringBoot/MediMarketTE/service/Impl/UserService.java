@@ -157,20 +157,26 @@ public class UserService implements IUserService {
 //    }
 
     @Override
-    public Response1 updateUser(Long userId, String fullName, String email, String phone) {
+    public Response1 updateUser(Long userId, String fullName, String email, String phone, String password) {
         Response1 response = new Response1();
 
-        User user =  userRepository.findById(userId).orElseThrow(() -> new OurExeption("User not found"));
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new OurExeption("User not found"));
+
         if (fullName != null) user.setFullName(fullName);
         if (email != null) user.setEmail(email);
         if (phone != null) user.setPhone(phone);
+        if (password != null && !password.isBlank()) {
+            user.setPassword(passwordEncoder.encode(password));
+        }
 
-        User updateUser =userRepository.save(user);
+        User updateUser = userRepository.save(user);
         UserGetDTO userDTO = Mapper.mapUserGetToUserGetDTO(updateUser);
         response.setUserGetDTO(userDTO);
 
         return response;
     }
+
 
     @Override
     public User getAuthenticatedUser() {

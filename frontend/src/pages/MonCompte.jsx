@@ -5,8 +5,6 @@ import AccountDetails from "./AccountDetails";
 import {exportToPDF} from "../utils/exportToPDF.js";
 
 
-
-
 const MonCompte = () => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -180,7 +178,7 @@ const MonCompte = () => {
                             className={`cursor-pointer px-3 py-2 rounded transition ${activeTab === 'orders' ? 'bg-teal-100 text-teal-800' : 'hover:bg-teal-100 text-black-600'}`}
                             onClick={() => setActiveTab("orders")}
                         >
-                            Orders
+                            Mes commandes
                         </li>
 
 

@@ -2,6 +2,8 @@ import React from 'react';
 import {
     FaFacebookF, FaInstagram, FaLinkedinIn, FaShippingFast  , FaRegCommentDots, FaMobileAlt, FaHandHoldingUsd
 } from 'react-icons/fa';
+import { NavLink } from "react-router-dom";
+
 
 const Footer = () => {
     return (
@@ -88,17 +90,18 @@ const Footer = () => {
                         <ul className="space-y-2 text-sm">
                             {[
                                 {href: '/mon-compte', label: 'Mon compte'},
-                                {href: '#', label: 'Mes commandes'},
+                                {href: '/mon-compte', label: 'Mes commandes'},
                             ].map((item, index) => (
                                 <li key={index}>
-                                    <a
-                                        href={item.href}
+                                    <NavLink
+                                        to={item.href}
                                         className="block py-1 px-2 rounded hover:bg-white hover:text-green-700 transition-colors duration-200"
                                     >
                                         {item.label}
-                                    </a>
+                                    </NavLink>
                                 </li>
                             ))}
+
                         </ul>
                     </div>
 

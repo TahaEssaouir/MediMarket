@@ -54,13 +54,13 @@ public class UserController {
     }
 
     @PutMapping("/update/{userId}")
-    //  @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Response1> updateUser(@PathVariable Long userId,
-                                                @RequestParam(value = "fullName", required = false)String fullName,
-                                                @RequestParam(value = "email", required = false)String email,
-                                                @RequestParam(value = "phone", required = false)String phone) {
-
-        Response1 response = userService.updateUser(userId, fullName, email, phone);
+                                                @RequestParam(value = "fullName", required = false) String fullName,
+                                                @RequestParam(value = "email", required = false) String email,
+                                                @RequestParam(value = "phone", required = false) String phone,
+                                                @RequestParam(value = "password", required = false) String password) {
+        Response1 response = userService.updateUser(userId, fullName, email, phone, password);
         return ResponseEntity.ok(response);
     }
+
 }

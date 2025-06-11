@@ -4,7 +4,13 @@ import { toast } from "react-toastify";
 import { FaUserEdit } from "react-icons/fa";
 
 const AccountDetails = () => {
-    const [user, setUser] = useState({ fullName: "", email: "", phone: "" });
+    const [user, setUser] = useState({
+        fullName: "",
+        email: "",
+        phone: "",
+        password: "",
+        confirmPassword: ""
+    });
     const [loading, setLoading] = useState(true);
 
     const token = localStorage.getItem("token");
@@ -29,19 +35,36 @@ const AccountDetails = () => {
 
     const handleUpdate = async (e) => {
         e.preventDefault();
+
+        if (user.password && user.password !== user.confirmPassword) {
+            toast.error("Les mots de passe ne correspondent pas");
+            return;
+        }
+
         try {
             await axios.put(`http://localhost:9097/users/update/${userId}`, null, {
                 params: {
                     fullName: user.fullName,
                     email: user.email,
                     phone: user.phone,
+                    password: user.password,
                 },
+                headers: { Authorization: `Bearer ${token}` }
             });
-            toast.success("Informations mises à jour. Tu dois te reconnecter !");
+
+            toast.success("Informations mises à jour. Déconnexion dans 3 secondes...");
+
+            // Déconnexion automatique après 3 secondes
+            setTimeout(() => {
+                localStorage.removeItem("token");
+                localStorage.removeItem("userId");
+                window.location.href = "/login"; // redirige vers login
+            }, 3000);
         } catch (err) {
             toast.error("Erreur mise à jour utilisateur");
         }
     };
+
 
     if (loading) return <p className="text-center py-10">Chargement...</p>;
 
@@ -58,7 +81,7 @@ const AccountDetails = () => {
                     <input
                         type="text"
                         value={user.fullName}
-                        onChange={(e) => setUser({ ...user, fullName: e.target.value })}
+                        onChange={(e) => setUser({...user, fullName: e.target.value})}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                         placeholder="Votre nom complet"
                         required
@@ -70,7 +93,7 @@ const AccountDetails = () => {
                     <input
                         type="email"
                         value={user.email}
-                        onChange={(e) => setUser({ ...user, email: e.target.value })}
+                        onChange={(e) => setUser({...user, email: e.target.value})}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                         placeholder="exemple@email.com"
                         required
@@ -82,18 +105,41 @@ const AccountDetails = () => {
                     <input
                         type="tel"
                         value={user.phone}
-                        onChange={(e) => setUser({ ...user, phone: e.target.value })}
+                        onChange={(e) => setUser({...user, phone: e.target.value})}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
                         placeholder="06 00 00 00 00"
                         required
                     />
                 </div>
 
+                <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Nouveau mot de passe</label>
+                    <input
+                        type="password"
+                        value={user.password}
+                        onChange={(e) => setUser({...user, password: e.target.value})}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="********"
+                    />
+                </div>
+
+                <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Confirmer le mot de passe</label>
+                    <input
+                        type="password"
+                        value={user.confirmPassword}
+                        onChange={(e) => setUser({...user, confirmPassword: e.target.value})}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="********"
+                    />
+                </div>
+
+
                 <button
                     type="submit"
                     className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
                 >
-                     Enregistrer les modifications
+                    Enregistrer les modifications
                 </button>
             </form>
         </div>

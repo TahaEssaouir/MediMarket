@@ -8,8 +8,8 @@ import axios from "axios";
 import { FaRegEye } from 'react-icons/fa';
 import { FaCheck } from 'react-icons/fa';
 import { useNavigate } from "react-router-dom";
-import { useCart } from "../context/CartContext.jsx"; // chemin selon ton projet
-
+import { useCart } from "../context/CartContext.jsx";
+import { useLocation } from "react-router-dom";
 
 
 
@@ -129,9 +129,7 @@ const NavBar = () => {
         if (token) {
             try {
                 const payload = JSON.parse(atob(token.split('.')[1]));
-                if (payload.role === "FOURNISSEUR") {
-                    setIsFournisseur(true);
-                }
+                setIsFournisseur(payload.role === "FOURNISSEUR");
             } catch (e) {
                 console.error("Erreur décodage token", e);
             }
@@ -142,6 +140,16 @@ const NavBar = () => {
     useEffect(() => {
         updateCartCount(); // mise à jour au chargement
     }, []);
+
+    const location = useLocation();
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search);
+        const tab = params.get("tab");
+        if (tab) {
+            setActiveTab(tab);
+        }
+    }, [location]);
 
 
     return (
@@ -445,10 +453,8 @@ const NavBar = () => {
                             {[
                                 {label: "Accueil", to: "/"},
                                 {label: "Produits", to: "/products"},
-                                ...(userRole === "FOURNISSEUR" ? [{
-                                    label: "Ajouter Produit",
-                                    to: "/ajouter-produit"
-                                }] : []),
+                                ...(isFournisseur ? [{ label: "Ajouter Produit", to: "/ajouter-produit" }] : []),
+
                                 {label: "FAQ", to: "/faq"},
                                 {label: "Contact", to: "/contact"},
                             ].map((link, idx) => (
@@ -465,10 +471,9 @@ const NavBar = () => {
                         </div>
 
                         <div className="hidden md:flex ml-auto space-x-6 text-sm font-medium text-gray-600">
-                            <NavLink to="/orders" className="hover:text-teal-600 transition relative group">
+                            <NavLink to="/mon-compte" className="hover:text-teal-600 transition relative group">
                                 Mes Commandes
-                                <span
-                                    className="absolute left-0 -bottom-1 w-0 h-[2px] bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+                                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-teal-600 group-hover:w-full transition-all duration-300"></span>
                             </NavLink>
                             <NavLink to="/mon-compte"
                                      className="text-green-700 font-bold hover:text-green-600 transition relative group">
@@ -534,10 +539,10 @@ const NavBar = () => {
                                     🛍️ Produits
                                 </NavLink>
 
-                                {userRole === "FOURNISSEUR" && (
+                                {isFournisseur && (
                                     <NavLink
                                         to="/ajouter-produit"
-                                        className={({isActive}) =>
+                                        className={({ isActive }) =>
                                             `block px-4 py-2 rounded font-medium transition ${
                                                 isActive
                                                     ? 'bg-teal-100 text-teal-700'
@@ -548,6 +553,7 @@ const NavBar = () => {
                                         ➕ Ajouter Produit
                                     </NavLink>
                                 )}
+
 
                                 <NavLink
                                     to="/faq"
@@ -585,7 +591,7 @@ const NavBar = () => {
                                         }`
                                     }
                                 >
-                                    📦 Mes Commandes
+                                    📦
                                 </NavLink>
 
                                 <NavLink
