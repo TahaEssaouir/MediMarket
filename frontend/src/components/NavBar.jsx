@@ -21,6 +21,8 @@ const NavBar = () => {
     {/* const [cartCount, setCartCount] = useState(0);*/}
     const [cartItems, setCartItems] = useState([]);
     const [subtotal, setSubtotal] = useState(0);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
 
     const toggleCategories = () => {
         setShowCategories(!showCategories);
@@ -402,9 +404,18 @@ const NavBar = () => {
 
                 {/* Categories Navigation */}
                 <div className="border-t border-gray-200 bg-white shadow-sm">
-                    <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center gap-4 py-4">
-                        {/* Bouton Catégories */}
-                        <div className="relative">
+                    <div
+                        className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between md:justify-start gap-4">
+                        {/* BOUTON BURGER (mobile uniquement) */}
+                        <button
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            className="md:hidden text-gray-700 text-2xl"
+                        >
+                            <FaBars/>
+                        </button>
+
+                        {/* CATEGORIES */}
+                        <div className="relative hidden md:block">
                             <button
                                 onClick={toggleCategories}
                                 className="bg-gradient-to-r from-teal-600 to-emerald-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow hover:shadow-md transition duration-300"
@@ -429,32 +440,173 @@ const NavBar = () => {
                             )}
                         </div>
 
-                        {/* Liens principaux */}
-                        <NavLink to="/"
-                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Accueil</NavLink>
-                        <NavLink to="/products"
-                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Produits</NavLink>
-
-                        {userRole === "FOURNISSEUR" && (
-                            <NavLink to="/ajouter-produit"
-                                     className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">
-                                Ajouter Produit
-                            </NavLink>
-                        )}
-
-                        <NavLink to="/faq"
-                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">FAQ</NavLink>
-                        <NavLink to="/contact"
-                                 className="text-gray-700 font-medium text-sm hover:text-teal-600 transition">Contact</NavLink>
-
-                        {/* Liens utilisateur (à droite) */}
-                        <div className="ml-auto flex space-x-5 text-sm font-medium text-gray-600">
-                            <NavLink to="/orders" className="hover:text-teal-600 transition">Mes Commandes</NavLink>
-                            <NavLink to="/mon-compte" className="hover:text-green-600 font-bold transition">Mon
-                                Compte</NavLink>
+                        {/* LIENS NAVIGATION (desktop) */}
+                        <div className="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
+                            {[
+                                {label: "Accueil", to: "/"},
+                                {label: "Produits", to: "/products"},
+                                ...(userRole === "FOURNISSEUR" ? [{
+                                    label: "Ajouter Produit",
+                                    to: "/ajouter-produit"
+                                }] : []),
+                                {label: "FAQ", to: "/faq"},
+                                {label: "Contact", to: "/contact"},
+                            ].map((link, idx) => (
+                                <NavLink
+                                    key={idx}
+                                    to={link.to}
+                                    className="relative group hover:text-teal-600 transition duration-200"
+                                >
+                                    {link.label}
+                                    <span
+                                        className="absolute left-0 -bottom-1 w-0 h-[2px] bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+                                </NavLink>
+                            ))}
                         </div>
+
+                        <div className="hidden md:flex ml-auto space-x-6 text-sm font-medium text-gray-600">
+                            <NavLink to="/orders" className="hover:text-teal-600 transition relative group">
+                                Mes Commandes
+                                <span
+                                    className="absolute left-0 -bottom-1 w-0 h-[2px] bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+                            </NavLink>
+                            <NavLink to="/mon-compte"
+                                     className="text-green-700 font-bold hover:text-green-600 transition relative group">
+                                Mon Compte
+                                <span
+                                    className="absolute left-0 -bottom-1 w-0 h-[2px] bg-green-600 group-hover:w-full transition-all duration-300"></span>
+                            </NavLink>
+                        </div>
+
                     </div>
+
+                    {/* MOBILE MENU (affiché uniquement si ouvert) */}
+                    {isMobileMenuOpen && (
+                        <div
+                            className="md:hidden px-4 py-5 bg-white border-t rounded-b-xl shadow-2xl animate-fade-in-down space-y-3">
+                            {/* Bouton Catégories mobile */}
+                            <button
+                                onClick={toggleCategories}
+                                className="flex items-center gap-2 w-full text-left px-4 py-2 bg-teal-50 text-teal-700 font-medium rounded-md hover:bg-teal-100 transition"
+                            >
+                                <FaBars className="text-teal-600"/>
+                                <span>Catégories</span>
+                            </button>
+
+                            {showCategories && (
+                                <ul className="pl-6 pt-1 space-y-1 border-l-2 border-teal-300">
+                                    {categories.map((cat, index) => (
+                                        <li
+                                            key={index}
+                                            className="text-gray-700 text-sm hover:text-teal-600 transition cursor-pointer"
+                                        >
+                                            {cat}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+
+                            {/* Liens de navigation mobile */}
+                            <div className="space-y-1">
+                                <NavLink
+                                    to="/"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-medium transition ${
+                                            isActive
+                                                ? 'bg-teal-100 text-teal-700'
+                                                : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                        }`
+                                    }
+                                >
+                                    🏠 Accueil
+                                </NavLink>
+
+                                <NavLink
+                                    to="/products"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-medium transition ${
+                                            isActive
+                                                ? 'bg-teal-100 text-teal-700'
+                                                : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                        }`
+                                    }
+                                >
+                                    🛍️ Produits
+                                </NavLink>
+
+                                {userRole === "FOURNISSEUR" && (
+                                    <NavLink
+                                        to="/ajouter-produit"
+                                        className={({isActive}) =>
+                                            `block px-4 py-2 rounded font-medium transition ${
+                                                isActive
+                                                    ? 'bg-teal-100 text-teal-700'
+                                                    : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                            }`
+                                        }
+                                    >
+                                        ➕ Ajouter Produit
+                                    </NavLink>
+                                )}
+
+                                <NavLink
+                                    to="/faq"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-medium transition ${
+                                            isActive
+                                                ? 'bg-teal-100 text-teal-700'
+                                                : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                        }`
+                                    }
+                                >
+                                    ❓ FAQ
+                                </NavLink>
+
+                                <NavLink
+                                    to="/contact"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-medium transition ${
+                                            isActive
+                                                ? 'bg-teal-100 text-teal-700'
+                                                : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                        }`
+                                    }
+                                >
+                                    📞 Contact
+                                </NavLink>
+
+                                <NavLink
+                                    to="/orders"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-medium transition ${
+                                            isActive
+                                                ? 'bg-teal-100 text-teal-700'
+                                                : 'text-gray-700 hover:bg-teal-50 hover:text-teal-600'
+                                        }`
+                                    }
+                                >
+                                    📦 Mes Commandes
+                                </NavLink>
+
+                                <NavLink
+                                    to="/mon-compte"
+                                    className={({isActive}) =>
+                                        `block px-4 py-2 rounded font-bold transition ${
+                                            isActive
+                                                ? 'bg-green-100 text-green-700'
+                                                : 'text-green-700 hover:bg-green-50 hover:text-green-600'
+                                        }`
+                                    }
+                                >
+                                    👤 Mon Compte
+                                </NavLink>
+                            </div>
+
+                        </div>
+                    )}
+
                 </div>
+
 
             </header>
         </div>
