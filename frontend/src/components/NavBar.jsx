@@ -274,11 +274,14 @@ const NavBar = () => {
                                                 {cartItems.map((item) => (
                                                     <li key={item.id}
                                                         className="flex items-center space-x-3 py-2 relative group">
-                                                        <img
-                                                            src={item.produitDTO.icon}
-                                                            alt={item.produitDTO.name}
-                                                            className="w-12 h-12 rounded border object-contain"
-                                                        />
+                                                        <div
+                                                            className="w-14 h-14 flex-shrink-0 rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+                                                            <img
+                                                                src={item.produitDTO.icon}
+                                                                alt={item.produitDTO.name}
+                                                                className="w-full h-full object-cover transform hover:scale-105 transition duration-300"
+                                                            />
+                                                        </div>
                                                         <div className="flex-1">
                                                             <p className="text-sm font-semibold truncate">{item.produitDTO.name}</p>
                                                             <p className="text-xs text-gray-500">{item.produitDTO.prix} DH
@@ -288,11 +291,9 @@ const NavBar = () => {
                                                             className="text-red-500 text-xl absolute right-0 top-0 opacity-0 group-hover:opacity-100 transition"
                                                             onMouseDown={async () => {
                                                                 try {
-                                                                    {/**/
-                                                                    }
-                                                                    const cartId = localStorage.getItem("panierId"); // 🔑 le bon ID du panier
+                                                                    const cartId = localStorage.getItem("panierId");
                                                                     await axios.delete(`http://localhost:9097/panierItems/cart/${cartId}/item/${item.produitDTO.id}/remove`);
-                                                                    fetchCartPreview(); // 🔁 recharge les données
+                                                                    fetchCartPreview();
                                                                 } catch (e) {
                                                                     console.error("Erreur suppression :", e);
                                                                 }
@@ -300,9 +301,8 @@ const NavBar = () => {
                                                         >
                                                             ✕
                                                         </button>
-
-
                                                     </li>
+
                                                 ))}
 
                                             </ul>
@@ -582,7 +582,7 @@ const NavBar = () => {
                                 </NavLink>
 
                                 <NavLink
-                                    to="/orders"
+                                    to="/mon-compte"
                                     className={({isActive}) =>
                                         `block px-4 py-2 rounded font-medium transition ${
                                             isActive
@@ -591,7 +591,7 @@ const NavBar = () => {
                                         }`
                                     }
                                 >
-                                    📦
+                                    📦 Mes Commandes
                                 </NavLink>
 
                                 <NavLink

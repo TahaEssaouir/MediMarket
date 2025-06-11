@@ -8,7 +8,6 @@ const Register = () => {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
 
     const handleRegister = async (e) => {
         e.preventDefault();
@@ -56,83 +55,93 @@ const Register = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-teal-50 to-green-100 flex items-center justify-center px-4 py-10">
-            <div className="w-full max-w-md bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100 p-10">
-                <h2 className="text-3xl font-bold text-center text-teal-600 mb-6 tracking-tight">Créer un compte</h2>
-
-                <form onSubmit={handleRegister} className="space-y-5">
-                    {/* NOM */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
-                        <input
-                            type="text"
-                            value={fullName}
-                            onChange={(e) => setFullName(e.target.value)}
-                            className="w-full px-4 py-2 bg-white bg-opacity-70 border border-gray-300 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-gray-400"
-                            placeholder="John Doe"
-                            required
-                        />
-                    </div>
-
-                    {/* EMAIL */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-4 py-2 bg-white bg-opacity-70 border border-gray-300 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-gray-400"
-                            placeholder="exemple@domaine.com"
-                            required
-                        />
-                    </div>
-
-                    {/* TELEPHONE */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                        <input
-                            type="text"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            className="w-full px-4 py-2 bg-white bg-opacity-70 border border-gray-300 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-gray-400"
-                            placeholder="06 00 00 00 00"
-                            required
-                        />
-                    </div>
-
-                    {/* MOT DE PASSE */}
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-2 bg-white bg-opacity-70 border border-gray-300 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-gray-400"
-                            placeholder="••••••••"
-                            required
-                        />
-                    </div>
-
-                    {/* ERREURS / SUCCÈS */}
-                    {error && <div className="text-red-500 text-sm">{error}</div>}
-                    {success && <div className="text-green-600 text-sm">{success}</div>}
-
-                    {/* BOUTON */}
-                    <button
-                        type="submit"
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
-                    >
-                        S’inscrire
-                    </button>
-
-                    {/* LIEN VERS LOGIN */}
-                    <p className="text-sm text-center text-gray-600 mt-5">
-                        Vous avez déjà un compte ?{" "}
-                        <a href="/login" className="text-teal-600 font-semibold hover:underline hover:text-teal-700 transition">
-                            Se connecter
-                        </a>
+        <div className="min-h-[600px] flex flex-col md:flex-row bg-gradient-to-br from-teal-50 to-green-100">
+            {/* Colonne gauche - image */}
+            <div className="w-full md:w-1/2 flex items-center justify-center p-6">
+                <div className="text-center space-y-4 max-w-md">
+                    <img
+                        src="/imageLogin.png"
+                        alt="Inscription MediMarket"
+                        className="w-full rounded-2xl shadow-lg"
+                    />
+                    <h1 className="text-3xl font-bold text-teal-700">Rejoignez MediMarket</h1>
+                    <p className="text-gray-700 text-sm">
+                        Créez un compte et accédez à tous nos produits médicaux professionnels.
                     </p>
-                </form>
+                </div>
+            </div>
+
+            {/* Colonne droite - formulaire */}
+            <div className="w-full md:w-1/2 bg-white flex items-center justify-center p-8">
+                <div className="w-full max-w-md space-y-6">
+                    <h2 className="text-3xl font-bold text-center text-teal-600">Créer un compte</h2>
+
+                    <form onSubmit={handleRegister} className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                            <input
+                                type="text"
+                                value={fullName}
+                                onChange={(e) => setFullName(e.target.value)}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 shadow-sm"
+                                placeholder="John Doe"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Adresse e-mail</label>
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 shadow-sm"
+                                placeholder="exemple@domaine.com"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                            <input
+                                type="text"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 shadow-sm"
+                                placeholder="06 00 00 00 00"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+                            <input
+                                type="password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-teal-500 shadow-sm"
+                                placeholder="••••••••"
+                                required
+                            />
+                        </div>
+
+                        {error && <p className="text-red-500 text-sm">{error}</p>}
+
+                        <button
+                            type="submit"
+                            className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-xl shadow-md transition hover:-translate-y-0.5"
+                        >
+                            S’inscrire
+                        </button>
+
+                        <p className="text-sm text-center text-gray-600">
+                            Vous avez déjà un compte ?{" "}
+                            <a href="/login" className="text-teal-600 font-semibold hover:underline">
+                                Se connecter
+                            </a>
+                        </p>
+                    </form>
+                </div>
             </div>
         </div>
     );

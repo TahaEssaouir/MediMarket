@@ -38,7 +38,7 @@ const MonCompte = () => {
             });
             toast.success(res.data.message || "Demande envoyée !");
         } catch (err) {
-            toast.error(err.response?.data?.message || "Erreur lors de l'envoi de la demande.");
+            toast.error(err.response?.data?.message || "Vous avez déjà soumis une demande !");
         }
     };
 

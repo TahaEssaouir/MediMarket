@@ -65,8 +65,15 @@ const Cart = () => {
                     {cart.lignePaniers.map(item => (
                         <div key={item.id} className="flex items-center justify-between border-b pb-6">
                             <div className="flex items-center space-x-4">
-                                <img src={item.produitDTO.icon} alt={item.produitDTO.name}
-                                     className="w-16 h-16 rounded shadow border object-contain"/>
+                                <div
+                                    className="w-20 h-20 rounded-xl overflow-hidden border border-gray-200 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                                    <img
+                                        src={item.produitDTO.icon}
+                                        alt={item.produitDTO.name}
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+
                                 <div>
                                     <h3 className="font-semibold text-gray-700">{item.produitDTO.name}</h3>
                                     <p className="text-teal-600">{item.produitDTO.prix} DH × {item.quantity}</p>
@@ -107,41 +114,46 @@ const Cart = () => {
             </div>
 
             {/* COLONNE DROITE - Récapitulatif */}
-            <div className="bg-white p-6 rounded-xl shadow-md border">
-                <h2 className="text-xl font-semibold text-gray-800 mb-4">Résumé de la commande</h2>
+            <div className="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-gray-200 ring-1 ring-teal-100 flex flex-col min-h-[400px]">
+                <h2 className="text-2xl font-extrabold text-teal-700 mb-6 text-center">Résumé de la commande</h2>
 
-                <div className="flex justify-between mb-2 text-sm text-gray-600">
-                    <span>Sous-total</span>
-                    <span className="font-medium text-gray-800">{totalAmount.toFixed(2)} DH</span>
+                <div className="space-y-12 text-sm text-gray-700 flex-grow">
+                    <div className="flex justify-between">
+                        <span>Sous-total</span>
+                        <span className="font-bold text-gray-800">{totalAmount.toFixed(2)} DH</span>
+                    </div>
+
+                    <div className="bg-teal-50 border border-teal-200 rounded-lg p-4 text-sm space-y-2 shadow-sm">
+                        <p className="font-semibold text-teal-800">Options de livraison</p>
+                        <label className="flex items-center">
+                            <input type="radio" name="shipping" checked={shippingCost === 35}
+                                   onChange={() => setShippingCost(35)} className="text-teal-600"/>
+                            <span className="ml-2">Autres villes <span className="font-medium text-gray-700">35 DH</span></span>
+                        </label>
+                        <label className="flex items-center">
+                            <input type="radio" name="shipping" checked={shippingCost === 20}
+                                   onChange={() => setShippingCost(20)} className="text-teal-600"/>
+                            <span className="ml-2">Casablanca <span className="font-medium text-gray-700">20 DH</span></span>
+                        </label>
+                    </div>
+
+                    <div className="flex justify-between items-center pt-2 text-base font-bold border-t border-dashed">
+                        <span>Total TTC</span>
+                        <span className="text-green-600">{total.toFixed(2)} DH</span>
+                    </div>
                 </div>
 
-                <div className="bg-gray-50 border rounded p-4 mt-2 text-sm">
-                    <p className="font-semibold mb-2">Options de livraison :</p>
-                    <label className="flex items-center mb-1">
-                        <input type="radio" name="shipping" checked={shippingCost === 35}
-                               onChange={() => setShippingCost(35)}/>
-                        <span className="ml-2">Autres villes : 35 DH</span>
-                    </label>
-                    <label className="flex items-center">
-                        <input type="radio" name="shipping" checked={shippingCost === 20}
-                               onChange={() => setShippingCost(20)}/>
-                        <span className="ml-2">Casablanca : 20 DH</span>
-                    </label>
-                </div>
-
-                <div className="flex justify-between items-center mt-4 text-lg font-bold">
-                    <span>Total</span>
-                    <span className="text-teal-600">{total.toFixed(2)} DH</span>
-                </div>
-
+                {/* BOUTON fixé en bas */}
                 <NavLink
                     to="/checkout"
-                    className="block mt-6 w-full w-full bg-teal-400 hover:bg-green-400 text-white py-3 rounded-lg text-center font-semibold transition-all duration-300"
+                    className="mt-6 w-full bg-gradient-to-r bg-teal-400 hover:bg-green-400 text-white py-3 rounded-xl text-center font-bold text-sm shadow-md transition-all duration-300 tracking-wide"
                 >
-                    <FaCheck className="inline-block mr-2"/>
+                    <FaCheck className="inline-block mr-2" />
                     Finaliser la commande
                 </NavLink>
             </div>
+
+
         </div>
     );
 };
