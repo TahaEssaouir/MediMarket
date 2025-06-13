@@ -17,7 +17,8 @@ import { RxCross2 } from "react-icons/rx"; // Import icône close
 
 const NavBar = () => {
     const [showCategories, setShowCategories] = useState(false);
-    const [showUserMenu, setShowUserMenu] = useState(false);
+    const toggleCategories = () => setShowCategories(!showCategories);
+
     const [showCartPreview, setShowCartPreview] = useState(false);
     const { cartCount, updateCartCount } = useCart();
     {/* const [cartCount, setCartCount] = useState(0);*/}
@@ -25,10 +26,9 @@ const NavBar = () => {
     const [subtotal, setSubtotal] = useState(0);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-
-    const toggleCategories = () => {
+    {/*  const toggleCategories = () => {
         setShowCategories(!showCategories);
-    };
+    }; */}
 
     //cart
     const fetchCartPreview = async () => {
@@ -315,7 +315,8 @@ const NavBar = () => {
 
                 {/* Categories Navigation */}
                 <div className="border-t border-gray-200 bg-white shadow-sm">
-                    <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between md:justify-start gap-4">
+                    <div
+                        className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between md:justify-start gap-4">
                         {/* BOUTON BURGER + ICONES EN MOBILE */}
                         <div className="flex items-center space-x-4 md:hidden">
                             {/* Menu burger */}
@@ -323,66 +324,76 @@ const NavBar = () => {
                                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                                 className="text-gray-700 text-2xl"
                             >
-                                <FaBars />
+                                <FaBars/>
                             </button>
 
                             {/* Icônes de droite (Mobile uniquement) */}
                             <NavLink to="/cart" className="relative text-gray-700 hover:text-teal-600">
-                                <FaShoppingBag className="text-xl" />
+                                <FaShoppingBag className="text-xl"/>
                                 {cartCount > 0 && (
-                                    <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                                    <span
+                                        className="absolute -top-2 -right-2 bg-green-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                 {cartCount}
             </span>
                                 )}
                             </NavLink>
 
                             <NavLink to="/mon-compte" className="text-gray-700 hover:text-teal-600">
-                                <FaBox className="text-xl" />
+                                <FaBox className="text-xl"/>
                             </NavLink>
 
                             <NavLink to="/mon-compte" className="text-gray-700 hover:text-teal-600">
-                                <FaUser className="text-xl" />
+                                <FaUser className="text-xl"/>
                             </NavLink>
                         </div>
 
 
                         {/* CATEGORIES */}
-                        <div className="relative hidden md:block">
+                        <div className="relative group hidden md:block">
                             <button
-                                onClick={toggleCategories}
-                                className="bg-gradient-to-r from-teal-600 to-emerald-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 shadow hover:shadow-md transition duration-300"
-                            >
+                                className="bg-gradient-to-r from-teal-600 to-emerald-500 text-white px-5 py-2 rounded-lg flex items-center gap-2 shadow hover:shadow-lg transition duration-300">
                                 <FaBars className="text-lg"/>
                                 <span className="font-semibold uppercase tracking-wide text-sm">Catégories</span>
                                 <MdKeyboardArrowDown
-                                    className={`transition-transform duration-300 ${showCategories ? 'rotate-180' : ''}`}/>
+                                    className="transition-transform duration-300 group-hover:rotate-180"/>
                             </button>
 
-                            {showCategories && (
-                                <ul className="absolute left-0 mt-2 w-64 bg-white border rounded-lg shadow-lg z-50 overflow-hidden">
+                            {/* Menu visible au hover */}
+                            <div
+                                className="absolute left-0 mt-2 w-80 bg-white rounded-xl border border-gray-200 shadow-2xl z-50 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                <ul className="py-2 divide-y divide-gray-200">
                                     {categories.map((cat, index) => (
                                         <li
                                             key={index}
-                                            onClick={() => {
-                                                setShowCategories(false);
-                                                navigate(`/categorie/${cat.nomCategorie}`);
-                                            }}
-                                            className="px-4 py-3 text-sm text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition border-b last:border-0 cursor-pointer"
+                                            onClick={() => navigate(`/categorie/${cat.nomCategorie}`)}
+                                            className="flex items-center gap-4 px-5 py-3 text-gray-700 hover:bg-teal-50 hover:text-teal-700 cursor-pointer transition-all duration-200 group/item"
                                         >
-                                            {cat.nomCategorie}
+                                            {/* Icône ou image (par défaut une pastille) */}
+                                            {/* <div
+                                                className="w-10 h-10 rounded-full bg-gradient-to-r from-teal-400 to-green-400 flex items-center justify-center text-white text-sm font-bold shadow group-hover/item:scale-110 transform transition">
+                                                {cat.nomCategorie.charAt(0).toUpperCase()}
+                                            </div>*/}
+
+                                            {/* Nom catégorie */}
+                                            <div className="flex-1">
+                                                <p className="font-medium  capitalize group-hover/item:text-teal-500">
+                                                    {cat.nomCategorie}
+                                                </p>
+                                                {/*   <p className="text-xs text-gray-400">Voir les produits</p>*/}
+                                            </div>
                                         </li>
                                     ))}
                                 </ul>
-                            )}
-
+                            </div>
                         </div>
+
 
                         {/* LIENS NAVIGATION (desktop) */}
                         <div className="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
                             {[
                                 {label: "Accueil", to: "/"},
                                 {label: "Produits", to: "/products"},
-                                ...(isFournisseur ? [{ label: "Ajouter Produit", to: "/ajouter-produit" }] : []),
+                                ...(isFournisseur ? [{label: "Ajouter Produit", to: "/ajouter-produit"}] : []),
 
                                 {label: "FAQ", to: "/faq"},
                                 {label: "Contact", to: "/contact"},
@@ -400,7 +411,6 @@ const NavBar = () => {
                         </div>
 
 
-
                         <div className="hidden md:flex ml-auto space-x-6 text-sm font-medium text-gray-600">
 
                             {/* 🛒 Cart with Hover Preview */}
@@ -412,7 +422,7 @@ const NavBar = () => {
                                 }}
                                 onMouseLeave={() => setShowCartPreview(false)}>
                                 <NavLink to="/cart" className="relative hover:text-blue-600">
-                                    <FaShoppingBag  className="text-2xl"/>
+                                    <FaShoppingBag className="text-2xl"/>
 
                                     {/* ---------------------------------------------------------- a modifier---------------------------------------------------------- */}
                                     <span
@@ -483,7 +493,8 @@ const NavBar = () => {
                                   </span>
                                                 </div>
 
-                                                <div className="flex justify-between text-sm mt-1 font-bold border-t pt-2">
+                                                <div
+                                                    className="flex justify-between text-sm mt-1 font-bold border-t pt-2">
                                                     <span>Total :</span>
                                                     <span className="text-teal-700">
                                     {(subtotal >= 500 ? subtotal : subtotal + 35).toFixed(2)} DH
@@ -520,8 +531,9 @@ const NavBar = () => {
                                 to="/mon-compte"
                                 className="relative group text-gray-600 hover:text-teal-600 transition"
                                 title="Mon Compte">
-                                <FaUser className="text-xl" />
-                                <span className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
+                                <FaUser className="text-xl"/>
+                                <span
+                                    className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
                                    Compte
                                  </span>
                             </NavLink>
@@ -531,8 +543,9 @@ const NavBar = () => {
                                 to="/mon-compte"
                                 className="relative group text-gray-600 hover:text-teal-600 transition"
                                 title="Mes Commandes">
-                                <FaBox className="text-xl" />
-                                <span className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
+                                <FaBox className="text-xl"/>
+                                <span
+                                    className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
                                     Commandes
                                 </span>
                             </NavLink>

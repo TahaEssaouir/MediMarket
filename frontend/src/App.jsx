@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import Home from "./pages/Home.jsx";
@@ -18,7 +19,6 @@ import Checkout from "./pages/Checkout.jsx"; {/**/}
 import { CartProvider } from "./context/CartContext.jsx";
 import CategorieProduits from "./pages/product/CategorieProduits.jsx";
 
-
 const App = () => {
     return (
         <CartProvider>
@@ -36,7 +36,7 @@ const App = () => {
                     <Route path="/ajouter-produit" element={<AjouterProduit />} />
                     <Route path="/mon-compte/details" element={<AccountDetails />} />
                     <Route path="/produit/:slug" element={<ProductDetailsName />} />
-                   <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/checkout" element={<Checkout />} />
                     <Route path="/categorie/:nomCategorie" element={<CategorieProduits />} />
                     {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
