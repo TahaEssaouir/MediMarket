@@ -1,10 +1,10 @@
-
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { FaEye, FaShoppingCart } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useCart } from "../../context/CartContext.jsx";
+
 
 const CategorieProduits = () => {
     const { nomCategorie } = useParams();

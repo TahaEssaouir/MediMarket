@@ -1,13 +1,11 @@
 package com.TE_SpringBoot.MediMarketTE.controller;
 
-
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.ICategorieService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IProduitService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 
 @RestController
 @RequestMapping("/categories")
