@@ -16,6 +16,7 @@ import AccountDetails from "./pages/AccountDetails.jsx";
 import ProductDetailsName from "./pages/product/ProductDetailsName.jsx";
 import Checkout from "./pages/Checkout.jsx"; {/**/}
 import { CartProvider } from "./context/CartContext.jsx";
+import CategorieProduits from "./pages/product/CategorieProduits.jsx";
 
 
 const App = () => {
@@ -36,6 +37,7 @@ const App = () => {
                     <Route path="/mon-compte/details" element={<AccountDetails />} />
                     <Route path="/produit/:slug" element={<ProductDetailsName />} />
                    <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/categorie/:nomCategorie" element={<CategorieProduits />} />
                     {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
                 </Routes>

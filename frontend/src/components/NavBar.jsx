@@ -10,6 +10,8 @@ import { FaCheck } from 'react-icons/fa';
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { useLocation } from "react-router-dom";
+import { RxCross2 } from "react-icons/rx"; // Import icône close
+
 
 
 
@@ -106,12 +108,19 @@ const NavBar = () => {
 
 
     {/**/}
-    const categories = [
-        "Autre",
-        "Consommable Dentaire",
-        "Consommables Médicaux",
-        "Orthopédie Et Diabète",
-    ];
+    const [categories, setCategories] = useState([]);
+
+    useEffect(() => {
+        axios.get("http://localhost:9097/categories/all")
+            .then(res => {
+                const list = res.data.categorieList || [];
+                setCategories(list);
+            })
+            .catch(err => {
+                console.error("Erreur chargement catégories :", err);
+            });
+    }, []);
+
 
     const [userRole, setUserRole] = useState("");
 
@@ -164,66 +173,72 @@ const NavBar = () => {
                     <NavLink to="/" className="flex items-center space-x-2">
                         <img src="/logo.png" alt="logo" className="h-10 w-auto"/>
                     </NavLink>
-                    <div className="flex-grow max-w-2xl w-full relative">
-                        {/* Champ de recherche */}
-                        <input
-                            type="text"
-                            placeholder="Search for products"
-                            className="w-full p-3 border border-gray-300 rounded-md shadow-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-teal-500"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                        />
 
-                        {/* Résultats dynamiques */}
+
+                    <div className="flex-grow max-w-2xl w-full relative">
+                        <div className="relative">
+                            <input
+                                type="text"
+                                placeholder="Rechercher un produit..."
+                                className="w-full pl-12 pr-10 py-3 border border-gray-300 rounded-lg shadow-md text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+
+                            {/* Icône gauche */}
+                            <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg">
+                          {searchTerm ? (
+                              <RxCross2
+                                  className="text-xl cursor-pointer hover:text-red-500 transition"
+                                  onClick={() => {
+                                      setSearchTerm("");
+                                      setSearchResults([]);
+                                      setShowSearchResults(false);
+                                  }}
+                              />
+                          ) : (
+                              "🔍"
+                          )}
+                        </span>
+                        </div>
+
+                        {/* Résultats dynamiques (inchangés) */}
                         {showSearchResults && searchResults.length > 0 && (
-                            <div
-                                className="absolute w-full bg-white mt-1 rounded-md shadow-lg border border-gray-200 z-50 max-h-96 overflow-y-auto">
+                            <div className="absolute w-full bg-white mt-2 rounded-lg shadow-2xl border border-gray-200 z-50 max-h-96 overflow-y-auto animate-fade-in-down">
                                 {searchResults.map((product) => (
                                     <div
                                         key={product.id}
-                                        className="flex items-center justify-between px-4 py-3 hover:bg-gray-50 border-b"
+                                        className="flex items-center justify-between px-4 py-3 hover:bg-teal-50 transition-colors cursor-pointer group border-b"
+                                        onClick={() => {
+                                            navigate(`/produit/${slugify(product.name)}`);
+                                            setSearchTerm("");
+                                            setSearchResults([]);
+                                            setShowSearchResults(false);
+                                        }}
                                     >
-                                        {/* Image + nom + prix */}
-                                        <div
-                                            className="flex items-center space-x-3 cursor-pointer"
-                                            onClick={() => {
-                                                navigate(`/produit/${slugify(product.name)}`);
-                                                setSearchTerm(""); // vider l'input
-                                                setSearchResults([]); // masquer les résultats
-                                                setShowSearchResults(false); // au cas où
-                                            }}
-
-                                        >
+                                        <div className="flex items-center space-x-4">
                                             <img
                                                 src={product.icon}
                                                 alt={product.name}
-                                                className="w-16 h-16 rounded border object-contain"
+                                                className="w-16 h-16 rounded-md border border-gray-200 shadow-sm object-contain"
                                             />
-                                            <div className="flex flex-col">
-                                                <p className="text-sm font-semibold uppercase text-gray-800">
+                                            <div>
+                                                <p className="text-sm font-semibold uppercase text-gray-800 group-hover:text-teal-600 transition">
                                                     {product.name}
                                                 </p>
-                                                <div className="flex items-center space-x-2">
+                                                <div className="flex items-center space-x-2 text-sm">
                                                     {product.ancienPrix && (
-                                                        <p className="text-xs line-through text-gray-400">
+                                                        <p className="line-through text-gray-400 text-xs">
                                                             {product.ancienPrix} DH
                                                         </p>
                                                     )}
-                                                    <p className="text-sm font-bold text-teal-600">{product.prix} DH</p>
+                                                    <p className="text-teal-600 font-bold">{product.prix} DH</p>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* Bouton add to cart */}
-                                        {/*    <button
-                                            onClick={() => handleAddToCart(product.id)}
-                                            className="text-sm text-blue-600 hover:underline"
-                                        >
-                                            Add to cart
-                                        </button>*/}
                                     </div>
                                 ))}
-
                             </div>
                         )}
                     </div>
@@ -315,7 +330,7 @@ const NavBar = () => {
                             <NavLink to="/cart" className="relative text-gray-700 hover:text-teal-600">
                                 <FaShoppingBag className="text-xl" />
                                 {cartCount > 0 && (
-                                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                                    <span className="absolute -top-2 -right-2 bg-green-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                 {cartCount}
             </span>
                                 )}
@@ -348,13 +363,18 @@ const NavBar = () => {
                                     {categories.map((cat, index) => (
                                         <li
                                             key={index}
+                                            onClick={() => {
+                                                setShowCategories(false);
+                                                navigate(`/categorie/${cat.nomCategorie}`);
+                                            }}
                                             className="px-4 py-3 text-sm text-gray-700 hover:bg-teal-50 hover:text-teal-600 transition border-b last:border-0 cursor-pointer"
                                         >
-                                            {cat}
+                                            {cat.nomCategorie}
                                         </li>
                                     ))}
                                 </ul>
                             )}
+
                         </div>
 
                         {/* LIENS NAVIGATION (desktop) */}

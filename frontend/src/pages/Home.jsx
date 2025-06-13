@@ -26,6 +26,8 @@ const NextArrow = ({ onClick }) => (
 
 // Bannières à afficher
 const banners = [
+
+    //Appareillage
     {
         title: "Produit Dentaire",
         desc: "Découvrez Notre Large Sélection Des Derniers Produits Dentaires",

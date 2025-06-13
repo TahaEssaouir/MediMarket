@@ -37,7 +37,7 @@ const Products = () => {
                     Authorization: `Bearer ${token}`
                 }
             });
-            updateCartCount(); // 🔁 MAJ immédiate du NavBar
+            updateCartCount(); //  MAJ immédiate du NavBar
             toast.success("Produit ajouté au panier !");
         } catch (error) {
             console.error("Erreur ajout panier:", error);
@@ -83,7 +83,7 @@ const Products = () => {
                         {/* Infos produit */}
                         <div className="p-4">
                             <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
-                            <p className="text-teal-600 font-bold text-sm mt-1">{prod.prix} DH</p>
+                            <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
                             <p className="text-sm text-gray-600">{prod.description}</p>
                             <p className="text-green-600 font-semibold text-xs mt-2">IN STOCK</p>
                             <ul className="text-xs text-gray-600 mt-2 space-y-1">

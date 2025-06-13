@@ -1,10 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { FaShoppingCart } from "react-icons/fa";
+import { toast } from "react-toastify";
+import { useCart } from "../../context/CartContext";
 
 const ProductDetailsName = () => {
     const { slug } = useParams();
+    const navigate = useNavigate();
     const [produit, setProduit] = useState(null);
+    const { updateCartCount } = useCart();
 
     useEffect(() => {
         axios.get(`http://localhost:9097/produits/get-by-titre/${slug}`)
@@ -17,30 +22,72 @@ const ProductDetailsName = () => {
             });
     }, [slug]);
 
+    const handleAddToCart = async () => {
+        try {
+            const token = localStorage.getItem("token");
+            await axios.post(`http://localhost:9097/panierItems/item/add`, null, {
+                params: {
+                    productId: produit.id,
+                    quantity: 1
+                },
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+            updateCartCount();
+            toast.success("Produit ajouté au panier !");
+        } catch (err) {
+            toast.error("Erreur lors de l’ajout au panier !");
+        }
+    };
+
     if (!produit) {
-        return <div className="text-center py-10">Chargement du produit...</div>;
+        return <div className="text-center py-10 text-gray-500">Chargement du produit...</div>;
     }
 
     return (
-        <div className="max-w-6xl mx-auto py-10 px-4 grid grid-cols-1 md:grid-cols-2 gap-10">
-            {/* Image produit */}
-            <div className="flex justify-center">
-                <img src={produit.icon} alt={produit.name} className="w-80 h-80 object-contain border rounded" />
-            </div>
+        <div className="max-w-5xl mx-auto px-6 py-12 relative">
+            <h1 className="text-3xl font-bold text-center text-teal-700 mb-10">Détails du Produit :</h1>
 
-            {/* Infos produit */}
-            <div className="space-y-4">
-                <h1 className="text-2xl font-bold text-gray-800 uppercase">{produit.name}</h1>
-                <p className="text-sm text-gray-600">{produit.description}</p>
-                <div className="text-lg space-x-3">
-                    {produit.ancienPrix && (
-                        <span className="text-gray-400 line-through">{produit.ancienPrix} DH</span>
+            {/* Bouton de fermeture */}
+            <button
+                onClick={() => navigate("/products")}
+                className="absolute top-4 right-4 bg-red-500 hover:bg-red-700 text-white px-4 py-1 rounded text-sm shadow"
+            >
+                ✕ Fermer
+            </button>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Image */}
+                <img
+                    src={produit.icon}
+                    alt={produit.name}
+                    className="w-full h-auto object-contain rounded shadow"
+                />
+
+                {/* Détails */}
+                <div>
+                    <h1 className="text-2xl font-bold text-gray-800 mb-2"> {produit.name}</h1>
+                    <p className="text-xl font-bold text-teal-600 mb-4 ml-4">{produit.prix} DH</p>
+                    <p className="text-gray-700 mb-4 text-lg ml-4">{produit.description}</p>
+
+                    {produit.categorie && (
+                        <p className="text-sm text-gray-500 mb-2 ml-4">
+                            CATÉGORIE :{" "}
+                            <span className="text-teal-600 font-semibold">
+                                {produit.categorie.nomCategorie}
+                            </span>
+                        </p>
                     )}
-                    <span className="text-teal-600 font-bold">{produit.prix} DH</span>
+
+                    <button
+                        onClick={handleAddToCart}
+                        className="group mt-4 w-1/2 bg-teal-400 hover:bg-green-400 text-white py-2 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300"
+                    >
+                        <span>Ajouter au panier</span>
+                        <FaShoppingCart className="opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition duration-300" />
+                    </button>
                 </div>
-                <button className="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded">
-                    Ajouter au panier
-                </button>
             </div>
         </div>
     );

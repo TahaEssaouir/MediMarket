@@ -52,7 +52,7 @@ const ProductDetails = () => {
 
     return (
         <div className="max-w-5xl mx-auto px-6 py-12 relative">
-            <h1 className="text-3xl font-bold text-green-600 mb-2">Details du Produit :</h1>
+            <h1 className="text-3xl font-bold text-center text-teal-700 mb-10">Details du Produit :</h1>
             <button
                 onClick={() => navigate("/products")}
                 className="absolute  bg-red-100  top-4 right-4 bg-red-500 hover:bg-red-700 text-white px-4 py-1 rounded text-sm shadow">
@@ -64,14 +64,15 @@ const ProductDetails = () => {
                 <div>
 
                     <h1 className="text-2xl font-bold text-gray-800 mb-2">{produit.name}</h1>
-                    <p className="text-xl font-bold text-teal-600 mb-4">{produit.prix} DH</p>
-                    <p className="text-gray-700 mb-4 text-lg">{produit.description}</p>
+                    <p className="text-xl font-bold text-teal-400 mb-4 ml-4">{produit.prix} DH</p>
+                    <p className="text-gray-700 mb-4 text-lg ml-4">{produit.description}</p>
                     {produit.categorie && (
-                        <p className="text-sm text-gray-500 mb-2">
-                            CATÉGORIES : <span
+                        <p className="text-sm text-gray-500 mb-2 ml-4   ">
+                            CATÉGORIE : <span
                             className="text-teal-600 font-semibold">{produit.categorie.nomCategorie}</span>
                         </p>
                     )}
+
                     <button
                         onClick={handleAddToCart}
                         className="group mt-4 w-1/2 bg-teal-400 hover:bg-green-400 text-white py-2 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300">
