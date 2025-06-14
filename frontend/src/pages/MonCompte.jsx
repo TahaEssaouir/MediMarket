@@ -11,6 +11,14 @@ const MonCompte = () => {
     const [activeTab, setActiveTab] = useState("dashboard");
 
 
+    //pour filter
+    const [searchId, setSearchId] = useState("");
+    const [searchDate, setSearchDate] = useState("");
+
+
+
+
+
     useEffect(() => {
         const fetchUser = async () => {
             try {
@@ -50,8 +58,15 @@ const MonCompte = () => {
         window.location.href = "/login"; // redirection vers login
     };
 
-    //afficher les commande par le user
+   //filter
     const [orders, setOrders] = useState([]);
+    const filteredOrders = orders.filter(order => {
+        const matchId = searchId ? order.id.toString().includes(searchId) : true;
+        const matchDate = searchDate ? order.orderDate === searchDate : true;
+        return matchId && matchDate;
+    });
+
+    //afficher les commande par le user
     useEffect(() => {
         const fetchOrders = async () => {
             const userId = localStorage.getItem("userId");
@@ -231,10 +246,26 @@ const MonCompte = () => {
                             {/* Colonne 1 - Liste des commandes */}
                             <div className="md:col-span-2 space-y-6">
                                 <h2 className="text-2xl font-bold text-teal-700 mb-4">📦 Mes commandes</h2>
-                                {orders.length === 0 ? (
-                                    <div className="text-gray-500 italic">Aucune commande passée.</div>
+
+                                {/* 🔍 Filtres */}
+                                <div className="flex flex-col sm:flex-row gap-4 mb-4">
+                                    <input
+                                        type="text"
+                                        placeholder="🔍 Rechercher par ID de commande"
+                                        className="px-4 py-2 border rounded w-full sm:w-1/2 focus:ring-2 focus:ring-teal-500"
+                                        onChange={(e) => setSearchId(e.target.value)}
+                                    />
+                                    <input
+                                        type="date"
+                                        className="px-4 py-2 border rounded w-full sm:w-1/2 focus:ring-2 focus:ring-teal-500"
+                                        onChange={(e) => setSearchDate(e.target.value)}
+                                    />
+                                </div>
+
+                                {filteredOrders.length === 0 ? (
+                                    <div className="text-gray-500 italic">Aucune commande trouvée.</div>
                                 ) : (
-                                    orders.map((order) => (
+                                    filteredOrders.map((order) => (
                                         <div
                                             key={order.id}
                                             className="backdrop-blur-sm bg-white/80 border border-gray-200 rounded-lg shadow-md p-6 hover:shadow-xl transition-all duration-300"
@@ -245,22 +276,19 @@ const MonCompte = () => {
                                                 </h4>
                                                 <span
                                                     className={`text-xs font-bold px-3 py-1 rounded-full 
-                  ${order.statut === "EN_ATTENTE"
+                                                  ${order.statut === "EN_ATTENTE"
                                                         ? "bg-yellow-100 text-yellow-800"
                                                         : order.statut === "CONFIRMEE"
                                                             ? "bg-green-100 text-green-700"
                                                             : "bg-gray-100 text-gray-600"
-                                                    }`}
-                                                >
-                {order.statut}
-              </span>
+                                                    }`}>
+                                                    {order.statut}
+                                                </span>
                                             </div>
 
                                             <p className="text-sm text-gray-500 mb-1">🗓️ {order.orderDate}</p>
-                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse de Livraison
-                                                : {order.adresseLivraison}</p>
-                                            <p className="text-md text-teal-700 font-bold mb-2">💰 Total
-                                                : {order.totalAmount} DH</p>
+                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse : {order.adresseLivraison}</p>
+                                            <p className="text-md text-teal-700 font-bold mb-2">💰 Total : {order.totalAmount} DH</p>
 
                                             <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside">
                                                 {order.ligneCommandes?.map((item, idx) => (
@@ -270,31 +298,19 @@ const MonCompte = () => {
                                                 ))}
                                             </ul>
 
-                                            {/*  Bouton PDF  */}
                                             <button
                                                 onClick={() => exportToPDF(userFull, order)}
-                                                className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded hover:bg-teal-700"
+                                                className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded"
                                             >
                                                 Télécharger PDF
                                             </button>
-
-
-                                            {/*  <button
-                                                onClick={() => handleSendInvoice(order.id)}
-                                                className="ml-3 inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded hover:bg-indigo-700 transition"
-                                            >
-                                                Envoyer par mail
-                                            </button>*/}
-
                                         </div>
                                     ))
                                 )}
                             </div>
 
                             {/* Colonne 2 - Infos utilisateur */}
-                            <div className="bg-white/90 shadow-lg border border-gray-200 rounded-lg p-1
-                                 sticky top-10 h-fit max-h-[90vh]  overflow-y-auto ">
-
+                            <div className="bg-white/90 shadow-lg border border-gray-200 rounded-lg p-1 sticky top-10 h-fit max-h-[90vh] overflow-y-auto">
                                 <h3 className="text-xl font-semibold text-gray-800 mb-4">👤 Infos Utilisateur</h3>
                                 {userFull ? (
                                     <ul className="text-sm text-gray-700 space-y-2 p-1">
@@ -302,18 +318,18 @@ const MonCompte = () => {
                                         <li><span className="font-semibold">Email :</span> {userFull.email}</li>
                                         <li><span className="font-semibold">Téléphone :</span> {userFull.phone}</li>
                                         <li><span className="font-semibold">Rôle :</span>
-                                            <span className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium
-              ${userFull.role === 'FOURNISSEUR' ? 'bg-purple-500' : 'bg-teal-500'}`}>
-              {userFull.role}
-            </span>
+                                                <span className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium ${userFull.role === 'FOURNISSEUR' ? 'bg-purple-500' : 'bg-teal-500'}`}>
+                                                  {userFull.role}
+                                                </span>
                                         </li>
                                     </ul>
                                 ) : (
-                                    <p className="text-gray-400 italic">Chargement des infos utilisateur...</p>
+                                    <p className="text-gray-400 italic">Chargement...</p>
                                 )}
                             </div>
                         </div>
                     )}
+
 
 
                     {activeTab === "details" && <AccountDetails/>}
