@@ -20,6 +20,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.security.Principal;
+import java.util.List;
+import java.util.Map;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
@@ -119,7 +121,6 @@ public class ProduitController {
 //    }
 
 
-
     @PutMapping("/update/{produitId}")
     public ResponseEntity<Response1> updateProduitWithImage(@PathVariable Long produitId,
                                                             @RequestParam("name") String name,
@@ -131,5 +132,12 @@ public class ProduitController {
         Response1 response = produitService.updateProduitWithImage(produitId, name, description, prix, quantite, icon);
         return ResponseEntity.ok(response);
     }
+
+
+//    @GetMapping("/best-sellers")
+//    public ResponseEntity<?> getBestSellers() {
+//        List<ProduitDTO> bestSellers = produitService.getBestSellingProduits();
+//        return ResponseEntity.ok(Map.of("produitList", bestSellers));
+//    }
 
 }

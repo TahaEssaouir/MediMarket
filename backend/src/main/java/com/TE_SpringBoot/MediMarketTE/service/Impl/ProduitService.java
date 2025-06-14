@@ -29,6 +29,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -251,6 +252,17 @@ public class ProduitService implements IProduitService {
             // Retourner le nom du fichier sauvegardé
             return filePath.getFileName().toString();
         }
+
+
+//    @Override
+//    public List<ProduitDTO> getBestSellingProduits() {
+//        List<Object[]> rawData = produitRepository.findProduitsByTotalVendu();
+//        return rawData.stream().map(obj -> {
+//            Produit produit = (Produit) obj[0];
+//            return convertToDto(produit); // ta méthode existante
+//        }).collect(Collectors.toList());
+//    }
+
 
     @Override
     public ProduitDTO convertToDto(Produit product) {

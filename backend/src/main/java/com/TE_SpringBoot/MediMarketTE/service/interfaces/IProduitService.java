@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.List;
 
 public interface IProduitService {
 
@@ -30,6 +31,8 @@ public interface IProduitService {
     Response1 getAllProduits();
 
     Response1 deleteProduit(Long produitId);
+
+   // List<ProduitDTO> getBestSellingProduits();
 
 
 }

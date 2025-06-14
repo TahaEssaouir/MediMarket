@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "slick-carousel/slick/slick.css";
 @import "slick-carousel/slick/slick-theme.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 
 
 {/*Input Pour chercher un produit */}
@@ -21,7 +25,8 @@
 
 /* Optionnel : styles globaux supplémentaires si tu n’utilises pas Tailwind partout */
 body {
-    background-color: #f8f9fa;
+    background-color: #f3fff7;
     font-family: 'Poppins', sans-serif;
 }
+
 

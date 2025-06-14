@@ -18,4 +18,8 @@ public interface ProduitRepository extends JpaRepository<Produit, Long> {
 
     List<Produit> findByNameContainingIgnoreCase(String name);
 
+//    @Query("SELECT p, SUM(lc.quantite) as totalVendu FROM LigneCommande lc JOIN lc.produit p GROUP BY p ORDER BY totalVendu DESC")
+//    List<Object[]> findProduitsByTotalVendu();
+
+
 }
