@@ -30,9 +30,9 @@ public class AvisController {
         return ResponseEntity.ok(response);
     }
 
-
     @GetMapping("/produit/{produitId}")
-    public ResponseEntity<List<Avis>> getAvisByProduit(@PathVariable Long produitId) {
+    public ResponseEntity<List<AvisDTO>> getAvisByProduit(@PathVariable Long produitId) {
         return ResponseEntity.ok(avisService.getAvisByProduit(produitId));
     }
+
 }

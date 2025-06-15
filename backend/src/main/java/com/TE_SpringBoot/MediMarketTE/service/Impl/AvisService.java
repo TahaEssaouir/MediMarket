@@ -58,7 +58,14 @@ public class AvisService implements IAvisService {
 
 
     @Override
-    public List<Avis> getAvisByProduit(Long produitId) {
-        return avisRepository.findByProduitId(produitId);
+    public List<AvisDTO> getAvisByProduit(Long produitId) {
+        List<Avis> avisList = avisRepository.findByProduitId(produitId);
+        return avisList.stream().map(avis -> {
+            AvisDTO dto = Mapper.mapAvisToAvisDTO(avis);
+            dto.setUserGetDTO(Mapper.mapUserGetToUserGetDTO(avis.getUser()));
+            dto.setProduitDTO(Mapper.mapProduitToProduitDTO(avis.getProduit()));
+            return dto;
+        }).toList();
     }
+
 }
