@@ -8,16 +8,18 @@ import {
     FaChevronLeft,
     FaChevronRight,
     FaEye,
-    FaPills,
+    FaPills, FaPumpSoap,
     FaShoppingCart,
     FaTooth,
-    FaTshirt,
+    FaTshirt, FaUserMd,
     FaWheelchair
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext";
-import { MdCategory } from "react-icons/md"; // ou une autre icône
+import {MdAccessible, MdCategory, MdMonitorHeart} from "react-icons/md"; // ou une autre icône
 import {MdMedicalServices, MdElderly,} from "react-icons/md";
+import {GiMedicalDrip, GiMedicinePills, GiStethoscope} from "react-icons/gi";
+import {TbWheelchair} from "react-icons/tb";
 
 
 
@@ -96,11 +98,12 @@ const Home = () => {
 
     const iconByCategory = {
 
-        "Appareillage": <FaWheelchair className="text-4xl text-teal-600" />,
+        "Appareillage": <MdMonitorHeart className="text-4xl text-teal-600" />,
         "Consommable Dentaire": <FaTooth className="text-4xl text-teal-600" />,
-        "Consommables Médicaux": <FaPills  className="text-4xl text-teal-600" />,
-        "Vêtement Médicale": <FaTshirt    className="text-4xl text-teal-600" />,
-        "Aide à la Marche": <MdElderly className="text-4xl text-teal-600" />,
+        "Consommables Médicaux": <GiStethoscope  className="text-4xl text-teal-600" />,
+        "Habillement": <FaTshirt className="text-4xl text-teal-600" />,
+        "Aide à la Marche": <TbWheelchair className="text-4xl text-teal-600" />,
+        "Parapharmacie": <FaPumpSoap     className="text-4xl text-teal-600" />,
 
     };
 
@@ -126,6 +129,7 @@ const Home = () => {
             bestSellersRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }, [currentPage]);
+
 
     return (
         <div className="w-full max-w-full overflow-hidden">
@@ -213,7 +217,7 @@ const Home = () => {
 
                             {/* Icône par catégorie */}
                             <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
-                                {iconByCategory[cat.nomCategorie] || <MdMedicalServices className="text-4xl text-teal-600" />}
+                                {iconByCategory[cat.nomCategorie] || <GiStethoscope        className="text-4xl text-teal-600" />}
                             </div>
 
                             {/* Nom catégorie */}
