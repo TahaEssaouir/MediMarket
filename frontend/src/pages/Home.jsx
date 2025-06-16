@@ -17,9 +17,10 @@ import {
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext";
 import {MdAccessible, MdCategory, MdMonitorHeart} from "react-icons/md"; // ou une autre icône
-import {MdMedicalServices, MdElderly,} from "react-icons/md";
 import {GiMedicalDrip, GiMedicinePills, GiStethoscope} from "react-icons/gi";
 import {TbWheelchair} from "react-icons/tb";
+import AvisClientsHome from "../context/AvisClientsHome.jsx";
+import ConseilsSection from "../context/ConseilsSection.jsx";
 
 
 
@@ -336,6 +337,10 @@ const Home = () => {
                     </div>
                 )}
             </div>
+
+            <AvisClientsHome />
+            <ConseilsSection />
+
 
         </div>
     );

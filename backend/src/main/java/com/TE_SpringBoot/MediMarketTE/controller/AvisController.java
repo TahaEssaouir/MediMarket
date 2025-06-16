@@ -35,4 +35,10 @@ public class AvisController {
         return ResponseEntity.ok(avisService.getAvisByProduit(produitId));
     }
 
+    @GetMapping("/all")
+    public ResponseEntity<List<AvisDTO>> getAllAvis() {
+        return ResponseEntity.ok(avisService.getAllAvis());
+    }
+
+
 }

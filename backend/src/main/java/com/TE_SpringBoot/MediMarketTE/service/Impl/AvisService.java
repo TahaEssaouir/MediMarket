@@ -68,4 +68,16 @@ public class AvisService implements IAvisService {
         }).toList();
     }
 
+    @Override
+    public List<AvisDTO> getAllAvis() {
+        List<Avis> avisList = avisRepository.findAll(); // récupère tous les avis
+        return avisList.stream().map(avis -> {
+            AvisDTO dto = Mapper.mapAvisToAvisDTO(avis);
+            dto.setUserGetDTO(Mapper.mapUserGetToUserGetDTO(avis.getUser()));
+            dto.setProduitDTO(Mapper.mapProduitToProduitDTO(avis.getProduit()));
+            return dto;
+        }).toList();
+    }
+
+
 }

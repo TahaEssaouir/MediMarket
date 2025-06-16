@@ -11,4 +11,7 @@ public interface IAvisService {
     Response1 ajouterAvis(Long userId, Long produitId, Integer note, String commentaire, LocalDateTime date);
 
     List<AvisDTO> getAvisByProduit(Long produitId);
+
+    List<AvisDTO> getAllAvis();
+
 }

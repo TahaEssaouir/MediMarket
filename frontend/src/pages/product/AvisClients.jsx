@@ -58,7 +58,7 @@ const AvisClients = ({ produitId }) => {
                         <div key={avis.id} className="border rounded-md p-4 bg-white shadow-sm">
                             <div className="flex justify-between items-center mb-1">
                                 <p className="text-sm text-teal-700 font-medium">
-                                    {avis.userGetDTO?.fullName || "Utilisateur"}
+                                  Mr  {avis.userGetDTO?.fullName || "Utilisateur"}
                                 </p>
                                 <span className="text-xs text-gray-400">{new Date(avis.date).toLocaleDateString()}</span>
                             </div>
@@ -68,7 +68,7 @@ const AvisClients = ({ produitId }) => {
                                 ))}
                                 <span className="ml-2 text-gray-500">({avis.note}/5)</span>
                             </div>
-                            <p className="text-gray-700 text-sm">{avis.commentaire}</p>
+                            <p className="text-sm text-gray-700 mb-6">"{avis.commentaire}"</p>
                         </div>
                     ))
                 ) : (
