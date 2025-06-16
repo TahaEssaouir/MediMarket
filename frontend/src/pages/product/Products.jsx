@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
@@ -8,6 +7,8 @@ import { useCart } from "../../context/CartContext.jsx";
 
 const Products = () => {
     const [produits, setProduits] = useState([]);
+    const [currentPage, setCurrentPage] = useState(1);
+    const produitsParPage = 40;
     const { updateCartCount } = useCart();
 
     useEffect(() => {
@@ -29,15 +30,10 @@ const Products = () => {
         try {
             const token = localStorage.getItem("token");
             await axios.post("http://localhost:9097/panierItems/item/add", null, {
-                params: {
-                    productId,
-                    quantity: 1
-                },
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
+                params: { productId, quantity: 1 },
+                headers: { Authorization: `Bearer ${token}` }
             });
-            updateCartCount(); //  MAJ immédiate du NavBar
+            updateCartCount();
             toast.success("Produit ajouté au panier !");
         } catch (error) {
             console.error("Erreur ajout panier:", error);
@@ -45,25 +41,19 @@ const Products = () => {
         }
     };
 
-
-    {/*  const [userId, setUserId] = useState(null);
-
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        if (token) {
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            setUserId(payload.id); // ou .userId selon ton token
-        }
-    }, []); */}
-
+    // Pagination logic
+    const indexOfLastProduct = currentPage * produitsParPage;
+    const indexOfFirstProduct = indexOfLastProduct - produitsParPage;
+    const produitsActuels = produits.slice(indexOfFirstProduct, indexOfLastProduct);
+    const totalPages = Math.ceil(produits.length / produitsParPage);
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
             <h2 className="text-3xl font-bold text-center text-gray-700 mb-10">TOUS LES PRODUITS</h2>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                {produits.map(prod => (
+                {produitsActuels.map(prod => (
                     <div key={prod.id} className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
-                        {/* Zone image + hover */}
                         <div className="relative">
                             <img src={prod.icon} alt={prod.name} className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
                             <div className="absolute inset-0 flex items-center justify-center bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
@@ -72,15 +62,9 @@ const Products = () => {
                                         <FaEye className="text-teal-600 text-xl" />
                                     </div>
                                 </Link>
-
-                                {/*  <Link to={`/update-produit/${prod.id}`} className="text-blue-500 hover:underline text-sm mt-2 block">
-                                    Modifier
-                                </Link>*/}
-
                             </div>
                         </div>
 
-                        {/* Infos produit */}
                         <div className="p-4">
                             <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
                             <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
@@ -102,6 +86,39 @@ const Products = () => {
                     </div>
                 ))}
             </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+                <div className="flex justify-center mt-12 space-x-2">
+                    <button
+                        onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                        className="w-9 h-9 flex items-center justify-center rounded border bg-white text-gray-500 hover:bg-teal-100 transition"
+                    >
+                        ←
+                    </button>
+
+                    {Array.from({ length: totalPages }).map((_, i) => (
+                        <button
+                            key={i}
+                            onClick={() => setCurrentPage(i + 1)}
+                            className={`w-9 h-9 text-sm font-semibold rounded ${
+                                currentPage === i + 1
+                                    ? "bg-teal-500 text-white shadow"
+                                    : "bg-white text-gray-700 border hover:bg-teal-50"
+                            }`}
+                        >
+                            {i + 1}
+                        </button>
+                    ))}
+
+                    <button
+                        onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                        className="w-9 h-9 flex items-center justify-center rounded border bg-white text-gray-500 hover:bg-teal-100 transition"
+                    >
+                        →
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

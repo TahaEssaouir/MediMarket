@@ -159,7 +159,7 @@ const Home = () => {
                                     {banner.description}
                                 </p>
                                 <button
-                                    onClick={() => navigate(`/products/${prod.id}`)}
+                                    onClick={() => navigate(`/products/${banner.id}`)}
                                     className="group mt-4 px-6 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
                                 >
                                     <span>Voir le produit</span>
@@ -180,11 +180,11 @@ const Home = () => {
                                     <img
                                         src={banner.icon}
                                         alt={banner.name}
-                                        className="w-[360px] h-[360px] object-contain transition-transform duration-500 group-hover:scale-110"
+                                        className="w-[600px] h-[600px] object-contain transition-transform duration-500 group-hover:scale-110"
                                     />
+
                                 </div>
                             </div>
-
 
                         </div>
                     </div>
@@ -252,7 +252,6 @@ const Home = () => {
                     </button>
                 </div>
             </div>
-
 
 
             {/* SECTION MEILLEURES VENTES */}
@@ -337,8 +336,6 @@ const Home = () => {
                     </div>
                 )}
             </div>
-
-
 
         </div>
     );

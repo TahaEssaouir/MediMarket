@@ -10,13 +10,9 @@ const MonCompte = () => {
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("dashboard");
 
-
     //pour filter
     const [searchId, setSearchId] = useState("");
     const [searchDate, setSearchDate] = useState("");
-
-
-
 
 
     useEffect(() => {
@@ -152,6 +148,14 @@ const MonCompte = () => {
         doc.save(`facture_commande_${order.id}.pdf`);
     };
 
+    //Pagination
+    const commandesParPage = 4;
+    const [pageActuelle, setPageActuelle] = useState(1);
+    const indexDerniereCommande = pageActuelle * commandesParPage;
+    const indexPremiereCommande = indexDerniereCommande - commandesParPage;
+    const commandesAffichees = filteredOrders.slice(indexPremiereCommande, indexDerniereCommande);
+    const nombrePages = Math.ceil(filteredOrders.length / commandesParPage);
+
 
     const handleSendInvoice = async (commandeId) => {
         const token = localStorage.getItem("token");
@@ -170,7 +174,6 @@ const MonCompte = () => {
             toast.error("Échec de l'envoi de la facture par mail.");
         }
     };
-
 
 
     if (loading) return <div className="text-center py-10">Chargement...</div>;
@@ -243,7 +246,7 @@ const MonCompte = () => {
 
                     {activeTab === "orders" && (
                         <div className="grid md:grid-cols-3 gap-8">
-                            {/* Colonne 1 - Liste des commandes */}
+                            {/* Colonne 1 - Liste des commandes avec pagination */}
                             <div className="md:col-span-2 space-y-6">
                                 <h2 className="text-2xl font-bold text-teal-700 mb-4">📦 Mes commandes</h2>
 
@@ -263,9 +266,9 @@ const MonCompte = () => {
                                 </div>
 
                                 {filteredOrders.length === 0 ? (
-                                    <div className="text-gray-500 italic">Aucune commande trouvée.</div>
+                                    <div className="bg-red-100 text-teal-700 px-4 py-2 rounded-md w-fit font-medium">There are no reviews yet.</div>
                                 ) : (
-                                    filteredOrders.map((order) => (
+                                    commandesAffichees.map((order) => (
                                         <div
                                             key={order.id}
                                             className="backdrop-blur-sm bg-white/80 border border-gray-200 rounded-lg shadow-md p-6 hover:shadow-xl transition-all duration-300"
@@ -276,14 +279,15 @@ const MonCompte = () => {
                                                 </h4>
                                                 <span
                                                     className={`text-xs font-bold px-3 py-1 rounded-full 
-                                                  ${order.statut === "EN_ATTENTE"
+                  ${order.statut === "EN_ATTENTE"
                                                         ? "bg-yellow-100 text-yellow-800"
                                                         : order.statut === "CONFIRMEE"
                                                             ? "bg-green-100 text-green-700"
                                                             : "bg-gray-100 text-gray-600"
-                                                    }`}>
-                                                    {order.statut}
-                                                </span>
+                                                    }`}
+                                                >
+                {order.statut}
+              </span>
                                             </div>
 
                                             <p className="text-sm text-gray-500 mb-1">🗓️ {order.orderDate}</p>
@@ -307,6 +311,41 @@ const MonCompte = () => {
                                         </div>
                                     ))
                                 )}
+
+                                {/* PAGINATION */}
+                                {nombrePages > 1 && (
+                                    <div className="flex justify-center mt-6 space-x-2">
+                                        <button
+                                            onClick={() => setPageActuelle((prev) => Math.max(1, prev - 1))}
+                                            disabled={pageActuelle === 1}
+                                            className="px-3 py-1 rounded border bg-white text-gray-700 hover:bg-teal-100 disabled:opacity-40"
+                                        >
+                                            ←
+                                        </button>
+
+                                        {Array.from({ length: nombrePages }).map((_, i) => (
+                                            <button
+                                                key={i}
+                                                onClick={() => setPageActuelle(i + 1)}
+                                                className={`px-3 py-1 text-sm font-semibold rounded border ${
+                                                    pageActuelle === i + 1
+                                                        ? "bg-teal-500 text-white shadow"
+                                                        : "bg-white text-gray-700 hover:bg-teal-50"
+                                                }`}
+                                            >
+                                                {i + 1}
+                                            </button>
+                                        ))}
+
+                                        <button
+                                            onClick={() => setPageActuelle((prev) => Math.min(nombrePages, prev + 1))}
+                                            disabled={pageActuelle === nombrePages}
+                                            className="px-3 py-1 rounded border bg-white text-gray-700 hover:bg-teal-100 disabled:opacity-40"
+                                        >
+                                            →
+                                        </button>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Colonne 2 - Infos utilisateur */}
@@ -317,10 +356,11 @@ const MonCompte = () => {
                                         <li><span className="font-semibold">Nom :</span> {userFull.fullName}</li>
                                         <li><span className="font-semibold">Email :</span> {userFull.email}</li>
                                         <li><span className="font-semibold">Téléphone :</span> {userFull.phone}</li>
-                                        <li><span className="font-semibold">Rôle :</span>
-                                                <span className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium ${userFull.role === 'FOURNISSEUR' ? 'bg-purple-500' : 'bg-teal-500'}`}>
-                                                  {userFull.role}
-                                                </span>
+                                        <li>
+                                            <span className="font-semibold">Rôle :</span>
+                                            <span className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium ${userFull.role === 'FOURNISSEUR' ? 'bg-purple-500' : 'bg-teal-500'}`}>
+              {userFull.role}
+            </span>
                                         </li>
                                     </ul>
                                 ) : (
@@ -329,7 +369,6 @@ const MonCompte = () => {
                             </div>
                         </div>
                     )}
-
 
 
                     {activeTab === "details" && <AccountDetails/>}
