@@ -54,7 +54,7 @@ const AvisClientsHome = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 py-16 relative">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-10">Avis Clients</h2>
+            <h2 className="text-3xl md:text-4xl text-center font-bold text-gray-700 mb-12">Avis Clients</h2>
 
             <Slider {...settings}>
                 {avisList.map((avis) => (
@@ -65,7 +65,7 @@ const AvisClientsHome = () => {
                                 <span className="text-[10px] text-gray-400">{new Date(avis.date).toLocaleDateString()}</span>
                             </div>
 
-                            <div className="flex items-center mb-2">
+                            <div className="flex items-center mb-2 mb-2">
                                 {[...Array(5)].map((_, i) => (
                                     <FaStar
                                         key={i}
@@ -75,7 +75,7 @@ const AvisClientsHome = () => {
                                 <span className="ml-2 text-xs bg-teal-100 text-teal-700 px-2 py-[2px] rounded font-semibold">{avis.note}/5</span>
                             </div>
 
-                            <p className="text-sm text-gray-700 mb-6">"{avis.commentaire}"</p>
+                            <p className="text-sm text-gray-700 mb-8 ">"{avis.commentaire}"</p>
 
                             <div className="text-xs text-gray-500 mt-auto">
                                 <div className="uppercase text-1xl tracking-wider text-teal-700 mb-1">Produit évalué :</div>
