@@ -18,6 +18,8 @@ import ProductDetailsName from "./pages/product/ProductDetailsName.jsx";
 import Checkout from "./pages/Checkout.jsx"; {/**/}
 import { CartProvider } from "./context/CartContext.jsx";
 import CategorieProduits from "./pages/product/CategorieProduits.jsx";
+import BlogPost from "./context/BlogPost.jsx";
+import Blog from "./context/Blog.jsx";
 
 const App = () => {
     return (
@@ -38,6 +40,8 @@ const App = () => {
                     <Route path="/produit/:slug" element={<ProductDetailsName />} />
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/categorie/:nomCategorie" element={<CategorieProduits />} />
+                    <Route path="/blog" element={<Blog />} />
+                    <Route path="/blog/:slug" element={<BlogPost />} />
                     {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
                 </Routes>

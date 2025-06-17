@@ -160,6 +160,23 @@ const NavBar = () => {
         }
     }, [location]);
 
+//vérifier la présence du token pour Logout
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        setIsAuthenticated(!!token);
+    }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("panierId");
+        setIsAuthenticated(false);
+        navigate("/login");
+    };
+
 
     return (
         <header className="sticky top-0 z-50 bg-white shadow-md">
@@ -255,22 +272,30 @@ const NavBar = () => {
                     </div>
 
 
-                    <div className="flex space-x-2">
-                        <NavLink
-                            to="/login"
-                            className="px-3 py-2  bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white rounded transition"
+                    {isAuthenticated ? (
+                        <button
+                            onClick={handleLogout}
+                            className="px-4 py-2 bg-red-300 border border-red-500 text-red-600 rounded-full shadow-sm hover:bg-red-500 hover:text-white transition"
                         >
-                            Se connecter
-                            {/*   Login*/}
-                        </NavLink>
-                        <NavLink
-                            to="/register"
-                            className="px-3 py-2  bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white  rounded transition"
-                        >
-                            {/*    Register*/}
-                            S’inscrire
-                        </NavLink>
-                    </div>
+                            Logout
+                        </button>
+                    ) : (
+                        <div className="flex space-x-2">
+                            <NavLink
+                                to="/login"
+                                className="px-3 py-2 bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white transition"
+                            >
+                                Se connecter
+                            </NavLink>
+                            <NavLink
+                                to="/register"
+                                className="px-3 py-2 bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white transition"
+                            >
+                                S’inscrire
+                            </NavLink>
+                        </div>
+                    )}
+
 
 
                     {/* User Icon + Dropdown avec flèche */}
@@ -394,9 +419,10 @@ const NavBar = () => {
                             {label: "Accueil", to: "/"},
                             {label: "Produits", to: "/products"},
                             ...(isFournisseur ? [{label: "Ajouter Produit", to: "/ajouter-produit"}] : []),
-
+                            {label: "Blog", to: "/blog"}, // Add this line
                             {label: "FAQ", to: "/faq"},
                             {label: "Contact", to: "/contact"},
+
                         ].map((link, idx) => (
                             <NavLink
                                 key={idx}
@@ -507,7 +533,7 @@ const NavBar = () => {
                                                     to="/cart"
                                                     className="group mt-4 w-1/2 bg-teal-400 hover:bg-green-400 text-white py-4 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300"
                                                 >
-                                                    View Cart
+                                                    Voir Panier
                                                     <FaRegEye
                                                         className="opacity-0 group-hover:opacity-100 translate-x-3 group-hover:translate-x-2 transition duration-300"/>
 
@@ -515,7 +541,7 @@ const NavBar = () => {
                                                 <NavLink
                                                     to="/checkout"
                                                     className="group mt-4 w-1/2 bg-teal-400 hover:bg-green-400 text-white py-4 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300">
-                                                    Checkout
+                                                    Finaliser
                                                     <FaCheck
                                                         className="opacity-0 group-hover:opacity-100 translate-x-3 group-hover:translate-x-2 transition duration-300"/>
 

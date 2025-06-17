@@ -149,7 +149,7 @@ const Cart = () => {
                     className="mt-6 w-full bg-gradient-to-r bg-teal-400 hover:bg-green-400 text-white py-3 rounded-xl text-center font-bold text-sm shadow-md transition-all duration-300 tracking-wide"
                 >
                     <FaCheck className="inline-block mr-2" />
-                    Finaliser la commande
+                    Finaliser La Commande
                 </NavLink>
             </div>
 

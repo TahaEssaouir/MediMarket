@@ -4,15 +4,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import {
-    FaChevronLeft,
-    FaChevronRight,
-    FaEye,
-    FaPills, FaPumpSoap,
-    FaShoppingCart,
-    FaTooth,
-    FaTshirt, FaUserMd,
-    FaWheelchair
+import {FaChevronLeft, FaChevronRight, FaEye, FaPumpSoap, FaShoppingCart, FaTooth, FaTshirt
+
 } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext";
@@ -21,6 +14,7 @@ import {GiMedicalDrip, GiMedicinePills, GiStethoscope} from "react-icons/gi";
 import {TbWheelchair} from "react-icons/tb";
 import AvisClientsHome from "../context/AvisClientsHome.jsx";
 import ConseilsSection from "../context/ConseilsSection.jsx";
+
 
 
 
@@ -214,11 +208,13 @@ const Home = () => {
                             className="relative bg-white/60 backdrop-blur-md border border-teal-100 rounded-2xl shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 group cursor-pointer overflow-hidden p-6 flex flex-col items-center text-center"
                         >
                             {/* Halo glow */}
-                            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-100/30 to-green-100/10 opacity-0 group-hover:opacity-100 transition-all duration-500 z-0" />
+                            <div
+                                className="absolute inset-0 rounded-2xl bg-gradient-to-br from-teal-100/30 to-green-100/10 opacity-0 group-hover:opacity-100 transition-all duration-500 z-0"/>
 
                             {/* Icône par catégorie */}
                             <div className="mb-4 group-hover:scale-110 transition-transform duration-300">
-                                {iconByCategory[cat.nomCategorie] || <GiStethoscope        className="text-4xl text-teal-600" />}
+                                {iconByCategory[cat.nomCategorie] ||
+                                    <GiStethoscope className="text-4xl text-teal-600"/>}
                             </div>
 
                             {/* Nom catégorie */}
@@ -234,14 +230,18 @@ const Home = () => {
 
             {/* SECTION DEVENIR VENDEUR */}
             <div className="max-w-7xl mx-auto px-4">
-                <div className="bg-teal-400 text-white rounded-xl shadow-md flex flex-col md:flex-row items-center justify-between p-6 md:p-10 mb-16">
+                <div
+                    className="bg-teal-400 text-white rounded-xl shadow-md flex flex-col md:flex-row items-center justify-between p-6 md:p-10 mb-16">
                     <div className="flex items-center gap-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 11c0 .265-.105.52-.293.707l-2 2A1 1 0 018 13V9a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1.707.707l-2-2A1 1 0 0112 11z" />
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-white" fill="none"
+                             viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                                  d="M12 11c0 .265-.105.52-.293.707l-2 2A1 1 0 018 13V9a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1.707.707l-2-2A1 1 0 0112 11z"/>
                         </svg>
                         <div>
                             <p className="font-bold text-lg md:text-3xl">Devenir Un Fournisseur</p>
-                            <p className="text-sm md:text-xl">Les fournisseurs peuvent publier leurs produits et gérer leur boutique
+                            <p className="text-sm md:text-xl">Les fournisseurs peuvent publier leurs produits et gérer
+                                leur boutique
                                 via une interface conçue pour faciliter leur activité.</p>
                         </div>
                     </div>
@@ -271,12 +271,13 @@ const Home = () => {
                                     alt={prod.name}
                                     className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
                                 />
-                                <div className="absolute inset-0 flex items-center justify-center bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                                <div
+                                    className="absolute inset-0 flex items-center justify-center bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
                                     <button
                                         onClick={() => navigate(`/products/${prod.id}`)}
                                         className="bg-white p-3 rounded-full shadow hover:scale-110 transition z-20"
                                     >
-                                        <FaEye className="text-teal-600 text-xl" />
+                                        <FaEye className="text-teal-600 text-xl"/>
                                     </button>
                                 </div>
                             </div>
@@ -297,7 +298,8 @@ const Home = () => {
                                     className="group mt-4 w-full bg-teal-400 hover:bg-green-400 text-white py-2 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300"
                                 >
                                     <span>Ajouter au panier</span>
-                                    <FaShoppingCart className="opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition duration-300" />
+                                    <FaShoppingCart
+                                        className="opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition duration-300"/>
                                 </button>
                             </div>
                         </div>
@@ -314,7 +316,7 @@ const Home = () => {
                             ←
                         </button>
 
-                        {Array.from({ length: nbPages }).map((_, i) => (
+                        {Array.from({length: nbPages}).map((_, i) => (
                             <button
                                 key={i}
                                 onClick={() => setCurrentPage(i + 1)}
@@ -338,9 +340,9 @@ const Home = () => {
                 )}
             </div>
 
-            <AvisClientsHome />
-            <ConseilsSection />
+            <AvisClientsHome/>
 
+            <ConseilsSection/>
 
         </div>
     );

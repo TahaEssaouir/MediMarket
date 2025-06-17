@@ -29,4 +29,20 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+/* Style pour l'introduction */
+.intro {
+    margin-bottom: 30px; /* Ajoute un espace entre l'introduction et le premier titre */
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Si vous voulez contrôler l'espacement entre les titres */
+h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
 

@@ -238,7 +238,7 @@ const MonCompte = () => {
                                     className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
                                     onClick={handleBecomeVendor}
                                 >
-                                    Become a Vendor
+                                    Devenir Vendeur
                                 </button>
                             )}
                         </>
