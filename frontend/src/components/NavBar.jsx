@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import { useLocation } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx"; // Import icône close
-
+//Test
 
 const NavBar = () => {
     const [showCategories, setShowCategories] = useState(false);
@@ -168,8 +168,7 @@ const NavBar = () => {
 
     const handleLogout = () => {
         // Suppression des données liées à l'utilisateur du localStorage
-        localStorage.removeItem("token");
-        localStorage.removeItem("role");
+        localStorage.removeItem("token");        localStorage.removeItem("role");
         localStorage.removeItem("userId");
         localStorage.removeItem("panierId"); // Supprimer aussi le panier actuel
 
