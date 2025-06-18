@@ -25,7 +25,7 @@ const MonCompte = () => {
                 setUser(res.data.userGetDTO);
             } catch (err) {
                 console.error("Erreur lors du chargement des informations utilisateur :", err);
-                toast.error("Impossible de charger vos informations.");
+                toast.error("Veuillez vous connecter ! ");
             } finally {
                 setLoading(false);
             }
@@ -266,7 +266,7 @@ const MonCompte = () => {
                                 </div>
 
                                 {filteredOrders.length === 0 ? (
-                                    <div className="bg-red-100 text-teal-700 px-4 py-2 rounded-md w-fit font-medium">There are no reviews yet.</div>
+                                    <div className="bg-red-100 text-teal-700 px-4 py-2 rounded-md w-fit font-medium">Il n'y a pas encore de critiques.</div>
                                 ) : (
                                     commandesAffichees.map((order) => (
                                         <div

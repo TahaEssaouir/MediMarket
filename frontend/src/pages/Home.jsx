@@ -74,7 +74,7 @@ const Home = () => {
             updateCartCount();
             toast.success("Produit ajouté au panier !");
         } catch (err) {
-            toast.error("Erreur lors de l’ajout au panier !");
+            toast.error("Erreur lors de l’ajout au panier ! Veuillez vous connecter !");
         }
     };
 

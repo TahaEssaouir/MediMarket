@@ -13,8 +13,6 @@ import { useLocation } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx"; // Import icône close
 
 
-
-
 const NavBar = () => {
     const [showCategories, setShowCategories] = useState(false);
     const toggleCategories = () => setShowCategories(!showCategories);
@@ -169,13 +167,22 @@ const NavBar = () => {
     }, []);
 
     const handleLogout = () => {
+        // Suppression des données liées à l'utilisateur du localStorage
         localStorage.removeItem("token");
         localStorage.removeItem("role");
         localStorage.removeItem("userId");
-        localStorage.removeItem("panierId");
+        localStorage.removeItem("panierId"); // Supprimer aussi le panier actuel
+
+        // Réinitialiser l'état du panier
         setIsAuthenticated(false);
+        setCartItems([]); // Vider les articles du panier
+        setSubtotal(0); // Réinitialiser le sous-total
+        setCartCount(0); // Réinitialiser le compteur du panier
+
+        // Naviguer vers la page de connexion
         navigate("/login");
     };
+
 
 
     return (
@@ -275,17 +282,18 @@ const NavBar = () => {
                     {isAuthenticated ? (
                         <button
                             onClick={handleLogout}
-                            className="px-4 py-2 bg-red-300 border border-red-500 text-red-600 rounded-full shadow-sm hover:bg-red-500 hover:text-white transition"
+                            className="px-6 py-3 bg-gradient-to-r from-red-500 to-red-800 text-white font-bold rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:from-red-600 hover:to-red-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
                         >
-                            Logout
+                            Se déconnecter
                         </button>
+
                     ) : (
                         <div className="flex space-x-2">
                             <NavLink
                                 to="/login"
                                 className="px-3 py-2 bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white transition"
                             >
-                                Se connecter
+                            Se connecter
                             </NavLink>
                             <NavLink
                                 to="/register"
@@ -553,28 +561,35 @@ const NavBar = () => {
                             )}
                         </div>
 
-                        <NavLink
-                            to="/mon-compte"
-                            className="relative group text-gray-600 hover:text-teal-600 transition"
-                            title="Mon Compte">
-                            <FaUser className="text-xl"/>
-                            <span
-                                className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
+                        {isAuthenticated ? (
+                            <NavLink
+                                to="/mon-compte"
+                                className="relative group text-gray-600 hover:text-teal-600 transition"
+                                title="Mon Compte">
+                                <FaUser className="text-xl"/>
+                                <span
+                                    className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
                                    Compte
-                                 </span>
-                        </NavLink>
+                                </span>
+                            </NavLink>
+                        ) : null}
 
 
-                        <NavLink
-                            to="/mon-compte"
-                            className="relative group text-gray-600 hover:text-teal-600 transition"
-                            title="Mes Commandes">
-                            <FaBox className="text-xl"/>
-                            <span
-                                className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
+
+
+                        {isAuthenticated ? (
+                            <NavLink
+                                to="/mon-compte"
+                                className="relative group text-gray-600 hover:text-teal-600 transition"
+                                title="Mes Commandes">
+                                <FaBox className="text-xl"/>
+                                <span
+                                    className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
                                     Commandes
                                 </span>
-                        </NavLink>
+                            </NavLink>
+                        ) : null}
+
 
                     </div>
 

@@ -18,7 +18,7 @@ const ProductDetails = () => {
         const fetchProduct = async () => {
             try {
                 const res = await axios.get(`http://localhost:9097/produits/getProduitsEndCategorie/${id}`)
-                console.log("Produit chargé :", res.data); // ✅ Ajoute ce log
+                console.log("Produit chargé :", res.data); //  Ajoute ce log
                 if (res.data && res.data.produit) {
                     setProduit(res.data.produit);
                 }
@@ -45,7 +45,7 @@ const ProductDetails = () => {
             toast.success("Produit ajouté au panier !");
         } catch (err) {
             console.error("Erreur ajout panier :", err);
-            toast.error("Erreur lors de l’ajout au panier !");
+            toast.error("Erreur lors de l’ajout au panier ! Veuillez vous connecter !");
         }
     };
 

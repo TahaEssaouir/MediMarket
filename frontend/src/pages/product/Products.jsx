@@ -37,7 +37,7 @@ const Products = () => {
             toast.success("Produit ajouté au panier !");
         } catch (error) {
             console.error("Erreur ajout panier:", error);
-            toast.error("Erreur lors de l’ajout au panier !");
+            toast.error("Erreur lors de l’ajout au panier ! Veuillez vous connecter ! ");
         }
     };
 
