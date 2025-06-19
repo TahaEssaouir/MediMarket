@@ -279,6 +279,30 @@ const NavBar = () => {
 
 
                     {isAuthenticated ? (
+                        <></>  // Si l'utilisateur est authentifié, ne rien afficher.
+                    ) : (
+                        <div className="flex space-x-2">
+                            {/* Affiche les boutons "Se connecter" et "S’inscrire" si l'utilisateur n'est pas authentifié */}
+                            <NavLink
+                                to="/login"
+                                className="px-3 py-2 bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white transition"
+                            >
+                                Se connecter
+                            </NavLink>
+                            <NavLink
+                                to="/register"
+                                className="px-3 py-2 bg-teal-100 border border-teal-500 text-teal-600 rounded-full shadow-sm hover:bg-teal-500 hover:text-white transition"
+                            >
+                                S’inscrire
+                            </NavLink>
+                        </div>
+                    )}
+
+
+
+                    {/* Logout-  Se connecter et S’inscrire */}
+
+                    {/* {isAuthenticated ? (
                         <button
                             onClick={handleLogout}
                             className="px-6 py-3 bg-gradient-to-r from-red-500 to-red-800 text-white font-bold rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:from-red-600 hover:to-red-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
@@ -301,41 +325,8 @@ const NavBar = () => {
                                 S’inscrire
                             </NavLink>
                         </div>
-                    )}
+                    )} */}
 
-
-
-                    {/* User Icon + Dropdown avec flèche */}
-                    {/*  <div
-                            className="relative"
-                            onMouseEnter={() => setShowUserMenu(true)}
-                            onMouseLeave={() => setShowUserMenu(false)}
-                        >
-                            <button>
-                                <FaUser className="text-2xl hover:text-blue-600 cursor-pointer" />
-                            </button>
-
-                            {showUserMenu && (
-                                <div className="absolute top-full right-0 mt-3 w-40 bg-white border border-gray-200 rounded shadow-lg z-50 p-2 relative
-      before:content-[''] before:absolute before:-top-2 before:right-4 before:w-4 before:h-4 before:bg-white
-      before:rotate-45 before:border-t before:border-l before:border-gray-200 before:z-40">
-                                    <NavLink
-                                        to="/login"
-                                        className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                                        onClick={() => setShowUserMenu(false)}
-                                    >
-                                        Se connecter
-                                    </NavLink>
-                                    <NavLink
-                                        to="/register"
-                                        className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                                        onClick={() => setShowUserMenu(false)}
-                                    >
-                                        S’inscrire
-                                    </NavLink>
-                                </div>
-                            )}
-                        </div> */}
 
 
                     {/*   <div className="relative hover:text-red-500">
@@ -565,7 +556,7 @@ const NavBar = () => {
                                 to="/mon-compte"
                                 className="relative group text-gray-600 hover:text-teal-600 transition"
                                 title="Mon Compte">
-                                <FaUser className="text-xl"/>
+                                <FaUser  className="text-xl"/>
                                 <span
                                     className="absolute left-1/2 transform -translate-x-1/2 -bottom-5 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300 text-teal-600">
                                    Compte
