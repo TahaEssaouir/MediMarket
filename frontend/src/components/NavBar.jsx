@@ -192,9 +192,9 @@ const NavBar = () => {
             </div>
 
             {/*LOGO*/}
-            <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-7xl mx-auto px-1 py-4 flex flex-wrap items-center justify-between gap-4">
                 <NavLink to="/" className="flex items-center space-x-2">
-                    <img src="/logo.png" alt="logo" className="h-10 w-auto"/>
+                    <img src="/Logo1.png" alt="logo" className="h-12 w-auto"/>
                 </NavLink>
 
 
