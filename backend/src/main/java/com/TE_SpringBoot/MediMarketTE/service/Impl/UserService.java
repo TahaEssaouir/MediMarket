@@ -10,10 +10,12 @@ import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
+import com.TE_SpringBoot.MediMarketTE.service.EmailService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
 import com.TE_SpringBoot.MediMarketTE.config.JWTService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.panier.ICartService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -22,7 +24,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UserService implements IUserService {
@@ -38,6 +42,8 @@ public class UserService implements IUserService {
     @Autowired
     private ICartService cartService;
 
+    @Autowired
+    private EmailService emailService;
 
 
     @Override
@@ -75,7 +81,6 @@ public class UserService implements IUserService {
     public Response1 login(LoginRequest loginRequest) {
         Response1 response = new Response1();
 
-
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
         var user = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow(() -> new OurExeption("User not found"));
 
@@ -88,6 +93,39 @@ public class UserService implements IUserService {
 
         return response;
     }
+
+    @Override
+    public ResponseEntity<?> forgotPassword(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new OurExeption("Email non trouvé"));
+
+        String token = UUID.randomUUID().toString();
+        user.setResetToken(token);
+        user.setResetTokenExpiration(LocalDateTime.now().plusMinutes(15));
+        userRepository.save(user);
+
+        // Envoie réel de l'e-mail
+        emailService.sendResetPasswordEmail(user.getEmail(), token);
+
+        return ResponseEntity.ok("Un e-mail de réinitialisation a été envoyé.");
+    }
+
+
+    @Override
+    public ResponseEntity<?> resetPassword(String token, String newPassword) {
+        User user = userRepository.findAll().stream()
+                .filter(u -> token.equals(u.getResetToken()) && u.getResetTokenExpiration() != null && u.getResetTokenExpiration().isAfter(LocalDateTime.now()))
+                .findFirst()
+                .orElseThrow(() -> new OurExeption("Token invalide ou expiré"));
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setResetToken(null);
+        user.setResetTokenExpiration(null);
+        userRepository.save(user);
+
+        return ResponseEntity.ok("Mot de passe réinitialisé avec succès");
+    }
+
 
 
     @Override
@@ -146,16 +184,6 @@ public class UserService implements IUserService {
         return response;
     }
 
-//    @Override
-//    public Response1 getUserCommandes(String userId) {
-//        Response1 response = new Response1();
-//
-//            User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
-//        UserCommandeDTO userCommandeDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
-//            response.setUserCommandeDTO(userCommandeDTO );
-//        return response;
-//    }
-
     @Override
     public Response1 updateUser(Long userId, String fullName, String email, String phone, String password) {
         Response1 response = new Response1();
@@ -187,4 +215,15 @@ public class UserService implements IUserService {
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
     }
 }
+
+    //    @Override
+//    public Response1 getUserCommandes(String userId) {//        Response1 response = new Response1();
+//
+//            User user = userRepository.findById(Long.valueOf(userId)).orElseThrow(() -> new OurExeption("User not found"));
+//        UserCommandeDTO userCommandeDTO = Mapper.mapUserToUserDTOPlusCommandes(user);
+//            response.setUserCommandeDTO(userCommandeDTO );
+//        return response;
+//    }
+
+
 

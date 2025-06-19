@@ -20,6 +20,8 @@ import { CartProvider } from "./context/CartContext.jsx";
 import CategorieProduits from "./pages/product/CategorieProduits.jsx";
 import BlogPost from "./context/BlogPost.jsx";
 import Blog from "./context/Blog.jsx";
+import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
+import ResetPassword from "./pages/auth/ResetPassword.jsx";
 
 const App = () => {
     return (
@@ -42,6 +44,8 @@ const App = () => {
                     <Route path="/categorie/:nomCategorie" element={<CategorieProduits />} />
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/blog/:slug" element={<BlogPost />} />
+                    <Route path="/forgot-password" element={<ForgotPassword />} />
+                    <Route path="/reset-password" element={<ResetPassword />} />
                     {/*  <Route path="/update-produit/:id" element={<UpdateProduit />} /> */}
 
                 </Routes>

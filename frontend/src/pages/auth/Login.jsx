@@ -97,7 +97,9 @@ const Login = () => {
                                 <input type="checkbox" className="rounded border-gray-300" />
                                 <span className="text-gray-600">Se souvenir de moi</span>
                             </label>
-                            <a href="#" className="text-teal-600 hover:underline">Mot de passe oublié ?</a>
+                            <a href="/forgot-password" className="text-teal-600 hover:underline">
+                                Mot de passe oublié ?
+                            </a>
                         </div>
 
                         {error && <p className="text-red-500 text-sm">{error}</p>}
