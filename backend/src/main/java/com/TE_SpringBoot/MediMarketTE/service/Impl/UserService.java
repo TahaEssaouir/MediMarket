@@ -185,7 +185,7 @@ public class UserService implements IUserService {
     }
 
     @Override
-    public Response1 updateUser(Long userId, String fullName, String email, String phone, String password) {
+    public Response1 updateUser(Long userId, String fullName, String email, String phone, String password, String oldPassword) {
         Response1 response = new Response1();
 
         User user = userRepository.findById(userId)
@@ -194,7 +194,12 @@ public class UserService implements IUserService {
         if (fullName != null) user.setFullName(fullName);
         if (email != null) user.setEmail(email);
         if (phone != null) user.setPhone(phone);
+
+        // ➕ Vérification ancien mot de passe si changement
         if (password != null && !password.isBlank()) {
+            if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
+                throw new OurExeption("L'ancien mot de passe est incorrect");
+            }
             user.setPassword(passwordEncoder.encode(password));
         }
 

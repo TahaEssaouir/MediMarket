@@ -28,7 +28,7 @@ public interface IUserService {
 
    // Response1 getUserCommandes(String userId);
 
-    Response1 updateUser(Long userId, String fullName, String email, String phone,String password);
+    Response1 updateUser(Long userId, String fullName, String email, String phone,String password, String oldPassword);
 
     User getAuthenticatedUser();
 }

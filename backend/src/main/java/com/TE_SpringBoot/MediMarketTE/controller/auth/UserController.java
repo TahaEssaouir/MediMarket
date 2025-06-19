@@ -58,9 +58,11 @@ public class UserController {
                                                 @RequestParam(value = "fullName", required = false) String fullName,
                                                 @RequestParam(value = "email", required = false) String email,
                                                 @RequestParam(value = "phone", required = false) String phone,
-                                                @RequestParam(value = "password", required = false) String password) {
-        Response1 response = userService.updateUser(userId, fullName, email, phone, password);
+                                                @RequestParam(value = "password", required = false) String password,
+                                                @RequestParam(value = "oldPassword", required = false) String oldPassword) {
+        Response1 response = userService.updateUser(userId, fullName, email, phone, password, oldPassword);
         return ResponseEntity.ok(response);
     }
+
 
 }

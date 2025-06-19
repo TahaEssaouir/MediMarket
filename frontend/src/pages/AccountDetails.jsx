@@ -8,6 +8,7 @@ const AccountDetails = () => {
         fullName: "",
         email: "",
         phone: "",
+        oldPassword: "",  // ➕ AJOUT
         password: "",
         confirmPassword: ""
     });
@@ -48,6 +49,7 @@ const AccountDetails = () => {
                     email: user.email,
                     phone: user.phone,
                     password: user.password,
+                    oldPassword: user.oldPassword  // ➕ AJOUT
                 },
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -111,6 +113,19 @@ const AccountDetails = () => {
                         required
                     />
                 </div>
+
+                <div>
+                    <label className="block text-gray-700 font-semibold mb-2">Mot de passe actuel</label>
+                    <input
+                        type="password"
+                        value={user.oldPassword}
+                        onChange={(e) => setUser({...user, oldPassword: e.target.value})}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        placeholder="********"
+                        required
+                    />
+                </div>
+
 
                 <div>
                     <label className="block text-gray-700 font-semibold mb-2">Nouveau mot de passe</label>

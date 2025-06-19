@@ -44,7 +44,7 @@ public class VendorController {
         // Mettre à jour le rôle de l’utilisateur
         User user = request.getUser();
         user.setRole(Role.FOURNISSEUR);
-        userService.updateUser(user.getId(), user.getFullName(), user.getEmail(), user.getPhone(), null);
+        userService.updateUser(user.getId(), user.getFullName(), user.getEmail(), user.getPhone(), null, null);
 
         Response1 response = new Response1();
         response.setMessage("Le rôle de l'utilisateur a été changé à FOURNISSEUR");
