@@ -51,7 +51,7 @@ const Footer = () => {
                 <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
                     {/* Description */}
                     <div className="md:col-span-2">
-                        <h3 className="text-2xl font-bold mb-4">MediMarket</h3>
+                        <h3 className="text-2xl font-bold mb-4">MedTimo</h3>
                         <p className="text-green-100 text-sm leading-relaxed text-left max-w-prose">
                             Bienvenue sur votre MarketPlace Médicale. Nous accompagnons les professionnels et
                             établissements

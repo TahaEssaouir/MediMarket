@@ -188,7 +188,7 @@ const NavBar = () => {
         <header className="sticky top-0 z-50 bg-white shadow-md">
             <div
                 className="bg-gradient-to-r from-teal-500 to-green-500  text-white text-sm py-1 px-4 flex items-center justify-center">
-                <span>Bienvenue sur MediMarket , MarketPlace Médicale !</span>
+                <span>Bienvenue sur MediTimo , MarketPlace Médicale !</span>
             </div>
 
             {/*LOGO*/}
@@ -269,14 +269,16 @@ const NavBar = () => {
 
 
                 <div className="flex items-center space-x-5 text-gray-700">
-                    <div className="flex items-center space-x-2">
-                        <FaWhatsapp className="text-teal-500 text-xl"/>
-                        <div className="text-xs text-gray-500 leading-tight text-right">
-                            <div>CONTACTEZ-NOUS</div>
-                            <div className="font-bold text-sm text-black">0633-897654</div>
+                    <div
+                        className="flex items-center space-x-3 px-4 py-2 bg-white shadow-md rounded-full hover:shadow-lg transition duration-300">
+                        <div className="bg-teal-100 p-2 rounded-full">
+                            <FaWhatsapp className="text-teal-600 text-2xl"/>
+                        </div>
+                        <div className="text-right leading-tight">
+                            <div className="text-[0.75rem] text-gray-500 uppercase tracking-wide">Contactez-Nous</div>
+                            <div className="text-sm font-semibold text-gray-800">0633897654</div>
                         </div>
                     </div>
-
 
                     {isAuthenticated ? (
                         <></>  // Si l'utilisateur est authentifié, ne rien afficher.
@@ -297,7 +299,6 @@ const NavBar = () => {
                             </NavLink>
                         </div>
                     )}
-
 
 
                     {/* Logout-  Se connecter et S’inscrire */}
@@ -328,7 +329,6 @@ const NavBar = () => {
                     )} */}
 
 
-
                     {/*   <div className="relative hover:text-red-500">
                             <BiBell className="text-2xl" />
                             <span className="absolute -top-2 -right-2 text-xs bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center">!</span>
@@ -347,7 +347,7 @@ const NavBar = () => {
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             className="text-gray-700 text-2xl"
                         >
-                            <FaBars/>
+                        <FaBars/>
                         </button>
 
                         {/* Icônes de droite (Mobile uniquement) */}
@@ -418,8 +418,8 @@ const NavBar = () => {
                             {label: "Produits", to: "/products"},
                             ...(isFournisseur ? [{label: "Ajouter Produit", to: "/ajouter-produit"}] : []),
                             {label: "Blog", to: "/blog"}, // Add this line
-                            {label: "FAQ", to: "/faq"},
-                            {label: "Contact", to: "/contact"},
+                            {/* {label: "FAQ", to: "/faq"},
+                            {label: "Contact", to: "/contact"},*/}
 
                         ].map((link, idx) => (
                             <NavLink
