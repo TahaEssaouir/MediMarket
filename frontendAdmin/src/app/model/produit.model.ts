@@ -13,5 +13,6 @@ export interface ProduitResponse {
 }
 
 export interface ProduitWrapper {
-  produit: Produit;
+  produitList: Produit[]; // Liste des produits
 }
+

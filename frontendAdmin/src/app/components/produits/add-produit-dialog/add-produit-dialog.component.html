@@ -1,39 +1,39 @@
 <h2 mat-dialog-title>Nouveau Produit</h2>
 <mat-dialog-content>
-  <form [formGroup]="form">
-    <mat-form-field appearance="outline" class="w-100 mb-3">
-      <mat-label>Nom</mat-label>
-      <input matInput formControlName="name">
-    </mat-form-field>
+    <form [formGroup]="form">
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label for="name">Nom</mat-label>
+            <input matInput formControlName="name" id="name">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100 mb-3">
-      <mat-label>Description</mat-label>
-      <textarea matInput formControlName="description" rows="3"></textarea>
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label for="description">Description</mat-label>
+            <textarea matInput formControlName="description" rows="3" id="description"></textarea>
+        </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100 mb-3">
-      <mat-label>Prix</mat-label>
-      <input matInput type="number" formControlName="prix">
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label for="prix">Prix</mat-label>
+            <input matInput type="number" formControlName="prix" id="prix">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100 mb-3">
-      <mat-label>Quantité</mat-label>
-      <input matInput type="number" formControlName="quantite">
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label for="quantite">Quantité</mat-label>
+            <input matInput type="number" formControlName="quantite" id="quantite">
+        </mat-form-field>
 
-    <mat-form-field appearance="outline" class="w-100 mb-3">
-      <mat-label>ID Catégorie</mat-label>
-      <input matInput type="number" formControlName="categorieId">
-    </mat-form-field>
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label for="categorieId">ID Catégorie</mat-label>
+            <input matInput type="number" formControlName="categorieId" id="categorieId">
+        </mat-form-field>
 
-    <label for="icon">Image</label>
-    <input type="file" (change)="onFileSelected($event)" class="w-100" />
+        <label for="icon">Image du produit</label>
+        <input type="file" id="icon" (change)="onFileSelected($event)"  class="file-input"/>
 
-    <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
-  </form>
+        <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
+    </form>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-raised-button class="btn-cancel" (click)="onCancel()">Annuler</button>
-  <button mat-raised-button class="btn-submit"  (click)="onSubmit()">Ajouter</button>
+    <button mat-raised-button class="btn-cancel" (click)="onCancel()">Annuler</button>
+    <button mat-raised-button class="btn-submit" (click)="onSubmit()">Ajouter</button>
 </mat-dialog-actions>

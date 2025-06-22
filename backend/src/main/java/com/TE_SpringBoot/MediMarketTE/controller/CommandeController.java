@@ -4,6 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
+import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.commande.ICommandeService;
 import lombok.RequiredArgsConstructor;
@@ -55,4 +56,21 @@ public class CommandeController {
         }
 
     }
+
+    @PutMapping("/{commandeId}/update-status")
+    public ResponseEntity<ApiResponse> updateOrderStatus(
+            @PathVariable Long commandeId,
+            @RequestParam StatutCommande statut) {
+        try {
+            CommandeDTO updatedCommande = commandeService.updateOrderStatus(commandeId, statut);
+            return ResponseEntity.ok(new ApiResponse("Statut mis à jour avec succès", updatedCommande));
+        } catch (RessourceNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiResponse("Erreur", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ApiResponse("Erreur interne", e.getMessage()));
+        }
+    }
+
+
+
 }

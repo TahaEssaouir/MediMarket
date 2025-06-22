@@ -119,6 +119,16 @@ public class CommandeService implements ICommandeService {
         return modelMapper.map(order, CommandeDTO.class);
     }
 
+    @Override
+    public CommandeDTO updateOrderStatus(Long commandeId, StatutCommande newStatus) {
+        Commande commande = commandeRepository.findById(commandeId)
+                .orElseThrow(() -> new RessourceNotFoundException("Commande introuvable avec l'ID : " + commandeId));
+        commande.setStatut(newStatus);
+        Commande updatedCommande = commandeRepository.save(commande);
+        return convertToDto(updatedCommande);
+    }
+
+
 }
 
 

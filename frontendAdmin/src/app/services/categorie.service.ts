@@ -29,6 +29,6 @@ export class CategorieService {
   }
 
   updateCategorie(id: number, data: FormData): Observable<any> {
-    return this.http.put(`${this.apiUrl4}${id}`, data); // ✅ ici
+    return this.http.put(`${this.apiUrl4}${id}`, data); //  ici
   }
 }

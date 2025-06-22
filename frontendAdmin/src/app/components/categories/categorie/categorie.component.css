@@ -1,56 +1,192 @@
-.btn-outline-danger {
-  border: 2px solid #d32f2f;
-   background-color: #e14545;
-  color: white;
+/* Conteneur global */
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 15px;
 }
 
-.btn-outline-danger:hover {
-  background-color:  #d32f2f;
-  color: #ffffff;
+/* Style de la carte (mat-card) */
+.mat-card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.btn-outline-normal{
-  border: 2px solid #0f8be3;
-  background-color: #3a9eef;
-  color: white;
+.mat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgb(204, 224, 253);
 }
 
-.btn-outline-normal:hover {
-  background-color: #0f8be3;
-  color: #f1efef;
+/* En-tête de la carte */
+.mat-card-header {
+  background-color: #f4f5f7;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex; /* Enable flexbox */
+  justify-content: center; /* Center the title horizontally */
+  align-items: center; /* Vertically center the content */
 }
 
-#search-bar{
+.mat-card-title h2 {
+  color: #023b93;
+  font-size: 40px;
   display: flex;
-  background-color: #eeeefa;
-  border-radius: 40px;
-  margin-bottom:0px;
-  width: 400px;
-  box-shadow: 3px 3px 10px -3px gray;
+  justify-content: center; /* Center the title horizontally */
+  align-items: center;
+  margin-bottom: 30px; /* Space between title and the button */
+  text-align: center;
+}
+
+
+/* Section de recherche */
+.search-container {
+  margin-top: 10px;
+}
+
+.search-field {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.search-field input {
+  font-size: 14px;
+}
+
+.search-field mat-icon {
+  color: #3b82f6;
+}
+
+/* Table */
+.table-container {
+  margin-top: 20px;
+  background-color: #fff;
+  border-radius: 8px;
   overflow: hidden;
 }
 
-
-.search-bar:hover {
-  border: none;
-  margin-bottom:3px;
-  padding: 3px;
-  border-radius: 40px;
-  background-color: rgb(252, 228, 252);
-  width: 30px;
-  cursor: pointer;
+.category-table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-/* CSS pour le champ input */
-input[type="text"] {
-  background-color: rgb(252, 228, 252);
-  all: unset;
-  flex-grow: 1;
-  padding: 10px 20px;
-  width: 250px; /* Définir la largeur */
-  padding: 5px; /* Espacement interne */
-  border-radius:  9px; /* Bordure arrondie */
-  outline: none; /* Supprimer le contour par défaut */
-  font-size: 19px; /* Taille de la police */
-  transition: border-color 0.9ms ; /* Animation de transition */
+th.mat-header-cell {
+  background-color: #3b82f6;
+  color: #fff;
+  font-weight: bold;
+}
+
+.mat-cell {
+  padding: 12px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Ligne de survol */
+.mat-row:hover {
+  background-color: #f1f5f9;
+}
+
+/* Boutons d'action */
+.action-cell button {
+  margin-right: 10px;
+}
+
+/* Action Buttons */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+  min-width: auto;
+  justify-content: center;
+}
+
+.pill-button mat-icon {
+  font-size: 16px;
+  margin-right: 4px;
+}
+
+
+.neww {
+  margin-top: 20px; /* Move the button down slightly */
+}
+
+.btn-new-category {
+  background: linear-gradient(to right, #22c55e, #0ea5e9);
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 18px;
+  transition: 0.3s ease;
+}
+
+.btn-new-category:hover {
+  background: linear-gradient(to right, #16a34a, #0284c7);
+  transform: scale(1.03);
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  border: 2px solid #dc2626;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+  transform: scale(1.04);
+}
+
+.btn-update {
+  background-color: #38bdf8;
+  border: 2px solid #0ea5e9;
+}
+
+.btn-update:hover {
+  background-color: #0ea5e9;
+  transform: scale(1.04);
+}
+
+/* Pagination */
+.mat-paginator {
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+/* Icones dans les boutons */
+.mat-icon {
+  margin-right: 5px;
+}
+
+/* Tableaux avec effets de survol */
+.mat-row {
+  transition: background-color 0.3s ease;
+}
+
+.mat-row:hover {
+  background-color: #e6f7ff;
+}
+
+/* Bordure de table et couleurs */
+.mat-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+/* Animation des boutons au survol */
+button.mat-raised-button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.mat-raised-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }

@@ -1,3 +1,14 @@
+/* Titre de la modale */
+h2[mat-dialog-title] {
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: #5862d3;
+  text-align: center;
+  font-size: 24px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
 .detail-container {
   display: flex;
   gap: 1.5rem;
@@ -17,3 +28,20 @@
   flex-direction: column;
   justify-content: center;
 }
+
+.btn-cancel {
+  background: linear-gradient(to right, #ff1d1d, #f8488b);
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 18px;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background: linear-gradient(to right, #ff1d1d, #e44f4f);
+  transform: scale(1.02);
+}
+
+
+

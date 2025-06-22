@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Détails du Produit</h1>
+<h2 mat-dialog-title>Détails du Produit</h2>
 <mat-dialog-content>
   <div class="detail-container">
     <img [src]="produit.icon" alt="{{ produit.name }}" class="produit-image" />
@@ -11,5 +11,5 @@
   </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-raised-button color="primary" (click)="close()">Fermer</button>
+    <button mat-button class="btn-cancel" (click)="close()">Fermer</button>
 </mat-dialog-actions>

@@ -1,65 +1,67 @@
 <div class="container">
-  <mat-card>
-    <mat-card-header>
-      <mat-card-title>
-        <div >
-          <h2> Catégories</h2>
-          <div class="neww">
-            <button (click)="newCategorie()" mat-raised-button class="btn btn-newCll">
-              <mat-icon>add</mat-icon>
-              Nouvelle Catégorie
-            </button>
-          </div>
-        </div>
+    <mat-card class="mat-card">
+        <mat-card-header class="mat-card-header">
+            <mat-card-title class="mat-card-title">
 
-        <div class="search-container">
-          <mat-form-field appearance="outline" class="search-field">
-            <mat-label>Rechercher une catégorie</mat-label>
-            <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter($event)" placeholder="Ex. Électronique...">
-            <mat-icon matSuffix>search</mat-icon>
-          </mat-form-field>
-        </div>
-      </mat-card-title>
-    </mat-card-header>
+                <h2>Catégories</h2>
 
-    <mat-card-content>
-      <div class="table-container mat-elevation-z8">
-        <table mat-table [dataSource]="dataSource" class="category-table">
-          <!-- ID -->
-          <ng-container matColumnDef="id">
-            <th mat-header-cell *matHeaderCellDef> ID </th>
-            <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-          </ng-container>
+                <div class="search-container">
+                    <mat-form-field appearance="outline" class="search-field">
+                        <mat-label>Rechercher une catégorie</mat-label>
+                        <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter($event)" placeholder="Ex. Électronique...">
+                        <mat-icon matSuffix>search</mat-icon>
+                    </mat-form-field>
+                </div>
 
-          <!-- Nom -->
-          <ng-container matColumnDef="nomCategorie">
-            <th mat-header-cell *matHeaderCellDef> Nom </th>
-            <td mat-cell *matCellDef="let element"> {{element.nomCategorie}} </td>
-          </ng-container>
+            </mat-card-title>
+        </mat-card-header>
 
-          <!-- Actions -->
-          <ng-container matColumnDef="actions">
-            <th mat-header-cell *matHeaderCellDef> Actions </th>
-            <td mat-cell *matCellDef="let element" class="action-cell">
-              <button mat-raised-button   class="btn btn-outline-danger" matTooltip="Supprimer la catégorie"(click)="deleteCategorie(element.id)">
-                <mat-icon>delete</mat-icon>Supprimer
-              </button>
+        <mat-card-content>
 
-              <button mat-raised-button  class="btn btn-outline-normal" matTooltip="Modifier la catégorie"(click)="updateCategorie(element)">
-                <mat-icon>edit</mat-icon> Modifier
-              </button>
-            </td>
-          </ng-container>
+            <div>
+                <div class="neww">
+                    <button (click)="newCategorie()" mat-raised-button class="btn-new-category">
+                        Ajouter Catégorie
+                    </button>
+                </div>
+            </div>
+            <div class="table-container mat-elevation-z8">
+                <table mat-table [dataSource]="dataSource" class="category-table">
+                    <!-- ID -->
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef> ID </th>
+                        <td mat-cell *matCellDef="let element" class="category-cell"> {{element.id}} </td>
+                    </ng-container>
 
-          <tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
-        </table>
+                    <!-- Nom -->
+                    <ng-container matColumnDef="nomCategorie">
+                        <th mat-header-cell *matHeaderCellDef> Nom </th>
+                        <td mat-cell *matCellDef="let element" class="category-cell"> {{element.nomCategorie}} </td>
+                    </ng-container>
 
-        <mat-paginator [pageSizeOptions]="[5, 10, 20]" 
-                      showFirstLastButtons
-                      aria-label="Sélectionner la page de catégories">
-        </mat-paginator>
-      </div>
-    </mat-card-content>
-  </mat-card>
+
+
+                    <!-- Actions -->
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef> Actions </th>
+                        <td mat-cell *matCellDef="let element" class="action-cell">
+                            <button mat-raised-button class="pill-button btn-delete" matTooltip="Supprimer la catégorie" (click)="deleteCategorie(element.id)">
+                                <mat-icon>delete</mat-icon> Supprimer
+                            </button>
+
+                            <button mat-raised-button class="pill-button btn-update" matTooltip="Modifier la catégorie" (click)="updateCategorie(element)">
+                                <mat-icon>edit</mat-icon> Modifier
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
+                </table>
+
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons aria-label="Sélectionner la page de catégories">
+                </mat-paginator>
+            </div>
+        </mat-card-content>
+    </mat-card>
 </div>

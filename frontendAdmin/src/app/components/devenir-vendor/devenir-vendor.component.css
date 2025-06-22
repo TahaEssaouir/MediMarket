@@ -1,10 +1,77 @@
-.btn-outline-accepter {
-    border: 2px solid #2fd34a;
-    background-color: #04ae37;
-    color: white;
+mat-card {
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1000px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
-.btn-outline-accepter:hover {
-    background-color: #14bf1d;
-    color: #ffffff;
+mat-card h2 {
+    font-size: 35px;
+    font-weight: 600;
+    color: #023b93;
+    margin: 0;
+    text-align: center;
+    margin-bottom: 30px;
 }
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+}
+
+.mat-header-cell {
+    background-color: #f1f5f9;
+    font-weight: bold;
+    color: #334155;
+    padding: 12px;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+.mat-cell {
+    padding: 12px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mat-row:hover {
+    background-color: #f0fdfa;
+    transition: background 0.3s ease;
+}
+
+.btn.btn-outline-accepter {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #22c55e, #0ea5e9);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+.btn.btn-outline-accepter:hover {
+    background: linear-gradient(to right, #16a34a, #0284c7);
+    transform: scale(1.03);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .mat-header-cell, .mat-cell {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    mat-card h2 {
+        font-size: 20px;
+    }
+}
+
+
+
+

@@ -1,68 +1,81 @@
-:host {
-  display: block;
-  max-width: 500px;
-}
-
+/* Titre de la modale */
 h2[mat-dialog-title] {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: #5862d3;
+  text-align: center;
+  font-size: 24px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+
+/* Titre de la boîte de dialogue */
+::ng-deep h2[mat-dialog-title] {
+  font-size: 22px;
   font-weight: 600;
-  color: #1976d2; /* Bleu Material pour l'édition */
-  text-align: center;
+  color: #1f2937;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
 }
 
-mat-dialog-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding-top: 0.5rem;
-}
-
-mat-form-field {
+/* Form field */
+.form-field {
   width: 100%;
+  margin-top: 10px;
+  margin-bottom: 14px;
 }
 
-mat-dialog-actions {
-  margin-top: 1rem;
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
-}
-
-button[mat-button] {
-  font-weight: 500;
-}
-
-.text-danger {
-  color: #e53935;
-  font-size: 0.9rem;
+/* Message d’erreur */
+.error-text {
+  color: #dc2626;
+  font-size: 13px;
   font-style: italic;
-  text-align: center;
+  margin-top: -8px;
+  margin-bottom: 12px;
 }
 
-/* 🔴 Annuler */
+/* Bouton "Annuler" */
 .btn-cancel {
-  background-color: #e53935;
+  background: linear-gradient(to right, #ff1d1d, #f8488b);
   color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 18px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(229, 57, 53, 0.3);
 }
 
 .btn-cancel:hover {
-  background-color: #f44336;
-  box-shadow: 0 0 12px rgba(229, 57, 53, 0.6),
-              0 0 20px rgba(229, 57, 53, 0.3);
+  background: linear-gradient(to right, #ff1d1d, #fa2f2f);
+  transform: scale(1.02);
 }
 
-/* 🔵 Modifier */
+/* Bouton "Modifier" */
 .btn-update {
-  background-color: #1976d2;
-  color: white;
+  background: linear-gradient(to right, #16b5f6, #4f46e5);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 20px;
+  margin-left: 12px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(25, 118, 210, 0.3);
 }
 
 .btn-update:hover {
-  background-color: #2196f3;
-  box-shadow: 0 0 12px rgba(25, 118, 210, 0.6),
-              0 0 20px rgba(25, 118, 210, 0.3);
+  background: linear-gradient(to right, #4f46e5, #4338ca);
+  transform: scale(1.03);
+}
+
+/* Responsive tweak */
+@media (max-width: 500px) {
+  .btn-update, .btn-cancel {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  mat-dialog-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }

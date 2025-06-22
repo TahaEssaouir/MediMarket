@@ -35,6 +35,9 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './authentication/interceptors/auth.interceptor';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { DevenirVendorComponent } from './components/devenir-vendor/devenir-vendor.component';
+import { CommandesComponent } from './components/commandes/commandes.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+
 
 
 
@@ -53,7 +56,8 @@ import { DevenirVendorComponent } from './components/devenir-vendor/devenir-vend
     ViewProduitDialogComponent,
     UserComponent,
     MainLayoutComponent,
-    DevenirVendorComponent
+    DevenirVendorComponent,
+    CommandesComponent
 
     
   ],
@@ -80,7 +84,8 @@ import { DevenirVendorComponent } from './components/devenir-vendor/devenir-vend
         MatInputModule,
         MatDialogModule,
         ReactiveFormsModule,
-         MatGridListModule 
+      MatGridListModule,
+      NgxPaginationModule
         
     ],
    providers: [
