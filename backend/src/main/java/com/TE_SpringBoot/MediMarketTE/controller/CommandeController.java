@@ -3,7 +3,6 @@ package com.TE_SpringBoot.MediMarketTE.controller;
 import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.ApiResponse;
-import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.commande.ICommandeService;
@@ -13,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -71,6 +72,36 @@ public class CommandeController {
         }
     }
 
+    @GetMapping("/recent-orders")
+    public ResponseEntity<ApiResponse> getRecentOrders(
+            @RequestParam String orderDate) {
+        try {
+            // Supprimer les espaces avant la conversion
+            orderDate = orderDate.trim();
+
+            // Conversion manuelle de la chaîne en LocalDate
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            LocalDate date = LocalDate.parse(orderDate, formatter);
+
+            // Passe la date convertie au service
+            List<CommandeDTO> recentOrders = commandeService.getRecentOrders(date);
+            return ResponseEntity.ok(new ApiResponse("Commandes récentes récupérées avec succès", recentOrders));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse("Erreur interne", e.getMessage()));
+        }
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<ApiResponse> getAllOrders() {
+        try {
+            List<CommandeDTO> allOrders = commandeService.getAllOrders();
+            return ResponseEntity.ok(new ApiResponse("Toutes les commandes récupérées", allOrders));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse("Erreur interne", e.getMessage()));
+        }
+    }
 
 
 }

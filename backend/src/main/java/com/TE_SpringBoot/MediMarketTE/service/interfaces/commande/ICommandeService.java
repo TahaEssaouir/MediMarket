@@ -4,6 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.Commande;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface ICommandeService {
@@ -18,5 +19,10 @@ public interface ICommandeService {
     CommandeDTO convertToDto(Commande order);
 
     CommandeDTO updateOrderStatus(Long commandeId, StatutCommande newStatus);
+
+    List<CommandeDTO> getRecentOrders(LocalDate orderDate);
+
+    List<CommandeDTO> getAllOrders();
+
 
 }

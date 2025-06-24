@@ -12,10 +12,10 @@ import java.math.BigDecimal;
 public class LigneCommandeDTO {
 
     private Long productId;
-   // private UserProduitDTO userProduitDTO;
-   // private CommandeDTO commandeDTO;
-
     private String productName;
     private int quantity;
     private BigDecimal price;
+    // private UserProduitDTO userProduitDTO;
+    // private CommandeDTO commandeDTO;
+
 }

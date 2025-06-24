@@ -1,0 +1,182 @@
+/* Conteneur principal */
+.commande-card {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    font-family: 'Segoe UI', sans-serif;
+    transition: transform 0.3s ease;
+}
+
+.commande-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Titre */
+.commande-card h2 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #023b93;
+    margin: 0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Filter */
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.filter-container label {
+    font-weight: 500;
+    color: #374151;
+}
+
+.filter-container select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+}
+
+
+/* Champs */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 90%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.2s;
+    background-color: #f8fafc;
+}
+
+
+
+/* Bouton */
+.commande-cardd button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #16a34a, #0284c7);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.commande-cardd button:hover {
+    transform: scale(1.03);
+    background: linear-gradient(to right, #15803d, #0369a1);
+}
+
+.commande-list {
+    margin: 40px auto;
+    max-width: 800px;
+}
+
+.commande-list table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.commande-list th,
+.commande-list td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.commande-list th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+}
+
+.commande-list tr:hover {
+    background-color: #f9fafb;
+}
+
+.btn-view {
+    background-color: #e0f7fa;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.btn-view:hover {
+    background-color: #b2ebf2;
+    transform: scale(1.1);
+}
+
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 30px;
+}
+
+.pagination-wrapper button {
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #64748b; /* gris doux */
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-wrapper button:hover:not(.active):not(:disabled) {
+    background-color: #f1f5f9;
+    transform: scale(1.05);
+}
+
+.pagination-wrapper button.active {
+    background-color: #ecfdf5;  /* vert très pâle */
+    color: #047857;             /* vert foncé */
+    font-weight: 600;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.06);
+}
+
+.pagination-wrapper button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+
+

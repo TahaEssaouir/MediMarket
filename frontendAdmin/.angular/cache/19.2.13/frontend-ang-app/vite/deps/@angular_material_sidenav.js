@@ -3,10 +3,11 @@ import {
   CdkScrollableModule,
   ScrollDispatcher,
   ViewportRuler
-} from "./chunk-Z2QS6BDI.js";
-import "./chunk-EG5WYUJ4.js";
-import "./chunk-G56XE2IQ.js";
+} from "./chunk-2TVOW2XJ.js";
+import "./chunk-VEXRUL4S.js";
+import "./chunk-JI2455P3.js";
 import "./chunk-42FJBLFI.js";
+import "./chunk-2O4WY5GE.js";
 import {
   coerceBooleanProperty
 } from "./chunk-IBYU652R.js";
@@ -17,20 +18,19 @@ import {
   InteractivityChecker,
   MatCommonModule,
   hasModifierKey
-} from "./chunk-EZFFJEPM.js";
-import "./chunk-P54K24I5.js";
-import "./chunk-2O4WY5GE.js";
-import {
-  Directionality
-} from "./chunk-QUXJLUYP.js";
+} from "./chunk-UP3WWI2O.js";
+import "./chunk-QATLPYES.js";
 import {
   Platform,
   coerceNumberProperty
-} from "./chunk-2UTCC5V6.js";
-import "./chunk-R7VDVPME.js";
+} from "./chunk-V7K3TXPE.js";
+import {
+  Directionality
+} from "./chunk-NSEHCBCH.js";
+import "./chunk-D4BVQNWK.js";
 import {
   DOCUMENT
-} from "./chunk-I6KH34SK.js";
+} from "./chunk-GFOGFFGH.js";
 import {
   ANIMATION_MODULE_TYPE,
   ChangeDetectionStrategy,
@@ -88,7 +88,8 @@ import {
   ɵɵstyleProp,
   ɵɵtemplate,
   ɵɵviewQuery
-} from "./chunk-TC73YFSR.js";
+} from "./chunk-DSOLSXPP.js";
+import "./chunk-HM5YLMWO.js";
 import "./chunk-WDMUDEB6.js";
 
 // node_modules/@angular/material/fesm2022/sidenav.mjs

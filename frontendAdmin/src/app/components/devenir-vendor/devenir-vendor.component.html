@@ -1,7 +1,7 @@
 <mat-card>
     <h2 >Demandes pour devenir Fournisseur</h2>
 
-    <table mat-table [dataSource]="requests" class="mat-elevation-z8" *ngIf="requests.length > 0">
+    <table mat-table [dataSource]="requests" class="fournisseur-table" *ngIf="requests.length > 0">
 
         <ng-container matColumnDef="userId">
             <th mat-header-cell *matHeaderCellDef> userId </th>

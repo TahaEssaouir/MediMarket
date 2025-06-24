@@ -1,0 +1,41 @@
+<h2 mat-dialog-title class="dialog-title">
+    <mat-icon>receipt_long</mat-icon>
+    Détails de la commande #{{ data.id }}
+</h2>
+
+<mat-dialog-content class="dialog-content glass-card">
+    <section class="section">
+        <h3><mat-icon>person</mat-icon> Informations du client</h3>
+        <p><strong>Nom complet:</strong> {{ userData?.fullName }}</p>
+        <p><strong>Email :</strong> {{ userData?.email }}</p>
+        <p><strong>Téléphone :</strong> {{ userData?.phone }}</p>
+        <p><strong>ID utilisateur :</strong> {{ userData?.id }}</p>
+    </section>
+
+    <section class="section">
+        <h3><mat-icon>info</mat-icon> Informations de la commande</h3>
+        <p><strong>Date :</strong> {{ data.orderDate }}</p>
+        <p><strong>Statut :</strong>
+            <span class="badge {{ normalizeStatutClass(data.statut) }}">{{ data.statut }}</span>
+        </p>
+        <p><strong>Adresse :</strong> {{ data.adresseLivraison }}</p>
+        <p><strong>Total :</strong> <span class="price">{{ data.totalAmount?.toFixed(2) }} Dh</span></p>
+    </section>
+
+    <section class="section">
+        <h3><mat-icon>shopping_cart</mat-icon> Produits commandés</h3>
+        <ul class="product-list">
+            <li *ngFor="let item of data.items" class="product-item">
+                <div class="product-name">{{ item.productName }}</div>
+                <div class="product-info">Quantité : {{ item.quantity }}</div>
+                <div class="product-info">Prix : <span class="price">{{ item.price?.toFixed(2) }} Dh</span></div>
+            </li>
+        </ul>
+
+    </section>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" class="btn-close" mat-dialog-close>Fermer</button>
+</mat-dialog-actions>

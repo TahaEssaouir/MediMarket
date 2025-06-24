@@ -1,59 +1,95 @@
-<mat-toolbar color="primary"> </mat-toolbar>
+<mat-toolbar color="primary">
+    <span>Home</span>
+</mat-toolbar>
+
 <div class="dashboard-container">
-  
 
-<mat-card class="welcome-card">
-  <div class="image-overlay-container">
-    <img src="assets/background-medicale.jpg" alt="img" class="background-img" />
-    <div class="overlay-content">
-      <mat-card-title class="mat-mdc-card-title">BIENVENUE SUR L'APPLICATION ADMIN</mat-card-title>
-      <h4>Gérez vos utilisateurs, commandes et produits.</h4>
-    </div>
-  </div>
-</mat-card>
+    <!-- Accueil -->
+    <mat-card class="welcome-card">
+        <div class="image-overlay-container">
+            <img src="assets/background-medicale.jpg" alt="img" class="background-img" />
+            <div class="overlay-content">
+                <mat-card-title class="mat-mdc-card-title">BIENVENUE SUR L'APPLICATION ADMIN</mat-card-title>
+                <h4>Gérez vos utilisateurs, commandes et produits.</h4>
+            </div>
+        </div>
+    </mat-card>
 
-
-  <mat-grid-list cols="3" rowHeight="1:1" gutterSize="16px">
-
-
-    <mat-grid-tile>
-      <mat-card>
+    <!-- Liste des commandes récentes -->
+    <mat-card class="recent-orders-card mt-4">
         <mat-card-header>
-          <mat-icon mat-card-avatar color="accent">person</mat-icon>
-          <mat-card-title>Utilisateurs</mat-card-title>
+            <mat-icon mat-card-avatar color="accent">receipt_long</mat-icon>
+            <mat-card-title>Commandes récentes</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-        <h2 class="stat-number">{{ totalUsers }}</h2>
-             <p>Nombre total</p>
+            <div class="recent-orders-cards-container">
+                <div class="order-card" *ngFor="let order of recentOrders">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>#{{ order.id }}</h3>
+                            <p>Utilisateur : {{ order.userId }}</p>
+                            <p>Total : <strong>{{ order.totalAmount }} Dh</strong></p>
+                            <span class="order-status" [ngClass]="formatStatutClass(order.statut)">
+                              {{ order.statut }}
+                            </span>
+
+                        </div>
+                        <button class="btn-view" mat-icon-button  (click)="openCommandeDialog(order)">
+                            <mat-icon>visibility</mat-icon>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
         </mat-card-content>
-      </mat-card>
-    </mat-grid-tile>
+    </mat-card>
+
+
+    <div class="grid-wrapper">
+    <mat-grid-list cols="3" rowHeight="1:1" gutterSize="16px">
 
         <mat-grid-tile>
-      <mat-card>
-        <mat-card-header>
-          <mat-icon mat-card-avatar color="accent">receipt_long</mat-icon>
-          <mat-card-title>Commande</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-        <h2 class="stat-number">{{ totalUsers }}</h2>
-             <p>Commandes d'Aujourd'hui</p> 
-        </mat-card-content>
-      </mat-card>
-    </mat-grid-tile>
+            <mat-card>
+                <mat-card-header>
+                    <mat-icon mat-card-avatar color="accent">person</mat-icon>
+                    <mat-card-title>Utilisateurs</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <h2 class="stat-number">{{ totalUsers }}</h2>
+                    <p>Nombre total</p>
+                </mat-card-content>
+            </mat-card>
+        </mat-grid-tile>
 
-    <mat-grid-tile>
-      <mat-card>
-        <mat-card-header>
-          <mat-icon mat-card-avatar color="warn">local_grocery_store</mat-icon>
-          <mat-card-title>Produits</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-         <h2 class="stat-number">{{ totalProduits }}</h2>
-          <p>Ce mois-ci</p>
-        </mat-card-content>
-      </mat-card>
-    </mat-grid-tile>
+      <!--  <mat-grid-tile>
+            <mat-card>
+                <mat-card-header>
+                    <mat-icon mat-card-avatar color="accent">receipt_long</mat-icon>
+                    <mat-card-title>Commande</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <h2 class="stat-number">{{ totalUsers }}</h2>
+                    <p>Commandes d'Aujourd'hui</p>
+                </mat-card-content>
+            </mat-card>
+        </mat-grid-tile> -->
 
-  </mat-grid-list>
+        <mat-grid-tile>
+            <mat-card>
+                <mat-card-header>
+                    <mat-icon mat-card-avatar color="warn">local_grocery_store</mat-icon>
+                    <mat-card-title>Produits</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <h2 class="stat-number">{{ totalProduits }}</h2>
+                    <p>Ce mois-ci</p>
+                </mat-card-content>
+            </mat-card>
+        </mat-grid-tile>
+
+    </mat-grid-list>
+    </div>
+
+
 </div>

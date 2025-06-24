@@ -4,6 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dao.entities.*;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.CommandeRepository;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.ProduitRepository;
 import com.TE_SpringBoot.MediMarketTE.dto.CommandeDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.LigneCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.StatutCommande;
 import com.TE_SpringBoot.MediMarketTE.exceptions.RessourceNotFoundException;
 import com.TE_SpringBoot.MediMarketTE.service.Impl.cart.CartService;
@@ -18,6 +19,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @AllArgsConstructor
@@ -63,29 +65,27 @@ public class CommandeService implements ICommandeService {
         return order;
     }
 
-
-//pour changer
     @Override
     public CommandeDTO getOrder(Long commandeId) {
         return commandeRepository.findById(commandeId)
                 .map(this::convertToDto)
-                .orElseThrow(()->new RessourceNotFoundException("Order not found with id " + commandeId));
+                .orElseThrow(() -> new RessourceNotFoundException("Order not found with id " + commandeId));
     }
 
-    //Helper Method
+    // Helper Method
     private BigDecimal calculateTotalAmount(List<LigneCommande> orderItemList) {
         return orderItemList
                 .stream()
-                .map(item-> item.getPrice()
+                .map(item -> item.getPrice()
                         .multiply(new BigDecimal(item.getQuantite())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    //Helper Method
-    private List<LigneCommande> createOrderItems(Commande commande, Panier panier){
+    // Helper Method
+    private List<LigneCommande> createOrderItems(Commande commande, Panier panier) {
         return panier.getItems().stream().map(lignePanier -> {
             Produit product = lignePanier.getProduit();
-            product.setQuantite(product.getQuantite()-lignePanier.getQuantity());
+            product.setQuantite(product.getQuantite() - lignePanier.getQuantity());
             produitRepository.save(product);
             return new LigneCommande(
                     commande,
@@ -96,18 +96,15 @@ public class CommandeService implements ICommandeService {
         }).toList();
     }
 
-
-    //Helper Method
-    private Commande createOrder(Panier panier){
+    // Helper Method
+    private Commande createOrder(Panier panier) {
         Commande order = new Commande();
-        // set the user
         order.setUser(panier.getUser());
         order.setStatut(StatutCommande.EN_ATTENTE);
         order.setOrderDate(LocalDate.now());
         return order;
     }
 
-//pour changer
     @Override
     public List<CommandeDTO> getUserOrders(Long userId) {
         return commandeRepository.findByUserId(userId)
@@ -115,9 +112,28 @@ public class CommandeService implements ICommandeService {
     }
 
     @Override
-    public CommandeDTO convertToDto(Commande order) {
-        return modelMapper.map(order, CommandeDTO.class);
+    public CommandeDTO convertToDto(Commande commande) {
+        CommandeDTO commandeDTO = modelMapper.map(commande, CommandeDTO.class);
+
+        // Mapping manuel des LigneCommande en LigneCommandeDTO
+        List<LigneCommandeDTO> ligneCommandeDTOList = commande.getLigneCommandes().stream()
+                .map(ligneCommande -> {
+                    LigneCommandeDTO ligneCommandeDTO = modelMapper.map(ligneCommande, LigneCommandeDTO.class);
+
+                    // Assigner explicitement les champs manquants
+                    ligneCommandeDTO.setProductId(ligneCommande.getProduit().getId());
+                    ligneCommandeDTO.setProductName(ligneCommande.getProduit().getName());
+                    ligneCommandeDTO.setQuantity(ligneCommande.getQuantite());
+                    ligneCommandeDTO.setPrice(ligneCommande.getPrice());
+
+                    return ligneCommandeDTO;
+                })
+                .collect(Collectors.toList());
+
+        commandeDTO.setItems(ligneCommandeDTOList);
+        return commandeDTO;
     }
+
 
     @Override
     public CommandeDTO updateOrderStatus(Long commandeId, StatutCommande newStatus) {
@@ -128,8 +144,24 @@ public class CommandeService implements ICommandeService {
         return convertToDto(updatedCommande);
     }
 
+    @Override
+    public List<CommandeDTO> getRecentOrders(LocalDate orderDate) {
+        List<Commande> recentOrders = commandeRepository.findByOrderDate(orderDate); // Utilisation de orderDate
+        return recentOrders.stream()
+                .map(this::convertToDto) // Convertit les commandes en DTO
+                .toList();
+    }
+
+    @Override
+    public List<CommandeDTO> getAllOrders() {
+        return commandeRepository.findAll()
+                .stream()
+                .map(this::convertToDto)
+                .toList();
+    }
 
 }
+
 
 
 

@@ -58,28 +58,67 @@
 }
 
 /* Table */
-.table-container {
-  margin-top: 20px;
-  background-color: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
+/* Style identique à .commande-list */
 .category-table {
   width: 100%;
   border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
 }
 
-th.mat-header-cell {
-  background-color: #3b82f6;
-  color: #fff;
-  font-weight: bold;
+/* Entête de tableau */
+.category-table th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
 }
 
-.mat-cell {
-  padding: 12px;
+/* Cellules */
+.category-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+/* Ligne au survol */
+.category-table tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Boutons d'action */
+.pill-button {
+  border-radius: 20px;
+  padding: 6px 14px;
   font-size: 14px;
-  color: #4b5563;
+  font-weight: 500;
+  margin-right: 8px;
+  text-transform: none;
+  transition: background 0.2s;
+}
+
+/* Supprimer */
+.btn-delete {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-delete:hover {
+  background-color: #fecaca;
+}
+
+/* Modifier */
+.btn-update {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.btn-update:hover {
+  background-color: #bfdbfe;
 }
 
 /* Ligne de survol */

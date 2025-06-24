@@ -35,8 +35,10 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './authentication/interceptors/auth.interceptor';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { DevenirVendorComponent } from './components/devenir-vendor/devenir-vendor.component';
-import { CommandesComponent } from './components/commandes/commandes.component';
+import { CommandesComponent } from './components/commande/commandes/commandes.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import {MatBadgeModule} from "@angular/material/badge";
+import { CommandeDetailDialogComponent } from './components/commande/commande-detail-dialog/commande-detail-dialog.component';
 
 
 
@@ -57,7 +59,8 @@ import { NgxPaginationModule } from 'ngx-pagination';
     UserComponent,
     MainLayoutComponent,
     DevenirVendorComponent,
-    CommandesComponent
+    CommandesComponent,
+    CommandeDetailDialogComponent
 
     
   ],
@@ -85,7 +88,8 @@ import { NgxPaginationModule } from 'ngx-pagination';
         MatDialogModule,
         ReactiveFormsModule,
       MatGridListModule,
-      NgxPaginationModule
+      NgxPaginationModule,
+      MatBadgeModule,
         
     ],
    providers: [

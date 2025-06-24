@@ -1,7 +1,15 @@
-body, :host {
-  background: #f5f8fd;
+.dashboard-container {
+  padding: 30px;
+  background: linear-gradient(to right, #f8f9ff, #ecf2ff);
+  min-height: 100vh;
 }
 
+
+@media (max-width: 768px) {
+  .welcome-card {
+    max-width: 95%;
+  }
+}
 
 .welcome-card {
   height: 500px; /* ou 400px ou 100vh selon ton besoin */
@@ -23,30 +31,252 @@ body, :host {
   filter: brightness(0.5); /* rend l'image plus sombre pour faire ressortir le texte */
 }
 
+
+
 .overlay-content {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: rgb(159, 181, 255);
+  color: #fff;
   text-align: center;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+
+.overlay-content h4 {
+  margin-top: 10px;
+  font-weight: 300;
+}
+
+.recent-orders-card {
+  margin-bottom: 32px;
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+mat-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+}
+
+mat-card-header mat-icon {
+  font-size: 28px;
+}
+
+mat-table {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+mat-header-cell {
+  font-weight: bold;
+  color: #333;
+  font-size: 15px;
+  background-color: #f0f4f8;
+}
+
+mat-cell {
+  font-size: 14px;
+  color: #555;
+}
+
+.text-muted {
+  color: #888;
+  font-size: 12px;
+}
+
+.stat-number {
+  font-size: 28px;
+  color: #1976d2;
+  font-weight: 700;
+}
+
+mat-grid-tile mat-card {
+  min-width: 280px; /* largeur minimale */
+  border-radius: 12px;
+  background: linear-gradient(to bottom right, #ffffff, #e3f2fd);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+  transition: transform 0.2s ease;
+}
+
+mat-grid-tile mat-card:hover {
+  transform: translateY(-3px);
+}
+
+mat-card-content p {
+  font-size: 13px;
+  color: #666;
+  margin-top: -8px;
+}
+
+/* Badge statut dynamique */
+span.livré {
+  background-color: #2e7d32;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+span.en_attente {
+  background-color: #f9a825;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+span.expédie {
+  background-color: #1565c0;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+span.annulée {
+  background-color: #d32f2f;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+mat-card, mat-grid-tile {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recent-orders-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
   padding: 10px;
 }
 
-
-mat-card-content {
-  padding: 28px 40px 32px 40px;
+.order-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.badge {
+.order-card:hover {
+  transform: translateY(-5px);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.order-info p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.order-status {
+  margin-top: 8px;
   display: inline-block;
-  background: #e3f2fd;
-  color: #1976d2;
-  padding: 6px 22px;
-  border-radius: 16px;
-  font-size: 1rem;
-  font-weight: 500;
-  margin-bottom: 18px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: #ccc;
+  color: white;
 }
+
+.order-status.en_attente    { background-color: #f9a825; }
+.order-status.livre         { background-color: #019707; }
+.order-status.paye         { background-color: #52e35a; }
+.order-status.expedie       { background-color: #1565c0; }
+.order-status.annule       { background-color: #d32f2f; }
+
+.btn-view {
+  background-color: #e0f7fa;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.btn-view:hover {
+  background-color: #b2ebf2;
+  transform: scale(1.1);
+}
+
+.welcome-card {
+  height: 400px;
+  margin: 0 auto 24px auto;
+}
+
+.grid-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+mat-grid-list {
+  width: 900px;
+  max-width: 100%;
+}
+
+.glass-visibility-btn {
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+          0 4px 6px rgba(0, 0, 0, 0.1),
+          0 0 10px rgba(33, 150, 243, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-visibility-btn:hover {
+  transform: scale(1.15);
+  background: rgb(222, 223, 248);
+  box-shadow:
+          0 0 12px rgba(33, 150, 243, 0.4),
+          0 0 25px rgba(33, 150, 243, 0.6);
+}
+
+.glass-visibility-btn mat-icon {
+  font-size: 22px;
+  color: #1976d2;
+  transition: color 0.3s ease;
+}
+
+.glass-visibility-btn:hover mat-icon {
+  color: #ffffff;
+}
+
+
+
 
 

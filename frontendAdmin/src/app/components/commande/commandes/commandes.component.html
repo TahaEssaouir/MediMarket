@@ -1,0 +1,85 @@
+<!--  Carte de modification du statut -->
+<div class="commande-card">
+    <h2>Modifier le Statut d'une Commande</h2>
+
+    <div class="form-group">
+        <label for="commandeId">ID de la commande</label>
+        <input type="number" id="commandeId" #commandeId placeholder="Ex: 102" />
+    </div>
+
+    <div class="form-group">
+        <label for="statut">Nouveau Statut</label>
+        <select id="statut" #statut>
+            <option value="EN_ATTENTE">🕒 En attente</option>
+            <option value="PAYE">💰 Payé</option>
+            <option value="EXPEDIE">📦 Expédié</option>
+            <option value="LIVRE">✅ Livré</option>
+            <option value="ANNULE">❌ Annulé</option>
+        </select>
+    </div>
+<div class="commande-cardd">
+    <button  (click)="modifierStatutCommande(+commandeId.value, statut.value)">
+        Modifier le Statut
+    </button>
+</div>
+</div>
+
+<!--  carte : liste de toutes les commandes -->
+<div class="commande-card" *ngIf="commandes.length">
+    <h2>📋 Liste de toutes les Commandes</h2>
+
+    <div class="filter-container">
+        <label for="statutFilter">Filtrer par statut :</label>
+        <select id="statutFilter" [(ngModel)]="statutFiltre" (change)="appliquerFiltre()">
+            <option value="">Tous</option>
+            <option value="EN_ATTENTE">🕒 En attente</option>
+            <option value="PAYE">💰 Payé</option>
+            <option value="EXPEDIE">📦 Expédié</option>
+            <option value="LIVRE">✅ Livré</option>
+            <option value="ANNULE">❌ Annulé</option>
+        </select>
+    </div>
+
+    <div class="commande-list">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Statut</th>
+                <th>Total</th>
+                <th>Utilisateur</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let cmd of commandesPaginees">
+                <td>{{ cmd.id }}</td>
+
+                <td>{{ cmd.statut }}</td>
+                <td>{{ cmd.totalAmount }} Dh</td>
+                <td>{{ cmd.userId }}</td>
+                <td>
+                    <button class="btn-view" mat-icon-button  (click)="openCommandeDialog(cmd)" >
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination-wrapper" *ngIf="totalPages.length > 1">
+            <button (click)="currentPage = 1" [disabled]="currentPage === 1">«</button>
+            <button (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">‹</button>
+
+            <button *ngFor="let page of totalPages"
+                    [class.active]="currentPage === page"
+                    (click)="currentPage = page">
+                {{ page }}
+            </button>
+
+            <button (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages.length">›</button>
+            <button (click)="currentPage = totalPages.length" [disabled]="currentPage === totalPages.length">»</button>
+        </div>
+
+    </div>
+</div>

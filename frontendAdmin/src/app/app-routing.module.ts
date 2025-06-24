@@ -14,7 +14,7 @@ import { EditProduitDialogComponent } from './components/produits/edit-produit-d
 import { ViewProduitDialogComponent } from './components/produits/view-produit-dialog/view-produit-dialog.component';
 import { UserComponent } from './components/user/user.component';
 import {DevenirVendorComponent} from "./components/devenir-vendor/devenir-vendor.component";
-import {CommandesComponent} from "./components/commandes/commandes.component";
+import {CommandesComponent} from "./components/commande/commandes/commandes.component";
 
 
 
