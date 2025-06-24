@@ -58,7 +58,7 @@ export class CommandesComponent implements OnInit {
         });
     }
 
-    // ✅ PLACE ICI LES DEUX GETTERS
+    //  PLACE ICI LES DEUX GETTERS
     get commandesPaginees(): any[] {
         const start = (this.currentPage - 1) * this.itemsPerPage;
         const end = start + this.itemsPerPage;
