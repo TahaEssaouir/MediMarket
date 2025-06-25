@@ -46,7 +46,7 @@ const Footer = () => {
             </div>
 
 
-            {/* Footer principal */}
+            {/* Footer principale */}
             <div className="bg-gradient-to-br from-teal-600 via-emerald-600 to-green-500 text-white py-12 px-4">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
                     {/* Description */}
