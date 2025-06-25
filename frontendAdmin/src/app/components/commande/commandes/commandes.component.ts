@@ -16,6 +16,8 @@ export class CommandesComponent implements OnInit {
     currentPage: number = 1;
     itemsPerPage: number = 10;
     statutFiltre: string = '';
+    erreurStatut: string = '';
+
 
     constructor(private commandesService: CommandesService, private dialog: MatDialog) {}
 
@@ -52,11 +54,18 @@ export class CommandesComponent implements OnInit {
     }
 
     modifierStatutCommande(id: number, statut: string) {
+        if (!id || !statut) {
+            this.erreurStatut = "Veuillez remplir tous les champs.";
+            return;
+        }
+
+        this.erreurStatut = '';
         this.commandesService.updateStatutCommande(id, statut).subscribe({
             next: () => this.loadAllOrders(),
             error: err => console.error("Erreur update :", err)
         });
     }
+
 
     //  PLACE ICI LES DEUX GETTERS
     get commandesPaginees(): any[] {

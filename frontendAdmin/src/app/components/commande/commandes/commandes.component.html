@@ -21,6 +21,13 @@
     <button  (click)="modifierStatutCommande(+commandeId.value, statut.value)">
         Modifier le Statut
     </button>
+
+    <div *ngIf="erreurStatut" style="color: red; font-weight: 500; margin-bottom: 10px;">
+        <mat-icon color="warn" style="vertical-align: middle;">error</mat-icon>
+        {{ erreurStatut }}
+    </div>
+
+
 </div>
 </div>
 
@@ -38,6 +45,7 @@
             <option value="LIVRE">✅ Livré</option>
             <option value="ANNULE">❌ Annulé</option>
         </select>
+
     </div>
 
     <div class="commande-list">

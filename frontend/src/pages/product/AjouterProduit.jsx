@@ -178,7 +178,7 @@ const AjouterProduit = () => {
 
                 <button
                     type="submit"
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition"
+                    className="w-full bg-teal-400 hover:bg-green-400 text-white font-semibold py-3 rounded-lg transition"
                 >
                     Ajouter le produit
                 </button>
