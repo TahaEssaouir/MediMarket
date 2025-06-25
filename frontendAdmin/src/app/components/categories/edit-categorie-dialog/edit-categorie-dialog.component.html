@@ -1,15 +1,24 @@
-<h2 mat-dialog-title>Modifier Catégorie</h2>
-<mat-dialog-content>
-  <mat-form-field appearance="outline" class="w-100 mb-3">
-    <mat-label>Nom</mat-label>
-    <input matInput [(ngModel)]="nomCategorie">
-  </mat-form-field>
+<h2 mat-dialog-title class="dialog-title">
+    <mat-icon class="dialog-icon">edit</mat-icon>
+    Modifier Catégorie
+</h2>
 
+<mat-dialog-content class="dialog-content">
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nom de la catégorie</mat-label>
+        <input matInput [(ngModel)]="nomCategorie" placeholder="Ex. Orthopédie">
+    </mat-form-field>
 
-  <div *ngIf="error" class="text-danger">{{ error }}</div>
+    <div *ngIf="error" class="error-message">
+        <mat-icon color="warn">error</mat-icon> {{ error }}
+    </div>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-raised-button class="btn-cancel" (click)="onCancel()">Annuler</button>
-  <button mat-raised-button  class="btn-update" (click)="onUpdate()">Modifier</button>
+<mat-dialog-actions class="dialog-actions dialog-actions-left">
+    <button mat-raised-button class="pill-button btn-cancel" (click)="onCancel()">
+        <mat-icon>cancel</mat-icon> Annuler
+    </button>
+    <button mat-raised-button class="pill-button btn-submit" (click)="onUpdate()">
+        <mat-icon>edit</mat-icon> Modifier
+    </button>
 </mat-dialog-actions>

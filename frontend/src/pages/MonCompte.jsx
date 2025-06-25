@@ -149,7 +149,7 @@ const MonCompte = () => {
     };
 
     //Pagination
-    const commandesParPage = 4;
+    const commandesParPage = 5;
     const [pageActuelle, setPageActuelle] = useState(1);
     const indexDerniereCommande = pageActuelle * commandesParPage;
     const indexPremiereCommande = indexDerniereCommande - commandesParPage;
@@ -174,6 +174,7 @@ const MonCompte = () => {
             toast.error("Échec de l'envoi de la facture par mail.");
         }
     };
+
 
 
     if (loading) return <div className="text-center py-10">Chargement...</div>;
@@ -244,6 +245,7 @@ const MonCompte = () => {
                         </>
                     )}
 
+                    {/* Commande */}
                     {activeTab === "orders" && (
                         <div className="grid md:grid-cols-3 gap-8">
                             {/* Colonne 1 - Liste des commandes avec pagination */}
@@ -271,44 +273,69 @@ const MonCompte = () => {
                                     commandesAffichees.map((order) => (
                                         <div
                                             key={order.id}
-                                            className="backdrop-blur-sm bg-white/80 border border-gray-200 rounded-lg shadow-md p-6 hover:shadow-xl transition-all duration-300"
+                                            className="bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-xl shadow-md p-6 hover:shadow-2xl transition-all duration-300 relative"
                                         >
-                                            <div className="flex justify-between items-center mb-2">
-                                                <h4 className="text-lg font-semibold text-gray-700">
-                                                    Commande #{order.id}
-                                                </h4>
-                                                <span
-                                                    className={`text-xs font-bold px-3 py-1 rounded-full 
-                  ${order.statut === "EN_ATTENTE"
-                                                        ? "bg-yellow-100 text-yellow-800"
-                                                        : order.statut === "CONFIRMEE"
-                                                            ? "bg-green-100 text-green-700"
-                                                            : "bg-gray-100 text-gray-600"
-                                                    }`}
-                                                >
-                {order.statut}
-              </span>
+                                            {/* ✅ ID au centre */}
+                                            <div className="flex justify-center mb-2">
+                                                <div
+                                                    className="text-sm font-bold text-teal-700 bg-teal-50 px-4 py-1 rounded-full shadow-sm">
+                                                    ID Commande #{order.id}
+                                                </div>
                                             </div>
 
-                                            <p className="text-sm text-gray-500 mb-1">🗓️ {order.orderDate}</p>
-                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse : {order.adresseLivraison}</p>
-                                            <p className="text-md text-teal-700 font-bold mb-2">💰 Total : {order.totalAmount} DH</p>
+                                            {/* ✅ Ligne date + statut */}
+                                            <div className="flex justify-between items-center mb-2">
+                                                <h4 className="text-md font-semibold text-gray-700">
+                                                    📅 {order.orderDate}
+                                                </h4>
 
-                                            <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside">
-                                                {order.ligneCommandes?.map((item, idx) => (
+                                                <span
+                                                    className={`text-xs font-bold px-3 py-1 rounded-full border
+        ${
+                                                        order.statut === "EN_ATTENTE"
+                                                            ? "bg-yellow-100 text-yellow-800 border-yellow-300"
+                                                            : order.statut === "PAYE"
+                                                                ? "bg-green-100 text-green-800 border-green-300"
+                                                                : order.statut === "EXPEDIE"
+                                                                    ? "bg-blue-100 text-blue-800 border-blue-300"
+                                                                    : order.statut === "LIVRE"
+                                                                        ? "bg-teal-100 text-green-800 border-teal-300"
+                                                                        : order.statut === "ANNULE"
+                                                                            ? "bg-red-100 text-red-800 border-red-300"
+                                                                            : "bg-gray-100 text-gray-600 border-gray-300"
+                                                    }`}
+                                                >
+      {order.statut}
+    </span>
+                                            </div>
+
+                                            {/* ✅ Détails */}
+                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse
+                                                : {order.adresseLivraison}</p>
+                                            <p className="text-md text-teal-700 font-bold mb-3">💰 Total
+                                                : {order.totalAmount} DH</p>
+
+                                            {/* Produits */}
+                                            <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside mb-4">
+                                                {order.items?.map((item, idx) => (
                                                     <li key={idx}>
-                                                        {item.produit.name} × {item.quantite} = {(item.price * item.quantite).toFixed(2)} DH
+                                                        <strong>{item.productName}</strong> × {item.quantity} = {(item.price * item.quantity).toFixed(2)} DH
                                                     </li>
                                                 ))}
                                             </ul>
 
-                                            <button
-                                                onClick={() => exportToPDF(userFull, order)}
-                                                className="mt-4 px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded"
-                                            >
-                                                Télécharger PDF
-                                            </button>
+                                            {/* Bouton PDF */}
+                                            <div className="flex justify-end">
+                                                <button
+                                                    onClick={() => exportToPDF(userFull, order)}
+                                                    className="px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded-full text-sm font-medium shadow-md hover:shadow-lg transition"
+                                                >
+                                                    Télécharger PDF
+                                                </button>
+                                            </div>
                                         </div>
+
+
                                     ))
                                 )}
 
@@ -323,7 +350,7 @@ const MonCompte = () => {
                                             ←
                                         </button>
 
-                                        {Array.from({ length: nombrePages }).map((_, i) => (
+                                        {Array.from({length: nombrePages}).map((_, i) => (
                                             <button
                                                 key={i}
                                                 onClick={() => setPageActuelle(i + 1)}

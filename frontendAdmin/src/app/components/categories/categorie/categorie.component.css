@@ -18,6 +18,30 @@
   box-shadow: 0 6px 15px rgb(204, 224, 253);
 }
 
+/* Titre principal */
+.catalogue-title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.catalogue-subtitle {
+  font-size: 15px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.titre-zone {
+  flex: 1;
+  min-width: 280px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 /* En-tête de la carte */
 .mat-card-header {
   background-color: #f4f5f7;
@@ -28,37 +52,58 @@
   align-items: center; /* Vertically center the content */
 }
 
-.mat-card-title h2 {
-  color: #023b93;
-  font-size: 40px;
+.mat-card-header {
+  background: linear-gradient(to right, #eff6ff, #e0f2fe);
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex; /* Activer flexbox */
+  justify-content: center; /* Centrer horizontalement */
+  align-items: center; /* Centrer verticalement */
+}
+
+/* Wrapper flex */
+.produits-header-wrapper {
   display: flex;
-  justify-content: center; /* Center the title horizontally */
-  align-items: center;
-  margin-bottom: 30px; /* Space between title and the button */
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titre-zone {
+  flex: 1;
+  min-width: 280px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
+.catalogue-subtitle {
+  font-size: 15px;
+  color: #64748b;
+  margin-top: 4px;
+}
 
-/* Section de recherche */
+/* Barre de recherche */
 .search-container {
-  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.search-field {
-  width: 100%;
-  border-radius: 8px;
+.search-input {
+  flex: 1;
+  min-width: 250px;
 }
 
-.search-field input {
-  font-size: 14px;
-}
-
-.search-field mat-icon {
-  color: #3b82f6;
-}
-
-/* Table */
-/* Style identique à .commande-list */
+.search-button {
+  height: 56px; /* même hauteur que mat-form-field */
+  width: 56px;
+}/* Style identique à .commande-list */
 .category-table {
   width: 100%;
   border-collapse: collapse;
@@ -101,25 +146,7 @@
   transition: background 0.2s;
 }
 
-/* Supprimer */
-.btn-delete {
-  background-color: #fee2e2;
-  color: #b91c1c;
-}
 
-.btn-delete:hover {
-  background-color: #fecaca;
-}
-
-/* Modifier */
-.btn-update {
-  background-color: #dbeafe;
-  color: #1d4ed8;
-}
-
-.btn-update:hover {
-  background-color: #bfdbfe;
-}
 
 /* Ligne de survol */
 .mat-row:hover {
@@ -173,24 +200,29 @@
   transform: scale(1.03);
 }
 
+
+/* Supprimer */
 .btn-delete {
-  background-color: #ef4444;
-  border: 2px solid #dc2626;
+  background-color: #fbdcdc;
+  color: #b91c1c;
 }
 
 .btn-delete:hover {
-  background-color: #dc2626;
-  transform: scale(1.04);
+  background-color: #fdbaba;
 }
 
+/* Modifier */
 .btn-update {
-  background-color: #38bdf8;
-  border: 2px solid #0ea5e9;
+  background-color: #d5e1fa;
+  color: #1d4ed8;
 }
 
 .btn-update:hover {
-  background-color: #0ea5e9;
-  transform: scale(1.04);
+  background-color: #b2d0fa;
+}
+/* Hove */
+.pill-button:hover {
+  transform: scale(1.09);
 }
 
 /* Pagination */

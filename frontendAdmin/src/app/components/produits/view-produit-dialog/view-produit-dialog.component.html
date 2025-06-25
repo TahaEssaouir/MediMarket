@@ -1,15 +1,23 @@
-<h2 mat-dialog-title>Détails du Produit</h2>
-<mat-dialog-content>
-  <div class="detail-container">
-    <img [src]="produit.icon" alt="{{ produit.name }}" class="produit-image" />
-    <div class="produit-info">
-      <h3>{{ produit.name }}</h3>
-      <p><strong>Description :</strong> {{ produit.description }}</p>
-      <p><strong>Prix :</strong> {{ produit.prix }} DH</p>
-      <p><strong>Quantité :</strong> {{ produit.quantite }}</p>
+<h2 mat-dialog-title class="dialog-title">
+    <mat-icon class="dialog-icon">inventory_2</mat-icon>
+    Détails du Produit
+</h2>
+
+<mat-dialog-content class="dialog-content">
+    <div class="detail-card">
+        <img [src]="produit.icon" alt="{{ produit.name }}" class="produit-image" />
+
+        <div class="produit-info">
+            <h3 class="produit-name">{{ produit.name }}</h3>
+            <p class="produit-description"><strong>Description :</strong> {{ produit.description }}</p>
+            <p class="produit-prix"><strong>Prix :</strong> {{ produit.prix }} DH</p>
+            <p class="produit-quantite"><strong>Quantité :</strong> {{ produit.quantite }}</p>
+        </div>
     </div>
-  </div>
 </mat-dialog-content>
-<mat-dialog-actions align="end">
-    <button mat-button class="btn-cancel" (click)="close()">Fermer</button>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-raised-button class="pill-button btn-cancel" (click)="close()">
+        <mat-icon>close</mat-icon> Fermer
+    </button>
 </mat-dialog-actions>

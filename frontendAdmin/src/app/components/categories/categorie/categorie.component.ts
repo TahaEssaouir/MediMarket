@@ -26,7 +26,7 @@ public displayedColumns: string[] = ['id', 'nomCategorie', 'actions'];
 
   constructor(private categorieService: CategorieService, private router: Router,private dialog: MatDialog) {}
 
-  
+
 
   ngOnInit(): void {
     this.categorieService.getAllCategories().subscribe({
@@ -91,5 +91,7 @@ public displayedColumns: string[] = ['id', 'nomCategorie', 'actions'];
       }
     });
   }
+
+
 
 }

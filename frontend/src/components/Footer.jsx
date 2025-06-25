@@ -50,12 +50,11 @@ const Footer = () => {
             <div className="bg-gradient-to-br from-teal-600 via-emerald-600 to-green-500 text-white py-12 px-4">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
                     {/* Description */}
-                    <div className="md:col-span-2">
+                    <div className="md:col-span-3">
                         <h3 className="text-2xl font-bold mb-4">MedTimo</h3>
                         <p className="text-green-100 text-sm leading-relaxed text-left max-w-prose">
-                            Bienvenue sur votre MarketPlace Médicale. Nous accompagnons les professionnels et
-                            établissements
-                            de santé avec une large sélection de produits médicaux fiables et certifiés. Qualité,
+                            Bienvenue sur votre MarketPlace Médicale. Nous accompagnons les professionnels et établissements
+                            de santé avec une large sélection   produits médicaux fiables et certifiés. Qualité,
                             sécurité et
                             service sont nos engagements.
                         </p>

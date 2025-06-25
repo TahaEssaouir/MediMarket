@@ -1,89 +1,93 @@
-/* Conteneur principal */
-:host {
-  display: block;
-  max-width: 600px; /* Augmenter la largeur pour plus de confort */
-  margin: 0 auto;
-}
-
-/* Titre de la modale */
-h2[mat-dialog-title] {
-  margin-bottom: 1.5rem;
-  font-weight: 700;
-  color: #5862d3;
-  text-align: center;
-  font-size: 24px;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 10px;
-}
-
-/* Zone de contenu */
-mat-dialog-content {
+.dialog-title {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  padding: 2rem 0.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #1e3a8a;
 }
 
-/* Champ de formulaire */
-mat-form-field {
-  width: 100%;
+.dialog-icon {
+  font-size: 28px;
+  color: #0284c7;
 }
 
-mat-form-field mat-label {
-  color: #3b82f6;
-  font-weight: 600;
+.dialog-content {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 20px 0;
 }
 
-mat-form-field input {
-  font-size: 15px;
-  color: #4b5563;
+.full-width {
+  width: 90%;
+  margin-top: 12px;
+  padding-left: 20px;
 }
 
-/* Message d'erreur */
-.text-danger {
-  color: #e53935;
-  font-size: 0.9rem;
-  font-style: italic;
-  text-align: center;
+.error-message {
+  color: #dc2626;
   margin-top: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* === Bouton Annuler === */
-.btn-cancel {
-  background: linear-gradient(to right, #ff1d1d, #e44f4f);
-  color: white;
+.dialog-actions {
+  padding: 16px;
+}
+
+
+.pill-button {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 8px 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(255, 77, 79, 0.4);
-  transition: background 0.3s ease, transform 0.2s ease;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: none;
 }
 
+.pill-button mat-icon {
+  font-size: 18px;
+}
+
+/* Bouton Annuler */
+.btn-cancel {
+  background-color: #f8cccc;
+  color: #b91c1c;
+}
 .btn-cancel:hover {
-  background-color: #e53935;
-  box-shadow: 0 0 12px rgba(229, 57, 53, 0.6), 0 0 20px rgba(229, 57, 53, 0.3);
+  background-color: #faadad;
+  transform: scale(1.05);
+
+}
+
+/* Bouton Modifier */
+.btn-submit {
+  background-color: #c9defb;
+  color: #1d4ed8;
+}
+.btn-submit:hover {
+  background-color: #b1d1fa;
   transform: scale(1.05);
 }
 
-/* === Bouton Modifier === */
-.btn-update {
-  background: linear-gradient(to right, #16b5f6, #4f46e5);
-  color: #fff;
-  font-weight: 600;
-  border-radius: 6px;
-  padding: 6px 20px;
-  margin-left: 12px;
-  transition: all 0.3s ease;
+/* Champ fichier */
+.file-label {
+  margin-left: 20px;
+  margin-top: 10px;
+  display: block;
+  font-weight: 500;
+  color: #334155;
 }
 
-.btn-update:hover {
-  background: linear-gradient(to right, #4f46e5, #4338ca);
-  transform: scale(1.03);
-}
-
-/* Champ de fichier d'image */
-input[type="file"] {
+.file-input {
+  margin-left: 20px;
+  margin-top: 6px;
   font-size: 14px;
   padding: 10px;
   background: #f1f5f9;
@@ -93,28 +97,29 @@ input[type="file"] {
   transition: all 0.3s ease;
 }
 
-input[type="file"]:hover {
+.file-input:hover {
   background-color: #e2e8f0;
   border-color: #cbd5e1;
 }
 
-input[type="file"]:focus {
+.file-input:focus {
   outline: none;
   box-shadow: 0 0 5px rgba(51, 121, 255, 0.4);
 }
 
-/* === Responsive === */
+/* Responsive */
 @media (max-width: 768px) {
-  .btn-submit, .btn-cancel, .btn-update {
+  .pill-button {
     width: 100%;
   }
 
-  mat-dialog-actions {
+  .dialog-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  mat-form-field {
-    margin-bottom: 1.5rem;
+  .full-width {
+    width: 100%;
+    padding-left: 0;
   }
 }

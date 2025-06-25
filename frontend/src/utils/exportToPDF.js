@@ -73,7 +73,29 @@ export const exportToPDF = async (user, order) => {
         columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 }, 1: { cellWidth: 'auto' } }
     });
 
-    const finalY = doc.lastAutoTable.finalY + 10;
+    cursorY = doc.lastAutoTable.finalY + 10;
+
+    // 🛒 Tableau des articles commandés
+    const items = order.items?.map((item) => [
+        item.productName,
+        item.quantity,
+        `${item.price.toFixed(2)} DH`,
+        `${(item.price * item.quantity).toFixed(2)} DH`,
+    ]) || [];
+
+    if (items.length > 0) {
+        doc.autoTable({
+            startY: cursorY,
+            theme: "grid",
+            head: [["Produit", "Quantité", "Prix Unitaire", "Prix Total"]],
+            body: items,
+            styles: { fontSize: 11 },
+            headStyles: { fillColor: [76, 175, 80], textColor: 255 }
+        });
+
+        cursorY = doc.lastAutoTable.finalY + 10;
+    }
+
     const pageHeight = doc.internal.pageSize.getHeight();
 
     // Mentions légales

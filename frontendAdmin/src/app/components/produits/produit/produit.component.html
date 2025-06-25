@@ -1,55 +1,70 @@
-<mat-toolbar color="primary">
-    <span>Produits</span>
-</mat-toolbar>
+<!-- <mat-toolbar color="primary" class="toolbar-produits">
+    <span> Produits disponibles</span>
+</mat-toolbar> -->
 
-<div class="container">
+<div class="container-produits">
     <mat-card class="mat-card">
-        <mat-card-header class="mat-card-header">
-            <mat-card-title class="mat-card-title">
-               <!-- <h2>Produits</h2> -->
 
-                <div class="search-container">
-                    <mat-form-field appearance="outline" class="search-input">
-                        <input matInput placeholder="Rechercher des produits..." [(ngModel)]="searchTerm" (keyup)="searchProduit()" />
-                    </mat-form-field>
-                    <!--  <button mat-icon-button color="primary" (click)="searchProduit()" class="search-button">
-                      <mat-icon>search</mat-icon>
-                    </button>-->
+        <mat-card-header class="mat-card-header">
+            <mat-card-title>
+
+                <div class="produits-header-wrapper">
+
+                    <!-- ✅ Titre + recherche -->
+                    <div class="titre-zone">
+                        <h2 class="catalogue-title"><!--🧴--> Catalogue Produits</h2>
+                        <p class="catalogue-subtitle">Gérez, ajoutez ou recherchez vos articles en stock</p>
+
+                        <!-- ✅ Barre de recherche déplacée ici -->
+                        <div class="search-container">
+                            <mat-form-field appearance="outline" class="search-input">
+                                <input matInput placeholder="Rechercher des produits..." [(ngModel)]="searchTerm" (keyup)="searchProduit()" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <!--  Bouton Ajouter à droite
+                    <div class="neww">
+                        <button (click)="newProduit()" mat-raised-button class="btn btn-newCll">Ajouter Produit</button>
+                    </div> -->
+
                 </div>
 
             </mat-card-title>
         </mat-card-header>
 
+
+
         <mat-card-content>
+
             <div>
                 <div class="neww">
                     <button (click)="newProduit()" mat-raised-button class="btn btn-newCll">Ajouter Produit</button>
                 </div>
             </div>
-        <div class="produits-container">
-            <mat-card *ngFor="let p of produits" class="produit-card">
-                <img *ngIf="p.icon" [src]="p.icon" alt="{{p.name}}" class="produit-image" />
-                <mat-card-title>{{ p.name }}</mat-card-title>
-                <mat-card-content>
-                    <p>{{ p.description }}</p>
-                    <p><strong>{{ p.prix }} DH</strong></p>
-                    <p>Quantité: {{ p.quantite }}</p>
-                </mat-card-content>
-                <mat-card-actions>
-                    <button mat-button class="pill-button btn-view" (click)="viewProduit(p)">
-                        <mat-icon>visibility</mat-icon>Voir
-                    </button>
 
-                    <button (click)="deleteProduit(p.id)" mat-button class="pill-button btn-delete">
-                        <mat-icon>delete</mat-icon>Supprimer
-                    </button>
-
-                    <button (click)="updateProduit(p)" mat-button class="pill-button btn-update">
-                        <mat-icon>edit</mat-icon>Modifier
-                    </button>
-                </mat-card-actions>
-            </mat-card>
-        </div>
+            <div class="produits-grid">
+                <mat-card *ngFor="let p of produits" class="produit-card-glass">
+                    <img *ngIf="p.icon" [src]="p.icon" alt="{{p.name}}" class="produit-image" />
+                    <mat-card-title>{{ p.name }}</mat-card-title>
+                    <mat-card-content>
+                        <p class="description">{{ p.description }}</p>
+                        <p class="prix"><strong>{{ p.prix }} DH</strong></p>
+                        <p class="quantite">Quantité: {{ p.quantite }}</p>
+                    </mat-card-content>
+                    <mat-card-actions>
+                        <button mat-button class="pill-button btn-view" (click)="viewProduit(p)">
+                            <mat-icon>visibility</mat-icon> <!--Voir -->
+                        </button>
+                        <button mat-button class="pill-button btn-update" (click)="updateProduit(p)">
+                            <mat-icon>edit</mat-icon> <!--Modifier-->
+                        </button>
+                        <button mat-button class="pill-button btn-delete" (click)="deleteProduit(p.id)">
+                            <mat-icon>delete</mat-icon> <!--Supprimer -->
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
         </mat-card-content>
     </mat-card>
 </div>

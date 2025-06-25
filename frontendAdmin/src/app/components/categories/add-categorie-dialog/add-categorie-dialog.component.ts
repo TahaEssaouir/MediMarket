@@ -17,6 +17,8 @@
       private categorieService: CategorieService
     ) {}
 
+
+
     onSubmit() {
       if (!this.nomCategorie ) {
         this.error = 'Tous les champs sont obligatoires';

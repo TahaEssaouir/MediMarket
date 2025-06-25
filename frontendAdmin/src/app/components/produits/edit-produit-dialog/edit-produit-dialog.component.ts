@@ -14,6 +14,8 @@ export class EditProduitDialogComponent {
   form: FormGroup;
   selectedFile!: File;
   error: string = '';
+  imagePreview: string | ArrayBuffer | null = null;
+
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
@@ -57,6 +59,18 @@ export class EditProduitDialogComponent {
 
   onCancel() {
     this.dialogRef.close(false);
+  }
+
+
+  onFileSelectedd(event: Event): void {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreview = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
 }

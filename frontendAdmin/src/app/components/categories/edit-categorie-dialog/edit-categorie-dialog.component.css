@@ -1,81 +1,78 @@
-/* Titre de la modale */
-h2[mat-dialog-title] {
-  margin-bottom: 1.5rem;
-  font-weight: 700;
-  color: #5862d3;
-  text-align: center;
-  font-size: 24px;
-  border-bottom: 2px solid #e2e8f0;
-  padding-bottom: 10px;
-}
-
-/* Titre de la boîte de dialogue */
-::ng-deep h2[mat-dialog-title] {
+.dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   font-size: 22px;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 8px;
+  font-weight: bold;
+  color: #1e3a8a;
 }
 
-/* Form field */
-.form-field {
-  width: 100%;
-  margin-top: 10px;
-  margin-bottom: 14px;
+.dialog-icon {
+  font-size: 28px;
+  color: #0284c7;
 }
 
-/* Message d’erreur */
-.error-text {
+.dialog-content {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 20px 0;
+}
+
+.full-width {
+  width: 90%;
+  margin-top: 12px;
+  padding-left: 20px;
+}
+
+.error-message {
   color: #dc2626;
-  font-size: 13px;
-  font-style: italic;
-  margin-top: -8px;
-  margin-bottom: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-/* Bouton "Annuler" */
-.btn-cancel {
-  background: linear-gradient(to right, #ff1d1d, #f8488b);
-  color: white;
+.dialog-actions {
+  padding: 16px;
+}
+
+
+
+.pill-button {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
   font-weight: 600;
-  border-radius: 6px;
-  padding: 6px 18px;
-  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-transform: none;
+}
+
+.btn-cancel {
+  background-color: #fbcccc;
+  color: #b91c1c;
 }
 
 .btn-cancel:hover {
-  background: linear-gradient(to right, #ff1d1d, #fa2f2f);
-  transform: scale(1.02);
+  background-color: #fdbaba;
+  transform: scale(1.05);
+
 }
 
-/* Bouton "Modifier" */
-.btn-update {
-  background: linear-gradient(to right, #16b5f6, #4f46e5);
-  color: #fff;
-  font-weight: 600;
-  border-radius: 6px;
-  padding: 6px 20px;
-  margin-left: 12px;
-  transition: all 0.3s ease;
+.btn-submit {
+  background-color: #d5e1fa;
+  color: #1d4ed8;
 }
 
-.btn-update:hover {
-  background: linear-gradient(to right, #4f46e5, #4338ca);
-  transform: scale(1.03);
+.btn-submit:hover {
+  background-color: #b2d0fa;
+  transform: scale(1.05);
 }
 
-/* Responsive tweak */
-@media (max-width: 500px) {
-  .btn-update, .btn-cancel {
-    width: 100%;
-    margin-left: 0;
-    margin-top: 8px;
-  }
-
-  mat-dialog-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
+.pill-button mat-icon {
+  font-size: 18px;
 }
