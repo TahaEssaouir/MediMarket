@@ -282,7 +282,7 @@ const Home = () => {
                                 </div>
                             </div>
 
-                            {/* Infos produit */}
+                            {/*Infos produit*/}
                             <div className="p-4">
                                 <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
                                 <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
