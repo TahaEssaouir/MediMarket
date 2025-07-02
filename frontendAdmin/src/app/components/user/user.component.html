@@ -45,15 +45,31 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let user of allUsers">
+        <tr *ngFor="let user of paginatedUsers">
             <td>{{ user.fullName }}</td>
             <td>{{ user.email }}</td>
             <td>{{ user.phone }}</td>
             <td>{{ user.role }}</td>
             <td>{{ user.id }}</td>
-          </tr>
+        </tr>
+
         </tbody>
       </table>
+        <div class="pagination" *ngIf="totalPages.length > 1">
+            <button (click)="changePage(1)" [disabled]="currentPage === 1">«</button>
+            <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">‹</button>
+
+            <button
+                    *ngFor="let page of totalPages"
+                    [class.active]="page === currentPage"
+                    (click)="changePage(page)">
+                {{ page }}
+            </button>
+
+            <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages.length">›</button>
+            <button (click)="changePage(totalPages.length)" [disabled]="currentPage === totalPages.length">»</button>
+        </div>
+
     </div>
 
       <div *ngIf="showAllUsers && !allUsers.length">

@@ -262,7 +262,7 @@ const Home = () => {
                     {produitsActuels.map((prod) => (
                         <div
                             key={prod.id}
-                            className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+                            className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
                         >
                             {/* Image + effet hover */}
                             <div className="relative">
@@ -286,7 +286,7 @@ const Home = () => {
                             <div className="p-4">
                                 <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
                                 <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
-                                <p className="text-sm text-gray-600">{prod.description}</p>
+                                <p className="text-sm text-gray-600 line-clamp-3 h-[60px] overflow-hidden">{prod.description}</p>
                                 <p className="text-green-600 font-semibold text-xs mt-2">IN STOCK</p>
                                 <ul className="text-xs text-gray-600 mt-2 space-y-1">
                                     <li>✓ LIVRAISON PARTOUT AU MAROC</li>

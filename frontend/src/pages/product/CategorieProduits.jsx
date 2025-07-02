@@ -136,7 +136,7 @@ const CategorieProduits = () => {
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-8">
                     {produitsActuels.map((prod) => (
-                        <div key={prod.id} className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+                        <div key={prod.id} className="relative bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
                             <div className="relative">
                                 <img src={prod.icon} alt={prod.name} className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
                                 <div className="absolute inset-0 flex items-center justify-center bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
@@ -150,7 +150,7 @@ const CategorieProduits = () => {
                             <div className="p-4">
                                 <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
                                 <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
-                                <p className="text-sm text-gray-600">{prod.description}</p>
+                                <p className="text-sm text-gray-600 line-clamp-3 h-[60px] overflow-hidden">{prod.description}</p>
                                 <p className="text-green-600 font-semibold text-xs mt-2">
                                     {prod.quantite > 0 ? "IN STOCK" : "Rupture"}
                                 </p>

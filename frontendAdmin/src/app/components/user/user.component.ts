@@ -18,6 +18,9 @@ export class UserComponent {
       allUsers: any[] = [];
       showAllUsers = false;
 
+    currentPage = 1;
+    itemsPerPage = 6;
+
     
       constructor(private userService: UserService) {}
 
@@ -65,6 +68,18 @@ export class UserComponent {
         }
       });
   }
+//pagination
+    get paginatedUsers() {
+        const start = (this.currentPage - 1) * this.itemsPerPage;
+        return this.allUsers.slice(start, start + this.itemsPerPage);
+    }
 
+    get totalPages(): number[] {
+        return Array(Math.ceil(this.allUsers.length / this.itemsPerPage)).fill(0).map((_, i) => i + 1);
+    }
+
+    changePage(page: number) {
+        this.currentPage = page;
+    }
 
 }

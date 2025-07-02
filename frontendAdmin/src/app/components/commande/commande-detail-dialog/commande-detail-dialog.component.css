@@ -78,21 +78,16 @@ h3 {
 .badge.annule { background-color: #d32f2f; }
 
 
-.btn-close {
-    border-radius: 50px;
-    padding: 10px 24px;
-    font-weight: bold;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
-    background: linear-gradient(to right, #d21919, #ef717d);
-    color: white;
-    transition: all 0.3s ease;
+.btn-cancel {
+    background-color: #fbcccc;
+    color: #b91c1c;
 }
 
-.btn-close:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-}
+.btn-cancel:hover {
+    background-color: #fdbaba;
+    transform: scale(1.05);
 
+}
 .product-list {
     list-style: none;
     padding-left: 0;
