@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface ICommandeService {
 
-    Commande placeOrder(Long userId,String adresseLivraison);
+    Commande placeOrder(Long userId,String adresseLivraison, Double fraisLivraison);
 
     CommandeDTO getOrder(Long commandeId);
 

@@ -26,10 +26,16 @@
             <input matInput type="number" formControlName="quantite" placeholder="Ex. 20">
         </mat-form-field>
 
+        <!-- Nom Catégorie -->
         <mat-form-field appearance="outline" class="full-width">
-            <mat-label>ID Catégorie</mat-label>
-            <input matInput type="number" formControlName="categorieId" placeholder="Ex. 3">
+            <mat-label>Nom Catégorie</mat-label>
+            <mat-select formControlName="categorieId" placeholder="-- Choisir une catégorie --">
+                <mat-option *ngFor="let c of categories" [value]="c.id">
+                    {{ c.nomCategorie }}
+                </mat-option>
+            </mat-select>
         </mat-form-field>
+
 
         <label for="icon" class="file-label">Changer l’image (optionnel)</label>
         <input type="file" id="icon" (change)="onFileSelected($event)" class="file-input" />

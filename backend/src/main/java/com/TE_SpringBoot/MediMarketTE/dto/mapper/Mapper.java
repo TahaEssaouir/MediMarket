@@ -86,6 +86,8 @@ public class Mapper {
         produitDTO.setIconData(produit.getIconData());
         produitDTO.setIconPath(produit.getIconPath());
         produitDTO.setIcon(produit.getIcon());
+        // ✅ Cette ligne est nécessaire pour transmettre le champ au frontend
+        produitDTO.setStockEpuise(produit.getQuantite() == null || produit.getQuantite() <= 0);
         return produitDTO;
     }
 

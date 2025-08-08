@@ -148,6 +148,7 @@ const MonCompte = () => {
         doc.save(`facture_commande_${order.id}.pdf`);
     };
 
+
     //Pagination
     const commandesParPage = 5;
     const [pageActuelle, setPageActuelle] = useState(1);
@@ -291,7 +292,7 @@ const MonCompte = () => {
 
                                                 <span
                                                     className={`text-xs font-bold px-3 py-1 rounded-full border
-        ${
+                                                      ${
                                                         order.statut === "EN_ATTENTE"
                                                             ? "bg-yellow-100 text-yellow-800 border-yellow-300"
                                                             : order.statut === "PAYE"
@@ -305,36 +306,93 @@ const MonCompte = () => {
                                                                             : "bg-gray-100 text-gray-600 border-gray-300"
                                                     }`}
                                                 >
-      {order.statut}
-    </span>
+                                                  {order.statut}
+                                                </span>
                                             </div>
 
                                             {/* ✅ Détails */}
-                                            <p className="text-sm text-gray-500 mb-1">📍 Adresse
-                                                : {order.adresseLivraison}</p>
-                                            <p className="text-md text-teal-700 font-bold mb-3">💰 Total
-                                                : {order.totalAmount} DH</p>
+                                            <div
+                                                className="bg-white/60 backdrop-blur-md border border-gray-200 rounded-xl p-4 shadow-inner space-y-2 mt-4">
+                                                <div className="flex justify-between items-center">
+                                                    <span
+                                                        className="text-sm text-gray-600 font-medium">💰 Sous-total :</span>
+                                                    <span
+                                                        className="bg-blue-50 text-blue-700 font-semibold px-3 py-1 rounded-full shadow-sm">
+                                                      {order.totalAmount.toFixed(2)} DH
+                                                    </span>
+                                                </div>
+                                                <div className="flex justify-between items-center">
+                                                    <span
+                                                        className="text-sm text-gray-600 font-medium">🚚 Livraison :</span>
+                                                    <span
+                                                        className="bg-blue-50 text-blue-700 font-semibold px-3 py-1 rounded-full shadow-sm">
+                                                      {(order.fraisLivraison || 0).toFixed(2)} DH
+                                                    </span>
+                                                </div>
+                                                <div className="flex justify-between items-center border-t pt-2 mt-2">
+                                                    <span
+                                                        className="text-base font-bold text-gray-800">✅ Total TTC :</span>
+                                                    <span
+                                                        className="bg-green-100 text-green-700 font-bold px-4 py-1 rounded-full shadow">
+                                                      {(order.totalAmount + (order.fraisLivraison || 0)).toFixed(2)} DH
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            {/* Ligne de séparation intermittente */}
+                                            <div className="flex items-center justify-center my-6">
+                                                <div className="flex-grow border-t border-dashed border-green-500"></div>
+                                                <span className="mx-4 text-green-500  flex items-center gap-1">
+                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2"
+                                                     viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round"
+                                                                               d="M9 17v-6h13m0 0l-4-4m4 4l-4 4M3 7v10"/></svg>
+                                                🧪 Produits Commandés
+                                              </span>
+                                                <div className="flex-grow border-t border-dashed border-green-500"></div>
+                                            </div>
+
 
                                             {/* Produits */}
-                                            <ul className="space-y-1 text-sm text-gray-600 list-disc list-inside mb-4">
-                                                {order.items?.map((item, idx) => (
-                                                    <li key={idx}>
-                                                        <strong>{item.productName}</strong> × {item.quantity} = {(item.price * item.quantity).toFixed(2)} DH
-                                                    </li>
-                                                ))}
-                                            </ul>
+                                            <div className="mt-4 space-y-2">
+                                                {/*   <h4 className="text-md font-semibold text-gray-700 mb-2">🧪 Produits Commandés</h4> */}
+
+                                                <div className="grid gap-3">
+                                                    {order.items?.map((item, idx) => (
+                                                        <div
+                                                            key={idx}
+                                                            className="flex items-center justify-between bg-white/70 backdrop-blur-sm border border-gray-200 rounded-lg px-4 py-2 shadow-sm hover:shadow-md transition-all"
+                                                        >
+                                                            <div className="flex flex-col">
+                                                                <span
+                                                                    className="font-semibold text-gray-800">{item.productName}</span>
+                                                                <span
+                                                                    className="text-xs text-gray-500">Quantité : {item.quantity}</span>
+                                                            </div>
+                                                            <div className="text-right">
+                                                                  <span className="text-sm text-teal-600 font-bold">
+                                                                    {(item.price * item.quantity).toFixed(2)} DH
+                                                                  </span>
+                                                                <div
+                                                                    className="text-xs text-gray-400">({item.price.toFixed(2)} DH
+                                                                    / unité)
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+
 
                                             {/* Bouton PDF */}
                                             <div className="flex justify-end">
                                                 <button
                                                     onClick={() => exportToPDF(userFull, order)}
-                                                    className="px-4 py-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded-full text-sm font-medium shadow-md hover:shadow-lg transition"
+                                                    className="px-4 py-2 my-6 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded-full text-sm font-medium shadow-md hover:shadow-lg transition"
                                                 >
                                                     Télécharger PDF
                                                 </button>
                                             </div>
                                         </div>
-
 
                                     ))
                                 )}

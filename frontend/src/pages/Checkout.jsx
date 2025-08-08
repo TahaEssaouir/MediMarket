@@ -23,7 +23,12 @@ const Checkout = () => {
 
     useEffect(() => {
         fetchCart();
+        const storedShipping = localStorage.getItem("shippingCost");
+        if (storedShipping) {
+            setShippingCost(Number(storedShipping)); // 👈 récupérer depuis localStorage
+        }
     }, []);
+
 
     const totalAmount = cart?.lignePaniers?.reduce(
         (acc, item) => acc + item.produitDTO.prix * item.quantity, 0
@@ -42,7 +47,7 @@ const Checkout = () => {
 
         try {
             const res = await axios.post("http://localhost:9097/commandes/add", null, {
-                params: { userId, adresseLivraison }
+                params: { userId, adresseLivraison, shippingCost }
             });
             toast.success("Commande passée avec succès !");
         } catch (err) {
@@ -124,17 +129,34 @@ const Checkout = () => {
                 <div className="bg-teal-50 border border-teal-200 rounded-lg p-4 text-sm space-y-2 shadow-sm">
                     <p className="font-semibold text-teal-800">Options de livraison</p>
                     <label className="flex items-center">
-                        <input type="radio" name="shipping" checked={shippingCost === 35}
-                               onChange={() => setShippingCost(35)} className="text-teal-600"/>
+                        <input
+                            type="radio"
+                            name="shipping"
+                            checked={shippingCost === 35}
+                            onChange={() => {
+                                setShippingCost(35);
+                                localStorage.setItem("shippingCost", 35);
+                            }}
+                            className="text-teal-600"
+                        />
                         <span className="ml-2">Autres villes <span
                             className="font-medium text-gray-700">35 DH</span></span>
                     </label>
                     <label className="flex items-center">
-                        <input type="radio" name="shipping" checked={shippingCost === 20}
-                               onChange={() => setShippingCost(20)} className="text-teal-600"/>
+                        <input
+                            type="radio"
+                            name="shipping"
+                            checked={shippingCost === 20}
+                            onChange={() => {
+                                setShippingCost(20);
+                                localStorage.setItem("shippingCost", 20);
+                            }}
+                            className="text-teal-600"
+                        />
                         <span className="ml-2">Casablanca <span
                             className="font-medium text-gray-700">20 DH</span></span>
                     </label>
+
                 </div>
 
                 <div className="flex justify-between text-lg font-bold text-gray-800 mt-6">

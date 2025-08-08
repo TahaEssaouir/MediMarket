@@ -24,13 +24,20 @@ export class ProduitComponent implements OnInit {
     ngOnInit(): void {
         this.produitService.getAllProduits().subscribe({
             next: (res) => {
-                this.produits = res.produitList;  // Utilisation correcte de produitList
+                this.produits = res.produitList;
+
+                // enrichir chaque produit avec sa catégorie
+                this.produits.forEach((p, i) => {
+                    this.produitService.getProduitById2(p.id).subscribe({
+                        next: (r) => this.produits[i] = { ...p, ...r.produit }, // merge -> récupère .categorie
+                        error: () => {} // ignore
+                    });
+                });
             },
-            error: (err) => {
-                console.error('Erreur lors du chargement des produits', err);
-            }
+            error: (err) => console.error('Erreur chargement', err)
         });
     }
+
 
     newProduit() {
         this.dialog.open(AddProduitDialogComponent, {

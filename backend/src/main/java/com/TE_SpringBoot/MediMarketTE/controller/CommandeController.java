@@ -25,9 +25,13 @@ public class CommandeController {
     ICommandeService commandeService;
 
     @PostMapping("/add")
-    public ResponseEntity<ApiResponse> createOrder(@RequestParam Long userId,@RequestParam String adresseLivraison) {
+    public ResponseEntity<ApiResponse> createOrder(
+            @RequestParam Long userId,
+            @RequestParam String adresseLivraison,
+            @RequestParam(required = false) Double shippingCost
+    ) {
         try {
-            Commande order = commandeService.placeOrder(userId, adresseLivraison);
+            Commande order = commandeService.placeOrder(userId, adresseLivraison, shippingCost); // 👈 Ajouté
             CommandeDTO orderDto = commandeService.convertToDto(order);
             return ResponseEntity.ok(new ApiResponse("Item Order Success", orderDto));
         } catch (Exception e) {

@@ -69,7 +69,12 @@ const Products = () => {
                             <h3 className="text-md font-semibold text-gray-800">{prod.name}</h3>
                             <p className="text-teal-500 font-bold text-sm mt-1">{prod.prix} DH</p>
                             <p className="text-sm text-gray-600 line-clamp-3 h-[60px] overflow-hidden">{prod.description}</p>
-                            <p className="text-green-600 font-semibold text-xs mt-2">IN STOCK</p>
+                            {prod.stockEpuise ? (
+                                <p className="text-red-500 font-semibold text-xs mt-2">STOCK ÉPUISÉ</p>
+                            ) : (
+                                <p className="text-green-600 font-semibold text-xs mt-2">EN STOCK</p>
+                            )}
+
                             <ul className="text-xs text-gray-600 mt-2 space-y-1">
                                 <li>✓ LIVRAISON PARTOUT AU MAROC</li>
                                 <li>✓ FLEXIBILITÉ DE PAIEMENT</li>
@@ -77,11 +82,15 @@ const Products = () => {
                             </ul>
                             <button
                                 onClick={() => handleAddToCart(prod.id)}
-                                className="group mt-4 w-full bg-teal-400 hover:bg-green-400 text-white py-2 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300"
+                                className={`group mt-4 w-full py-2 rounded text-sm flex items-center justify-center space-x-2 transition-all duration-300
+        ${prod.stockEpuise ? 'bg-red-400 cursor-not-allowed text-white' : 'bg-teal-400 hover:bg-green-400 text-white'}`}
+                                disabled={prod.stockEpuise}
                             >
                                 <span>Ajouter au panier</span>
-                                <FaShoppingCart className="opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition duration-300" />
+                                <FaShoppingCart
+                                    className={`transition duration-300 ${prod.stockEpuise ? 'opacity-0' : 'opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0'}`}/>
                             </button>
+
                         </div>
                     </div>
                 ))}

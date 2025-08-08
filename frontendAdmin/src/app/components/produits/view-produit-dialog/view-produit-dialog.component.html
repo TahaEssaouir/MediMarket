@@ -9,9 +9,13 @@
 
         <div class="produit-info">
             <h3 class="produit-name">{{ produit.name }}</h3>
-            <p class="produit-description"><strong>Description :</strong> {{ produit.description }}</p>
-            <p class="produit-prix"><strong>Prix :</strong> {{ produit.prix }} DH</p>
-            <p class="produit-quantite"><strong>Quantité :</strong> {{ produit.quantite }}</p>
+            <p class="produit-description"><strong class="produit-t-description">Description :</strong> {{ produit.description }}</p>
+            <p class="produit-prix"><strong class="produit-t-prix">Prix :</strong> {{ produit.prix }} DH</p>
+            <p class="produit-quantite"><strong class="produit-t-quantite">Quantité :</strong> {{ produit.quantite }}</p>
+            <p class="produit-categorie" *ngIf="produit?.categorie as cat">
+                <strong>Catégorie :</strong>
+                <span class="chip">{{ cat.nomCategorie }}</span>
+            </p>
         </div>
     </div>
 </mat-dialog-content>

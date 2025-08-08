@@ -57,6 +57,9 @@ export const exportToPDF = async (user, order) => {
     cursorY = doc.lastAutoTable.finalY + 10;
 
     // Infos commande
+    const fraisLivraison = order.fraisLivraison || 0;
+    const totalTTC = Number(order.totalAmount) + Number(fraisLivraison);
+
     doc.autoTable({
         startY: cursorY,
         theme: "grid",
@@ -66,7 +69,9 @@ export const exportToPDF = async (user, order) => {
             ["Date", order.orderDate],
             ["Statut", order.statut],
             ["Adresse Livraison", order.adresseLivraison || "N/A"],
-            ["Montant Total", `${order.totalAmount} DH`],
+            ["Sous-total", `${order.totalAmount.toFixed(2)} DH`],
+            ["Frais de livraison", `${fraisLivraison.toFixed(2)} DH`],
+            ["Total TTC", `${totalTTC.toFixed(2)} DH`],
         ],
         styles: { halign: "left", fontSize: 11 },
         headStyles: { fillColor: [33, 150, 243], textColor: 255 },

@@ -5,6 +5,12 @@ export interface Produit {
   prix: number;
   quantite: number;
   icon: string;
+  categorie?: CategorieLite;
+}
+
+export interface CategorieLite {
+  id: number;
+  nomCategorie: string;
 }
 
 export interface ProduitResponse {

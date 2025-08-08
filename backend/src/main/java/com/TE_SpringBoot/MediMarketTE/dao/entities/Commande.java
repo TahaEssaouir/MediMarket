@@ -26,6 +26,7 @@ public class Commande {
     @Enumerated(EnumType.STRING)
     private StatutCommande statut; //EN ATTENTE, PAYÉ, EXPÉDIÉ, LIVRÉ, ANNULÉE
     private String adresseLivraison;
+    private Double fraisLivraison;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId")  // Référence l'id de l'user

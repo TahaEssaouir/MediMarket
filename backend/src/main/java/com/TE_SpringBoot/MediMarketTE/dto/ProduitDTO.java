@@ -16,7 +16,7 @@ public class ProduitDTO {
     private String name;
     private String description;
     private BigDecimal prix;
-    private Integer  quantite;
+    private Integer quantite;
     @JsonIgnore
     private byte[] iconData;
     @JsonIgnore
@@ -27,5 +27,9 @@ public class ProduitDTO {
     private UserProduitDTO userProduit;
     private CategorieDTO categorie;
     // private UserDTO user;
+
+    //stock
+    private boolean stockEpuise;
+
 
 }

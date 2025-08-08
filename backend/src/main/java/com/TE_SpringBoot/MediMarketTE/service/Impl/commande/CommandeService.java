@@ -37,9 +37,9 @@ public class CommandeService implements ICommandeService {
 
     @Transactional
     @Override
-    public Commande placeOrder(Long userId, String adresseLivraison) {
+    public Commande placeOrder(Long userId, String adresseLivraison, Double fraisLivraison) {
         Panier panier = cartService.getCartByUserId(userId);
-        Commande commande = createOrder(panier, adresseLivraison);
+        Commande commande = createOrder(panier, adresseLivraison, fraisLivraison);
         List<LigneCommande> orderItemList = createOrderItems(commande, panier);
         commande.setLigneCommandes(new HashSet<>(orderItemList));
         commande.setTotalAmount(calculateTotalAmount(orderItemList));
@@ -56,14 +56,16 @@ public class CommandeService implements ICommandeService {
     }
 
     // 🔧 Méthode modifiée pour inclure l'adresse de livraison
-    private Commande createOrder(Panier panier, String adresseLivraison) {
+    private Commande createOrder(Panier panier, String adresseLivraison, Double fraisLivraison) {
         Commande order = new Commande();
         order.setUser(panier.getUser());
         order.setStatut(StatutCommande.EN_ATTENTE);
         order.setOrderDate(LocalDate.now());
-        order.setAdresseLivraison(adresseLivraison); // Correction ici
+        order.setAdresseLivraison(adresseLivraison);
+        order.setFraisLivraison(fraisLivraison != null ? fraisLivraison : 0.0); // fallback
         return order;
     }
+
 
     @Override
     public CommandeDTO getOrder(Long commandeId) {

@@ -39,6 +39,7 @@ import { CommandesComponent } from './components/commande/commandes/commandes.co
 import { NgxPaginationModule } from 'ngx-pagination';
 import {MatBadgeModule} from "@angular/material/badge";
 import { CommandeDetailDialogComponent } from './components/commande/commande-detail-dialog/commande-detail-dialog.component';
+import {MatSelect, MatSelectModule} from "@angular/material/select";
 
 
 
@@ -64,9 +65,9 @@ import { CommandeDetailDialogComponent } from './components/commande/commande-de
 
     
   ],
-    
 
-  imports: [
+
+    imports: [
         BrowserModule,
         BrowserAnimationsModule,
         HttpClientModule,
@@ -87,10 +88,11 @@ import { CommandeDetailDialogComponent } from './components/commande/commande-de
         MatInputModule,
         MatDialogModule,
         ReactiveFormsModule,
-      MatGridListModule,
-      NgxPaginationModule,
-      MatBadgeModule,
-        
+        MatGridListModule,
+        NgxPaginationModule,
+        MatBadgeModule,
+        MatSelectModule,
+
     ],
    providers: [
     provideHttpClient(withInterceptors([authInterceptor])),

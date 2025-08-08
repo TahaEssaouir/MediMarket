@@ -1,43 +1,77 @@
 <h2 mat-dialog-title class="dialog-title">
-    <mat-icon>receipt_long</mat-icon>
-    Détails de la commande #{{ data.id }}
+    <div class="dialog-title-left">
+        <mat-icon>receipt_long</mat-icon>
+        <span>Détails de la commande</span>
+        <span class="order-id">#{{ data.id }}</span>
+    </div>
+
 </h2>
 
+
 <mat-dialog-content class="dialog-content glass-card">
-    <section class="section">
+    <!-- 👤 Informations Client -->
+    <section class="section client-info-card">
         <h3><mat-icon>person</mat-icon> Informations du client</h3>
-        <p><strong>Nom complet:</strong> {{ userData?.fullName }}</p>
-        <p><strong>Email :</strong> {{ userData?.email }}</p>
-        <p><strong>Téléphone :</strong> {{ userData?.phone }}</p>
-        <p><strong>ID utilisateur :</strong> {{ userData?.id }}</p>
+        <div class="client-info-grid">
+            <div class="info-box">
+                <span class="label">👤 Nom complet :</span>
+                <span class="value">{{ userData?.fullName }}</span>
+            </div>
+            <div class="info-box">
+                <span class="label">📧 Email :</span>
+                <span class="value">{{ userData?.email }}</span>
+            </div>
+            <div class="info-box">
+                <span class="label">📞 Téléphone :</span>
+                <span class="value">{{ userData?.phone }}</span>
+            </div>
+            <div class="info-box">
+                <span class="label">🆔 ID utilisateur :</span>
+                <span class="value">{{ userData?.id }}</span>
+            </div>
+        </div>
     </section>
 
-    <section class="section">
+
+    <!-- 📦 Informations Commande -->
+    <section class="section card-section">
         <h3><mat-icon>info</mat-icon> Informations de la commande</h3>
-        <p><strong>Date :</strong> {{ data.orderDate }}</p>
-        <p><strong>Statut :</strong>
-            <span class="badge {{ normalizeStatutClass(data.statut) }}">{{ data.statut }}</span>
-        </p>
-        <p><strong>Adresse :</strong> {{ data.adresseLivraison }}</p>
-        <p><strong>Total :</strong> <span class="price">{{ data.totalAmount?.toFixed(2) }} Dh</span></p>
+        <div class="grid-info">
+            <p><strong>📅 Date :</strong> {{ data.orderDate }}</p>
+            <p><strong>🚚 Adresse :</strong> {{ data.adresseLivraison }}</p>
+            <p><strong>📌 Statut :</strong>
+                <span class="badge {{ normalizeStatutClass(data.statut) }}">{{ data.statut }}</span>
+            </p>
+        </div>
+
+        <div class="amount-summary">
+            <div><span>Sous-total</span><span>{{ data.totalAmount?.toFixed(2) }} Dh</span></div>
+            <div><span>Frais de livraison</span><span>{{ data.fraisLivraison || 0 }} Dh</span></div>
+            <div class="total-ttc"><span>Total TTC</span><span>
+        {{ (data.totalAmount + (data.fraisLivraison || 0)) | number: '1.2-2' }} Dh</span></div>
+        </div>
     </section>
 
-    <section class="section">
+    <!-- 🛒 Produits -->
+    <section class="section card-section">
         <h3><mat-icon>shopping_cart</mat-icon> Produits commandés</h3>
         <ul class="product-list">
             <li *ngFor="let item of data.items" class="product-item">
-                <div class="product-name">{{ item.productName }}</div>
-                <div class="product-info">Quantité : {{ item.quantity }}</div>
-                <div class="product-info">Prix : <span class="price">{{ item.price?.toFixed(2) }} Dh</span></div>
+                <div>
+                    <div class="product-name">{{ item.productName }}</div>
+                    <div class="product-info">Quantité : {{ item.quantity }}</div>
+                </div>
+                <div class="product-price">
+                    <span>{{ item.price?.toFixed(2) }} Dh</span>
+                </div>
             </li>
         </ul>
-
     </section>
-
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-    <button mat-raised-button color="primary" class="pill-button btn-cancel" mat-dialog-close>
-        <mat-icon>cancel</mat-icon>  Fermer
+    <button mat-raised-button class="pill-button btn-cancel" mat-dialog-close>
+        <mat-icon>cancel</mat-icon> Fermer
     </button>
 </mat-dialog-actions>
+

@@ -119,14 +119,23 @@ public class ProduitService implements IProduitService {
 
 
 
-    public Response1 updateProduitWithImage(Long produitId, String name, String description, BigDecimal prix, Integer quantite, MultipartFile icon) throws IOException {
+    public Response1 updateProduitWithImage(Long produitId, String name, String description,
+                                            BigDecimal prix, Integer quantite, MultipartFile icon,
+                                            Long categorieId) throws IOException {
         Response1 response = new Response1();
-        Produit produit = produitRepository.findById(produitId).orElseThrow(() -> new OurExeption("Produit not found"));
+        Produit produit = produitRepository.findById(produitId)
+                .orElseThrow(() -> new OurExeption("Produit not found"));
 
         if (name != null) produit.setName(name);
         if (description != null) produit.setDescription(description);
         if (prix != null) produit.setPrix(prix);
         if (quantite != null) produit.setQuantite(quantite);
+
+        if (categorieId != null) {
+            Categorie categorie = categorieRepository.findById(categorieId)
+                    .orElseThrow(() -> new OurExeption("Categorie not found"));
+            produit.setCategorie(categorie);
+        }
 
         if (icon != null && !icon.isEmpty()) {
             String uniqueFileName = saveFileToDisk(icon, name.trim());
@@ -140,6 +149,7 @@ public class ProduitService implements IProduitService {
         response.setProduit(produitDTO);
         return response;
     }
+
 
 
 //    @Override
@@ -266,18 +276,26 @@ public class ProduitService implements IProduitService {
 
     @Override
     public ProduitDTO convertToDto(Produit product) {
-        //Mappage entre objet product et objet productDTO
-        //on utilise ModelMapper pour convertir l'objet product de type Product en un nouvel objet productDto de type ProductDto
-        //Syntaxe Générale de ModelMapper
-        //T targetObject = modelMapper.map(sourceObject, TargetClass.class);
-        //Correspondance directe : Pour que le mappage automatique fonctionne correctement, il est conseillé que les noms des attributs dans les deux classes soient identiques
+
         ProduitDTO productDto= modelMapper.map(product, ProduitDTO.class);
-     //   List<Image> images= imageRepository.findByProductId(product.getId());
-        //stream().map(...) est très utile pour transformer les éléments d'une collection en appliquant une fonction de transformation
-      //  List<ImageDto> imageDtos= images.stream().map(image -> modelMapper.map(image,ImageDto.class)).toList();
-     //   productDto.setImages(imageDtos);
+        productDto.setStockEpuise(product.isOutOfStock());
         return productDto;
-
-
     }
+
+
+//    public ProduitDTO convertToDto(Produit product) {
+//        //Mappage entre objet product et objet productDTO
+//        //on utilise ModelMapper pour convertir l'objet product de type Product en un nouvel objet productDto de type ProductDto
+//        //Syntaxe Générale de ModelMapper
+//        //T targetObject = modelMapper.map(sourceObject, TargetClass.class);
+//        //Correspondance directe : Pour que le mappage automatique fonctionne correctement, il est conseillé que les noms des attributs dans les deux classes soient identiques
+//        ProduitDTO productDto= modelMapper.map(product, ProduitDTO.class);
+//        productDto.setStockEpuise(product.isOutOfStock()); // 👈 ajouter ça
+//        //   List<Image> images= imageRepository.findByProductId(product.getId());
+//        //stream().map(...) est très utile pour transformer les éléments d'une collection en appliquant une fonction de transformation
+//        //  List<ImageDto> imageDtos= images.stream().map(image -> modelMapper.map(image,ImageDto.class)).toList();
+//        //   productDto.setImages(imageDtos);
+//        return productDto;
+//
+//    }
 }

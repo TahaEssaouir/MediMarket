@@ -32,7 +32,7 @@ public class MediMarketTeApplication {
 
 			}
 
-			if(userRepository.findByEmail("Ahmed@gmail.com").isEmpty()) {
+			/*if(userRepository.findByEmail("Ahmed@gmail.com").isEmpty()) {
 			User user1 = new User();
 			user1.setFullName("Essaouir Ahmed");
 			user1.setEmail("Ahmed@gmail.com");
@@ -50,7 +50,7 @@ public class MediMarketTeApplication {
 				user2.setPhone("065057165");
 				user2.setRole(Role.FOURNISSEUR);
 				userRepository.save(user2);
-			}
+			}*/
 
 		};
 	}

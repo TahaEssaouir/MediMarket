@@ -37,4 +37,10 @@ public class Produit {
     @JoinColumn(name ="categorieId")
     private Categorie categorie;
 
+    //stock
+    public boolean isOutOfStock() {
+        return this.quantite == null || this.quantite <= 0;
+    }
+
+
 }

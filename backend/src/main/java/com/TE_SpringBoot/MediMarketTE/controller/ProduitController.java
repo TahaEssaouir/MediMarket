@@ -127,9 +127,9 @@ public class ProduitController {
                                                             @RequestParam("description") String description,
                                                             @RequestParam("prix") BigDecimal prix,
                                                             @RequestParam("quantite") Integer quantite,
-                                                            @RequestParam("icon") MultipartFile icon) throws IOException {
-        // créer une méthode spéciale dans ProduitService pour mettre à jour aussi l’image
-        Response1 response = produitService.updateProduitWithImage(produitId, name, description, prix, quantite, icon);
+                                                            @RequestParam(value = "icon", required = false) MultipartFile icon,
+                                                            @RequestParam(value = "categorieId", required = false) Long categorieId) throws IOException {
+        Response1 response = produitService.updateProduitWithImage(produitId, name, description, prix, quantite, icon, categorieId);
         return ResponseEntity.ok(response);
     }
 
