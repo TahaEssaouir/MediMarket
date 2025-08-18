@@ -1,0 +1,256 @@
+/* Palette (CSS variables) */
+:root {
+    --bg: #ffffff;
+    --surface: #0b1221; /* header gradient base */
+    --text: #0f172a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --ring: #14b8a6;
+    --ring-2: #22c55e;
+    --chip: #0ea5e9;
+
+    --shadow-lg: 0 12px 30px rgba(2, 6, 23, .15);
+    --shadow-md: 0 6px 18px rgba(2, 6, 23, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1221;
+        --surface: #0b1221;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --border: #e30f0f;
+        --ring: #22d3ee;
+        --ring-2: #34d399;
+        --chip: #38bdf8;
+
+        --shadow-lg: 0 18px 40px rgba(0,0,0,.55);
+        --shadow-md: 0 10px 24px rgba(0,0,0,.45);
+    }
+}
+
+/* Dialog container */
+:host ::ng-deep .mat-mdc-dialog-surface {
+    border-radius: 16px !important;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Title */
+:host ::ng-deep .mdc-dialog__title {
+    position: relative;
+    padding: 18px 24px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .2px;
+    background:
+            radial-gradient(1200px 240px at -10% -20%, rgba(20,184,166,.25), transparent 35%),
+            radial-gradient(900px 200px at 120% -10%, rgba(34,197,94,.25), transparent 35%),
+            linear-gradient(135deg, #0ea5e9 0%, #14b8a6 40%, #10b981 100%);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.12);
+}
+
+/* Content wrapper */
+.docs {
+    max-height: 70vh;
+    overflow: auto;
+    padding: 16px 20px;
+    background:
+            radial-gradient(1000px 300px at 0% 0%, rgba(14,165,233,.05), transparent 35%),
+            radial-gradient(1000px 300px at 100% 0%, rgba(16,185,129,.05), transparent 35%);
+}
+
+/* Grid responsive */
+.docs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+@media (min-width: 700px) {
+    .docs { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+    .docs { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Card document */
+.doc {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(255,255,255,.7);
+    backdrop-filter: saturate(150%) blur(4px);
+    padding: 12px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    box-shadow: var(--shadow-md);
+}
+@media (prefers-color-scheme: dark) {
+    .doc { background: rgba(182, 198, 250, 0.35); }
+}
+.doc:hover {
+    transform: translateY(-2px);
+    border-color: rgba(20,184,166,.35);
+    box-shadow: 0 12px 26px rgba(20,184,166,.18);
+}
+
+/* En‑tête du doc */
+.doc-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.doc-head .label {
+    margin-right: auto;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.doc-head .label::before {
+    content: "◆";
+    color: var(--chip);
+    font-size: 10px;
+    transform: translateY(-1px);
+}
+
+/* Liens actions */
+.doc-head a {
+    font-size: 12.5px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all .2s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,.15);
+}
+
+.doc-head a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,.25);
+}
+
+.doc-head a + a {
+    color: var(--ring-2);
+    border-color: rgba(34,197,94,.35);
+}
+.doc-head a + a:hover {
+    background: rgba(34,197,94,.1);
+    border-color: rgba(34,197,94,.6);
+}
+
+/* Prévisualisation image */
+.preview {
+    position: relative;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(0deg, rgba(2,6,23,.03), rgba(2,6,23,.03));
+}
+.preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scale(1.002);
+    transition: transform .25s ease, filter .25s ease;
+}
+.preview:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.08) contrast(1.02);
+}
+
+/* Fichiers non-images */
+.file {
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background:
+            repeating-linear-gradient(
+                    45deg,
+                    rgba(2,6,23,.03) 0 8px,
+                    rgba(2,6,23,.06) 8px 16px
+            );
+}
+
+/* État vide */
+.muted {
+    color: var(--muted);
+    text-align: center;
+    padding: 18px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* Actions (footer) */
+:host ::ng-deep .mdc-dialog__actions {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(2,6,23,.02), transparent 40%);
+}
+:host ::ng-deep .mdc-button--outlined {
+    --mdc-outlined-button-label-text-color: var(--text);
+    --mdc-outlined-button-outline-color: rgba(2,6,23,.15);
+    border-radius: 12px !important;
+    padding: 0 16px !important;
+}
+
+/* Scrollbar custom (Chrome/Edge) */
+.docs::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+.docs::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0ea5e9, #10b981);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.docs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Animation d’apparition douce */
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(6px) scale(.99); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+.doc { animation: popIn .24s ease both; }
+
+/* Petit skeleton si besoin (ajoute .skeleton sur .preview) */
+.preview.skeleton {
+    position: relative;
+    overflow: hidden;
+}
+.preview.skeleton::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+            linear-gradient(
+                    100deg,
+                    transparent 0%,
+                    rgba(255,255,255,.35) 30%,
+                    transparent 60%
+            );
+    animation: shimmer 1.1s infinite linear;
+}
+@keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100%);  }
+}
+
+
+.btn-cancel {
+    background-color: #fbcccc;
+    color: #b91c1c;
+}
+
+.btn-cancel:hover {
+    background-color: #fdbaba;
+    transform: scale(1.05);
+
+}

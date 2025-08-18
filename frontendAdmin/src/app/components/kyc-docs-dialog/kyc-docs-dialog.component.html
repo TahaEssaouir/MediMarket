@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Documents KYC</h2>
+<mat-dialog-content class="docs">
+    <ng-container *ngIf="data.docs?.length; else empty">
+        <div class="doc" *ngFor="let d of data.docs">
+            <div class="doc-head">
+                <span class="label">{{ d.label }}</span>
+                <a [href]="d.url" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+
+            <div class="preview" *ngIf="isImage(d.url); else fileIcon">
+                <img [src]="d.url" alt="{{ d.label }}" />
+            </div>
+            <ng-template #fileIcon>
+                <div class="file">
+                    Aperçu non disponible (PDF/Autre). Utilisez “Ouvrir” ou “Télécharger”.
+                </div>
+            </ng-template>
+        </div>
+    </ng-container>
+    <ng-template #empty>
+        <div class="muted">Aucun document KYC disponible.</div>
+    </ng-template>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-raised-button class="pill-button btn-cancel"  (click)="dialogRef.close()">
+        <mat-icon>cancel</mat-icon> Fermer</button>
+</mat-dialog-actions>

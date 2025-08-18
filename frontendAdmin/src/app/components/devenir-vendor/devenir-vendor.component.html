@@ -1,39 +1,92 @@
+<!-- src/app/admin/devenir-vendor/devenir-vendor.component.html -->
 <mat-card>
-    <h2 >Demandes pour devenir Fournisseur</h2>
+    <h2>Demandes pour devenir Fournisseur</h2>
 
-    <table mat-table [dataSource]="requests" class="fournisseur-table" *ngIf="requests.length > 0">
+    <div *ngIf="loading" class="loading">Chargement…</div>
 
-        <ng-container matColumnDef="userId">
-            <th mat-header-cell *matHeaderCellDef> userId </th>
-            <td mat-cell *matCellDef="let req"> {{ req.userId }} </td>
+    <table
+            mat-table
+            [dataSource]="requests"
+            class="fournisseur-table"
+            *ngIf="!loading && requests.length > 0"
+    >
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> Demande # </th>
+            <td mat-cell *matCellDef="let req"> {{ req.id }} </td>
         </ng-container>
 
-        <ng-container matColumnDef="fullName">
-            <th mat-header-cell *matHeaderCellDef> Nom complet </th>
-            <td mat-cell *matCellDef="let req"> {{ req.fullName }} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="email">
-            <th mat-header-cell *matHeaderCellDef> Email </th>
-            <td mat-cell *matCellDef="let req"> {{ req.email }} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="phone">
-            <th mat-header-cell *matHeaderCellDef> Phone </th>
-            <td mat-cell *matCellDef="let req"> {{ req.phone }} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="createdAt">
-            <th mat-header-cell *matHeaderCellDef> createdAt </th>
-            <td mat-cell *matCellDef="let req"> {{ req.createdAt }} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="action">
-            <th mat-header-cell *matHeaderCellDef> Action </th>
+        <!-- User -->
+        <ng-container matColumnDef="user">
+            <th mat-header-cell *matHeaderCellDef> Utilisateur </th>
             <td mat-cell *matCellDef="let req">
-                <button class="btn btn-outline-accepter"  mat-raised-button color="primary" (click)="acceptRequest(req.userId)">
-                    Accepter
-                </button>
+                <div class="user-col">
+                    <div class="name">{{ req.fullName }}</div>
+                    <div class="muted">{{ req.email }}</div>
+                    <div class="muted">{{ req.phone }}</div>
+                </div>
+            </td>
+        </ng-container>
+
+        <!-- Type -->
+        <ng-container matColumnDef="vendorType">
+            <th mat-header-cell *matHeaderCellDef> Type </th>
+            <td mat-cell *matCellDef="let req">
+        <span class="chip" [ngClass]="req.vendorType === 'ENTREPRISE' ? 'chip-ent' : 'chip-part'">
+          {{ req.vendorType }}
+        </span>
+            </td>
+        </ng-container>
+
+        <!-- Company -->
+        <ng-container matColumnDef="company">
+            <th mat-header-cell *matHeaderCellDef> Entreprise </th>
+            <td mat-cell *matCellDef="let req">
+                <div *ngIf="req.vendorType === 'ENTREPRISE'; else noCompany">
+                    <div class="name">{{ req.companyName || '—' }}</div>
+                    <div class="muted">{{ req.companyAddress || '—' }}</div>
+                    <div class="muted">{{ req.website || '—' }}</div>
+                    <div class="muted">ICE: {{ req.ice || '—' }} · RC: {{ req.rc || '—' }}</div>
+                </div>
+                <ng-template #noCompany>
+                    <span class="muted">Particulier</span>
+                </ng-template>
+            </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef> Statut </th>
+            <td mat-cell *matCellDef="let req">
+        <span class="badge" [ngClass]="req.status">
+          {{ req.status }}
+        </span>
+                <div class="muted" *ngIf="req.adminNote">Note: {{ req.adminNote }}</div>
+            </td>
+        </ng-container>
+
+        <!-- Created -->
+        <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef> Créée le </th>
+            <td mat-cell *matCellDef="let req"> {{ req.createdAt | date:'yyyy-MM-dd HH:mm' }} </td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let req">
+                <div class="btn-row">
+                    <button mat-stroked-button color="primary" (click)="viewDocs(req)">Voir documents</button>
+                    <button mat-button color="accent" (click)="markUnderReview(req)" [disabled]="req.status!=='PENDING'">
+                        Mettre en revue
+                    </button>
+                    <button mat-raised-button color="primary" (click)="approve(req)" [disabled]="req.status==='APPROVED'">
+                        Approuver
+                    </button>
+                    <button mat-raised-button color="warn" (click)="reject(req)" [disabled]="req.status==='REJECTED'">
+                        Rejeter
+                    </button>
+                </div>
             </td>
         </ng-container>
 
@@ -41,5 +94,5 @@
         <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
 
-    <p *ngIf="requests.length === 0">Aucune demande pour le moment.</p>
+    <p *ngIf="!loading && requests.length === 0">Aucune demande pour le moment.</p>
 </mat-card>

@@ -40,6 +40,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import {MatBadgeModule} from "@angular/material/badge";
 import { CommandeDetailDialogComponent } from './components/commande/commande-detail-dialog/commande-detail-dialog.component';
 import {MatSelect, MatSelectModule} from "@angular/material/select";
+import { KycDocsDialogComponent } from './components/kyc-docs-dialog/kyc-docs-dialog.component';
 
 
 
@@ -61,7 +62,8 @@ import {MatSelect, MatSelectModule} from "@angular/material/select";
     MainLayoutComponent,
     DevenirVendorComponent,
     CommandesComponent,
-    CommandeDetailDialogComponent
+    CommandeDetailDialogComponent,
+    KycDocsDialogComponent
 
     
   ],

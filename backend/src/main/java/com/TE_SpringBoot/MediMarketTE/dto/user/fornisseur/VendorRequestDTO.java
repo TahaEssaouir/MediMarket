@@ -1,4 +1,4 @@
-package com.TE_SpringBoot.MediMarketTE.dto.user;
+package com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

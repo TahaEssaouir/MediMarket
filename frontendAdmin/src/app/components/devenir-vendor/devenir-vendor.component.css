@@ -1,33 +1,35 @@
+/* src/app/admin/devenir-vendor/devenir-vendor.component.css */
 mat-card {
     padding: 30px;
     margin: 30px auto;
-    max-width: 1000px;
+    max-width: 1200px;
     background: #ffffff;
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
-
 mat-card h2 {
-    font-size: 35px;
-    font-weight: 600;
+    font-size: 28px;
+    font-weight: 700;
     color: #023b93;
-    margin: 0;
     text-align: center;
-    margin-bottom: 30px;
+    margin: 0 0 20px;
+}
+.loading {
+    text-align: center;
+    padding: 16px;
+    color: #555;
 }
 
-/* Table styling */
 .fournisseur-table {
     width: 100%;
     border-collapse: collapse;
     background: white;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-top: 12px;
     font-family: 'Segoe UI', sans-serif;
 }
-
 .fournisseur-table th {
     background-color: #f1f5f9;
     font-weight: 600;
@@ -35,62 +37,46 @@ mat-card h2 {
     text-align: left;
     border-bottom: 1px solid #ddd;
 }
-
 .fournisseur-table td {
     padding: 12px 15px;
     border-bottom: 1px solid #eee;
     font-size: 15px;
 }
-
 .fournisseur-table tr:hover {
     background-color: #f9fafb;
 }
 
-.btn-outline-accepter {
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-weight: 500;
-    background-color: #d1fae5;
-    color: #047857;
-    border: none;
-    transition: all 0.2s ease;
+.user-col .name { font-weight: 600; }
+.muted { color: #6b7280; font-size: 12px; }
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.badge.PENDING { background:#fff7ed; color:#c2410c; border:1px solid #fdba74; }
+.badge.UNDER_REVIEW { background:#ecfeff; color:#0369a1; border:1px solid #67e8f9; }
+.badge.APPROVED { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; }
+.badge.REJECTED { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+
+.chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.chip-ent { background:#eef2ff; color:#3730a3; }
+.chip-part { background:#f1f5f9; color:#0f172a; }
+
+.btn-row {
+    display:flex;
+    gap:8px;
+    flex-wrap: wrap;
 }
 
-.btn-outline-accepter:hover {
-    background-color: #a7f3d0;
-    color: #065f46;
+@media (max-width: 900px) {
+    mat-card { padding: 20px; }
+    mat-card h2 { font-size: 22px; }
+    .fournisseur-table td, .fournisseur-table th { font-size: 13px; }
 }
-
-/* Bouton styling */
-.btn.btn-outline-accepter {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(to right, #22c55e, #0ea5e9);
-    color: white;
-    font-weight: bold;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.3s;
-}
-.btn.btn-outline-accepter:hover {
-    background: linear-gradient(to right, #16a34a, #0284c7);
-    transform: scale(1.03);
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-    .mat-header-cell, .mat-cell {
-        padding: 8px;
-        font-size: 13px;
-    }
-
-    mat-card h2 {
-        font-size: 20px;
-    }
-}
-
-
-
-
