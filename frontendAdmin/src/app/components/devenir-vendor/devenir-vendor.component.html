@@ -1,5 +1,239 @@
-<!-- src/app/admin/devenir-vendor/devenir-vendor.component.html -->
 <mat-card>
+    <h2>Demandes pour devenir Fournisseur</h2>
+
+    <div *ngIf="loading" class="loading">Chargement…</div>
+
+    <!-- ===== Section : À traiter (toutes les NON TRAITÉES) ===== -->
+    <section *ngIf="!loading">
+        <div class="section-head">
+            <h3 class="section-title">
+                À traiter :
+                <span class="counter" [class.ok]="toProcess.length>0">{{ toProcess.length }}</span>
+            </h3>
+        </div>
+
+        <table mat-table [dataSource]="pagedToProcess" class="fournisseur-table" *ngIf="toProcess.length; else noneToProcess">
+            <!-- colonnes réutilisées -->
+            <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef>Demande #</th>
+                <td mat-cell *matCellDef="let req">{{ req.id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="user">
+                <th mat-header-cell *matHeaderCellDef>Utilisateur</th>
+                <td mat-cell *matCellDef="let req">
+                    <div class="user-col">
+                        <div class="name">{{ req.fullName }}</div>
+                        <div class="muted">{{ req.email }}</div>
+                        <div class="muted">{{ req.phone }}</div>
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="vendorType">
+                <th mat-header-cell *matHeaderCellDef>Type</th>
+                <td mat-cell *matCellDef="let req">
+        <span class="chip" [ngClass]="req.vendorType === 'ENTREPRISE' ? 'chip-ent' : 'chip-part'">
+          {{ req.vendorType }}
+        </span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="company">
+                <th mat-header-cell *matHeaderCellDef>Entreprise</th>
+                <td mat-cell *matCellDef="let req">
+                    <div *ngIf="req.vendorType === 'ENTREPRISE'; else noCompany">
+                        <div class="name">{{ req.companyName || '—' }}</div>
+                        <div class="muted">{{ req.companyAddress || '—' }}</div>
+                        <div class="muted">{{ req.website || '—' }}</div>
+                        <div class="muted">ICE: {{ req.ice || '—' }} · RC: {{ req.rc || '—' }}</div>
+                    </div>
+                    <ng-template #noCompany><span class="muted">Particulier</span></ng-template>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Statut</th>
+                <td mat-cell *matCellDef="let req">
+                    <span class="badge" [ngClass]="req.status">{{ req.status }}</span>
+                    <div class="muted" *ngIf="req.adminNote">Note: {{ req.adminNote }}</div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+                <th mat-header-cell *matHeaderCellDef>Créée le</th>
+                <td mat-cell *matCellDef="let req">{{ req.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="action">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let req">
+
+                    <div class="btn-row actions">
+                        <button mat-stroked-button class="action-btn view" (click)="viewDocs(req)">
+                            Voir documents
+                        </button>
+                            <div class="btn-group">
+                            <button mat-raised-button  class="action-btn review"
+                                    (click)="markUnderReview(req)"
+                                    [disabled]="req.status !== 'PENDING'">
+                                Mettre en revue
+                            </button>
+
+                            <button mat-raised-button class="action-btn approve"
+                                    (click)="approve(req)">
+                                Approuver
+                            </button>
+
+                            <button mat-raised-button class="action-btn reject"
+                                    (click)="reject(req)">
+                                Rejeter
+                            </button>
+                            </div>
+
+                    </div>
+                </td>
+            </ng-container>
+
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <!-- Paginator À traiter -->
+        <nav *ngIf="tpTotalPages > 1" class="paginator">
+            <button class="pg-btn" [disabled]="tpPage===1" (click)="tpGoTo(1)">«</button>
+            <button class="pg-btn" [disabled]="tpPage===1" (click)="tpPrev()">‹</button>
+
+            <button
+                    *ngFor="let p of pages(tpTotalPages)"
+                    class="pg-page"
+                    [class.active]="p===tpPage"
+                    (click)="tpGoTo(p)">
+                {{ p }}
+            </button>
+
+            <button class="pg-btn" [disabled]="tpPage===tpTotalPages" (click)="tpNext()">›</button>
+            <button class="pg-btn" [disabled]="tpPage===tpTotalPages" (click)="tpGoTo(tpTotalPages)">»</button>
+        </nav>
+
+        <ng-template #noneToProcess>
+            <p class="muted muted-block">Aucune demande en attente.</p>
+        </ng-template>
+    </section>
+</mat-card>
+
+    <mat-card>
+    <!-- ===== Section : Historique (TRAITÉES : APPROVED / REJECTED) ===== -->
+    <section *ngIf="!loading" class="mt-28">
+        <div class="section-head">
+            <h3 class="section-title">
+                Historique des demandes traitées :
+                <span class="counter" [class.ok]="historyProcessed.length>0">{{ historyProcessed.length }}</span>
+            </h3>
+        </div>
+
+        <table mat-table [dataSource]="pagedHistoryProcessed" class="fournisseur-table" *ngIf="historyProcessed.length; else noneHistory">
+            <!-- mêmes colonnes que ci‑dessus -->
+            <ng-container matColumnDef="id">
+                <th mat-header-cell *matHeaderCellDef>Demande #</th>
+                <td mat-cell *matCellDef="let req">{{ req.id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="user">
+                <th mat-header-cell *matHeaderCellDef>Utilisateur</th>
+                <td mat-cell *matCellDef="let req">
+                    <div class="user-col">
+                        <div class="name">{{ req.fullName }}</div>
+                        <div class="muted">{{ req.email }}</div>
+                        <div class="muted">{{ req.phone }}</div>
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="vendorType">
+                <th mat-header-cell *matHeaderCellDef>Type</th>
+                <td mat-cell *matCellDef="let req">
+        <span class="chip" [ngClass]="req.vendorType === 'ENTREPRISE' ? 'chip-ent' : 'chip-part'">
+          {{ req.vendorType }}
+        </span>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="company">
+                <th mat-header-cell *matHeaderCellDef>Entreprise</th>
+                <td mat-cell *matCellDef="let req">
+                    <div *ngIf="req.vendorType === 'ENTREPRISE'; else noCompany2">
+                        <div class="name">{{ req.companyName || '—' }}</div>
+                        <div class="muted">{{ req.companyAddress || '—' }}</div>
+                        <div class="muted">{{ req.website || '—' }}</div>
+                        <div class="muted">ICE: {{ req.ice || '—' }} · RC: {{ req.rc || '—' }}</div>
+                    </div>
+                    <ng-template #noCompany2><span class="muted">Particulier</span></ng-template>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Statut</th>
+                <td mat-cell *matCellDef="let req">
+                    <span class="badge" [ngClass]="req.status">{{ req.status }}</span>
+                    <div class="muted" *ngIf="req.adminNote">Note: {{ req.adminNote }}</div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="createdAt">
+                <th mat-header-cell *matHeaderCellDef>Créée le</th>
+                <td mat-cell *matCellDef="let req">{{ req.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+            </ng-container>
+
+            <!-- (Option) Dans l’historique, on désactive les actions -->
+            <ng-container matColumnDef="action">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let req">
+                    <div class="btn-row">
+                        <button mat-stroked-button class="action-btn view"  (click)="viewDocs(req)">Voir documents</button>
+                        <button mat-raised-button disabled>Mettre en revue</button>
+                        <button mat-raised-button disabled>Approuver</button>
+                        <button mat-raised-button disabled>Rejeter</button>
+                    </div>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <!-- Paginator Historique -->
+        <nav *ngIf="hpTotalPages > 1" class="paginator">
+            <button class="pg-btn" [disabled]="hpPage===1" (click)="hpGoTo(1)">«</button>
+            <button class="pg-btn" [disabled]="hpPage===1" (click)="hpPrev()">‹</button>
+
+            <button *ngFor="let p of pages(hpTotalPages)"
+                    class="pg-page"
+                    [class.active]="p===hpPage"
+                    (click)="hpGoTo(p)">
+                {{ p }}
+            </button>
+
+            <button class="pg-btn" [disabled]="hpPage===hpTotalPages" (click)="hpNext()">›</button>
+            <button class="pg-btn" [disabled]="hpPage===hpTotalPages" (click)="hpGoTo(hpTotalPages)">»</button>
+        </nav>
+
+        <ng-template #noneHistory>
+            <p class="muted muted-block">Aucune demande traitée.</p>
+        </ng-template>
+    </section>
+
+    <!-- Si aucune donnée du tout -->
+    <p *ngIf="!loading && !toProcess.length && !historyProcessed.length">Aucune demande pour le moment.</p>
+
+</mat-card>
+
+
+
+<!-- devenir-vendor.component.html -->
+
+<!-- <mat-card>
     <h2>Demandes pour devenir Fournisseur</h2>
 
     <div *ngIf="loading" class="loading">Chargement…</div>
@@ -10,13 +244,11 @@
             class="fournisseur-table"
             *ngIf="!loading && requests.length > 0"
     >
-        <!-- ID -->
         <ng-container matColumnDef="id">
             <th mat-header-cell *matHeaderCellDef> Demande # </th>
             <td mat-cell *matCellDef="let req"> {{ req.id }} </td>
         </ng-container>
 
-        <!-- User -->
         <ng-container matColumnDef="user">
             <th mat-header-cell *matHeaderCellDef> Utilisateur </th>
             <td mat-cell *matCellDef="let req">
@@ -28,7 +260,6 @@
             </td>
         </ng-container>
 
-        <!-- Type -->
         <ng-container matColumnDef="vendorType">
             <th mat-header-cell *matHeaderCellDef> Type </th>
             <td mat-cell *matCellDef="let req">
@@ -38,7 +269,6 @@
             </td>
         </ng-container>
 
-        <!-- Company -->
         <ng-container matColumnDef="company">
             <th mat-header-cell *matHeaderCellDef> Entreprise </th>
             <td mat-cell *matCellDef="let req">
@@ -54,7 +284,6 @@
             </td>
         </ng-container>
 
-        <!-- Status -->
         <ng-container matColumnDef="status">
             <th mat-header-cell *matHeaderCellDef> Statut </th>
             <td mat-cell *matCellDef="let req">
@@ -65,13 +294,11 @@
             </td>
         </ng-container>
 
-        <!-- Created -->
         <ng-container matColumnDef="createdAt">
             <th mat-header-cell *matHeaderCellDef> Créée le </th>
             <td mat-cell *matCellDef="let req"> {{ req.createdAt | date:'yyyy-MM-dd HH:mm' }} </td>
         </ng-container>
 
-        <!-- Actions -->
         <ng-container matColumnDef="action">
             <th mat-header-cell *matHeaderCellDef> Actions </th>
             <td mat-cell *matCellDef="let req">
@@ -96,3 +323,4 @@
 
     <p *ngIf="!loading && requests.length === 0">Aucune demande pour le moment.</p>
 </mat-card>
+-->

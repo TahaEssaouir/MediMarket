@@ -1,3 +1,91 @@
+/* Palette (CSS variables) */
+:root {
+  --bg: #ffffff;
+  --surface: #0b1221; /* header gradient base */
+  --text: #0f172a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --ring: #14b8a6;
+  --ring-2: #22c55e;
+  --chip: #0ea5e9;
+
+  --shadow-lg: 0 12px 30px rgba(2, 6, 23, .15);
+  --shadow-md: 0 6px 18px rgba(2, 6, 23, .12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1221;
+    --surface: #0b1221;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #e30f0f;
+    --ring: #22d3ee;
+    --ring-2: #34d399;
+    --chip: #38bdf8;
+
+    --shadow-lg: 0 18px 40px rgba(0,0,0,.55);
+    --shadow-md: 0 10px 24px rgba(0,0,0,.45);
+  }
+}
+
+/* Dialog container */
+:host ::ng-deep .mat-mdc-dialog-surface {
+  border-radius: 16px !important;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Title */
+:host ::ng-deep .mdc-dialog__title {
+  position: relative;
+  padding: 18px 24px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .2px;
+  background:
+          radial-gradient(1200px 240px at -10% -20%, rgba(20,184,166,.25), transparent 35%),
+          radial-gradient(900px 200px at 120% -10%, rgba(34,197,94,.25), transparent 35%),
+          linear-gradient(135deg, #0ea5e9 0%, #14b8a6 40%, #10b981 100%);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.12);
+}
+
+:host ::ng-deep .mdc-dialog__title {
+  display: flex;
+  justify-content: center;   /* centre horizontalement */
+  align-items: center;       /* centre verticalement */
+  gap: 10px;                 /* espace entre l’icône et le texte */
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+
+/* Content wrapper */
+.docs {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 16px 20px;
+  background:
+          radial-gradient(1000px 300px at 0% 0%, rgba(14,165,233,.05), transparent 35%),
+          radial-gradient(1000px 300px at 100% 0%, rgba(16,185,129,.05), transparent 35%);
+}
+
+/* Grid responsive */
+.docs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 700px) {
+  .docs { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+  .docs { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/*Nouveau Produit
 .dialog-title {
   display: flex;
   align-items: center;
@@ -17,7 +105,7 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   padding: 20px 0;
-}
+}*/
 
 .full-width {
   width: 90%;
