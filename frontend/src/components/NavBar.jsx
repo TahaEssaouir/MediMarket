@@ -411,27 +411,39 @@ const NavBar = () => {
 
 
                     {/* LIENS NAVIGATION (desktop) */}
-                    <div className="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700">
+                    <div className="hidden md:flex items-center space-x-6 text-sm font-medium">
                         {[
-                            {label: "Accueil", to: "/"},
-                            {label: "Produits", to: "/products"},
-                            ...(isFournisseur ? [{label: "Ajouter Produit", to: "/ajouter-produit"}] : []),
-                            {label: "Blog", to: "/blog"}, // Add this line
-                            {/* {label: "FAQ", to: "/faq"},
-                            {label: "Contact", to: "/contact"},*/}
-
-                        ].map((link, idx) => (
+                            { label: "Accueil", to: "/" },
+                            { label: "Produits", to: "/products" },
+                            ...(isFournisseur ? [{ label: "Ajouter Produit", to: "/ajouter-produit" }] : []),
+                            { label: "Blog", to: "/blog" },
+                        ].map((link) => (
                             <NavLink
-                                key={idx}
+                                key={link.to}
                                 to={link.to}
-                                className="relative group hover:text-teal-600 transition duration-200"
+                                className={({ isActive }) =>
+                                    [
+                                        "relative group px-1 py-1 transition-colors",
+                                        isActive ? "text-teal-700 font-semibold" : "text-gray-700 hover:text-teal-600",
+                                    ].join(" ")
+                                }
                             >
-                                {link.label}
-                                <span
-                                    className="absolute left-0 -bottom-1 w-0 h-[2px] bg-teal-600 group-hover:w-full transition-all duration-300"></span>
+                                {({ isActive }) => (
+                                    <>
+                                        {link.label}
+                                        {/* barre d’underline : pleine si actif, animée au hover sinon */}
+                                        <span
+                                            className={[
+                                                "pointer-events-none absolute left-0 -bottom-1 h-[2px] bg-teal-600 transition-all duration-300",
+                                                isActive ? "w-full" : "w-0 group-hover:w-full",
+                                            ].join(" ")}
+                                        />
+                                    </>
+                                )}
                             </NavLink>
                         ))}
                     </div>
+
 
 
                     <div className="hidden md:flex ml-auto space-x-6 text-sm font-medium text-gray-600">

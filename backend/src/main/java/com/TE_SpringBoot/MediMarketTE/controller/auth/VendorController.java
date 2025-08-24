@@ -4,6 +4,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.user.admin.VendorRequestAdminDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorDecisionDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorRequestCreateDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorStatusView;
 import com.TE_SpringBoot.MediMarketTE.enums.VendorStatus;
 import com.TE_SpringBoot.MediMarketTE.service.fornisseur.VendorRequestService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
@@ -83,5 +84,11 @@ public class VendorController {
         return setStatus(id, d);
     }
 
+    /** Statut vendeur du user connecté : "NONE" | PENDING | UNDER_REVIEW | APPROVED | REJECTED */
+    @GetMapping("/my-status")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<VendorStatusView> myStatus() {
+        return ResponseEntity.ok(vendorRequestService.getMyStatus());
+    }
 
 }

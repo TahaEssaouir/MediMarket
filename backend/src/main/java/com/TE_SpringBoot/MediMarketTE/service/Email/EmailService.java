@@ -1,4 +1,4 @@
-package com.TE_SpringBoot.MediMarketTE.service;
+package com.TE_SpringBoot.MediMarketTE.service.Email;
 
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;

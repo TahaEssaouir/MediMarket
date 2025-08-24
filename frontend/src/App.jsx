@@ -22,6 +22,7 @@ import BlogPost from "./context/BlogPost.jsx";
 import Blog from "./context/Blog.jsx";
 import ForgotPassword from "./pages/auth/ForgotPassword.jsx";
 import ResetPassword from "./pages/auth/ResetPassword.jsx";
+import Contact from "./pages/Contact.jsx";
 
 const App = () => {
     return (
@@ -33,6 +34,7 @@ const App = () => {
                     <Route path="/products" element={<Products/>}/>
                     <Route path="/products/:id" element={<ProductDetails />} />
                     <Route path="/about" element={<About/>}/>
+                    <Route path="/contact" element={<Contact/>}/>
                     <Route path="/cart" element={<Cart/>}/>
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/register" element={<Register />} />

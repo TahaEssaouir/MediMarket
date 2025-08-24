@@ -15,4 +15,6 @@ public interface CommandeRepository extends JpaRepository<Commande, Long> {
       // Method to get orders placed today
       List<Commande> findByOrderDate(LocalDate orderDate);
 
+
+
 }

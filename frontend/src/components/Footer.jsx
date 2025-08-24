@@ -62,14 +62,14 @@ const Footer = () => {
                     </div>
 
                     {/* Liens - Menu */}
+                    {/* L {href: '/about', label: 'À propos'}, */}
                     <div>
                         <h4 className="text-lg font-semibold mb-3 border-b border-white pb-1">Menu</h4>
                         <ul className="space-y-2 text-sm">
                             {[
                                 {href: '/', label: 'Accueil'},
                                 {href: '/products', label: 'Boutique'},
-                                {href: '/about', label: 'À propos'},
-                                {href: '#', label: 'Contact'},
+                                {href: '/contact', label: 'Contact'},
                             ].map((item, index) => (
                                 <li key={index}>
                                     <a

@@ -2,7 +2,6 @@ package com.TE_SpringBoot.MediMarketTE.service.Impl;
 
 import com.TE_SpringBoot.MediMarketTE.dao.entities.User;
 import com.TE_SpringBoot.MediMarketTE.dao.repository.UserRepository;
-import com.TE_SpringBoot.MediMarketTE.dto.Commandes.UserCommandeDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.Response.Response1;
 import com.TE_SpringBoot.MediMarketTE.dto.auth.*;
 import com.TE_SpringBoot.MediMarketTE.dto.mapper.Mapper;
@@ -10,7 +9,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.user.UserGetDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.UserProduitDTO;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.exceptions.OurExeption;
-import com.TE_SpringBoot.MediMarketTE.service.EmailService;
+import com.TE_SpringBoot.MediMarketTE.service.Email.EmailService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.IUserService;
 import com.TE_SpringBoot.MediMarketTE.config.JWTService;
 import com.TE_SpringBoot.MediMarketTE.service.interfaces.panier.ICartService;

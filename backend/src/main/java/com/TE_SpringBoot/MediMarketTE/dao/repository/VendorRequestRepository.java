@@ -22,4 +22,7 @@ public interface VendorRequestRepository extends JpaRepository<VendorRequest, Lo
       order by vr.createdAt desc
     """)
     List<VendorRequest> findAllWithUserAndKycOrderByCreatedAtDesc();
+
+    Optional<VendorRequest> findFirstByUserOrderByCreatedAtDesc(User user);
+
 }

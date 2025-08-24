@@ -4,19 +4,36 @@ import { toast } from "react-toastify";
 import AccountDetails from "./AccountDetails";
 import { exportToPDF } from "../utils/exportToPDF.js";
 
+const backend = "http://localhost:9097";
+
+const vendorChipStyle = (status) => {
+    switch (status) {
+        case "PENDING":
+            return "bg-yellow-100 text-yellow-800 border border-yellow-300";
+        case "UNDER_REVIEW":
+            return "bg-blue-100 text-blue-800 border border-blue-300";
+        case "APPROVED":
+            return "bg-green-100 text-green-800 border border-green-300";
+        case "REJECTED":
+            return "bg-red-100 text-red-800 border border-red-300";
+        default: // NONE
+            return "bg-gray-100 text-gray-600 border border-gray-300";
+    }
+};
+
 const MonCompte = () => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("dashboard");
 
-    // filtres commandes
-    const [searchId, setSearchId] = useState("");
-    const [searchDate, setSearchDate] = useState("");
-
     // commandes & pagination
     const [orders, setOrders] = useState([]);
     const commandesParPage = 5;
     const [pageActuelle, setPageActuelle] = useState(1);
+
+    // filtres commandes
+    const [searchId, setSearchId] = useState("");
+    const [searchDate, setSearchDate] = useState("");
 
     // infos utilisateur (colonne droite)
     const [userFull, setUserFull] = useState(null);
@@ -25,16 +42,18 @@ const MonCompte = () => {
     const [kycOpen, setKycOpen] = useState(false);
     const [kycSubmitting, setKycSubmitting] = useState(false);
 
-    // --- NOUVEAU : type de vendeur ---
-    const [vendorType, setVendorType] = useState("PARTICULIER"); // "ENTREPRISE" | "PARTICULIER"
+    // --- type de vendeur ---
+    const [vendorType, setVendorType] = useState("PARTICULIER"); // ENTREPRISE | PARTICULIER
 
-    // champs KYC (data JSON)
+    // --- statut vendeur (NOUVEAU) ---
+    const [vendorStatus, setVendorStatus] = useState("NONE"); // NONE par défaut
+
+    // champs KYC
     const [companyName, setCompanyName] = useState("");
     const [companyAddress, setCompanyAddress] = useState("");
     const [website, setWebsite] = useState("");
     const [ice, setIce] = useState("");
     const [rc, setRc] = useState("");
-   // const [rib, setRib] = useState("");
 
     // fichiers KYC
     const [cinRecto, setCinRecto] = useState(null);
@@ -42,28 +61,41 @@ const MonCompte = () => {
     const [patenteFile, setPatenteFile] = useState(null);
     const [rcFile, setRcFile] = useState(null);
     const [iceDocFile, setIceDocFile] = useState(null);
-   // const [ribFile, setRibFile] = useState(null);
     const [autreDoc, setAutreDoc] = useState(null);
 
+    // 1) Chargement utilisateur + statut vendeur
     useEffect(() => {
-        const fetchUser = async () => {
+        const run = async () => {
             try {
                 const token = localStorage.getItem("token");
-                const res = await axios.get("http://localhost:9097/users/get-info", {
+
+                const me = await axios.get(`${backend}/users/get-info`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
-                setUser(res.data.userGetDTO);
+                setUser(me.data.userGetDTO);
+
+                // statut vendeur
+                try {
+                    const st = await axios.get(`${backend}/vendor/my-status`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                    });
+                    const s = (st?.data?.status || "NONE").toUpperCase();
+                    setVendorStatus(["PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED"].includes(s) ? s : "NONE");
+                } catch (err) {
+                    // 404/204 -> pas de demande
+                    setVendorStatus("NONE");
+                }
             } catch (err) {
-                console.error("Erreur lors du chargement des informations utilisateur :", err);
+                console.error("Erreur chargement user/status :", err);
                 toast.error("Veuillez vous connecter !");
             } finally {
                 setLoading(false);
             }
         };
-        fetchUser();
+        run();
     }, []);
 
-    // ouvrir le modal KYC
+    // 2) Ouvrir le modal KYC
     const openKycModal = () => {
         if (user?.role?.toUpperCase() !== "USER") {
             toast.info("Votre compte a déjà des privilèges vendeur ou administrateur.");
@@ -72,7 +104,7 @@ const MonCompte = () => {
         setKycOpen(true);
     };
 
-    // envoi multipart/form-data vers /vendor/request
+    // 3) Soumission KYC
     const submitKycRequest = async () => {
         // validations selon vendorType
         if (vendorType === "ENTREPRISE") {
@@ -82,49 +114,34 @@ const MonCompte = () => {
             if (!patenteFile) return toast.error("Patente (document) obligatoire.");
             if (!rcFile) return toast.error("Document RC obligatoire.");
             if (!iceDocFile) return toast.error("Document ICE obligatoire.");
-            // CIN recto/verso non obligatoires pour l'entreprise (à toi d’adapter si tu les veux)
         } else {
-            // PARTICULIER : CIN recto/verso requis
             if (!cinRecto || !cinVerso) return toast.error("CIN recto et verso sont obligatoires.");
-            // company/ICE/RC facultatifs
         }
 
         setKycSubmitting(true);
         try {
             const token = localStorage.getItem("token");
 
-            // partie JSON
-            const dataDto = {
-                vendorType,       // "ENTREPRISE" ou "PARTICULIER"
-                companyName,
-                companyAddress,
-                website,
-                ice,
-                rc
-             //   rib,
-            };
-
+            const dataDto = { vendorType, companyName, companyAddress, website, ice, rc };
             const formData = new FormData();
             formData.append("data", new Blob([JSON.stringify(dataDto)], { type: "application/json" }));
 
-            // fichiers (noms = @RequestPart du contrôleur)
             if (cinRecto) formData.append("cinRecto", cinRecto);
             if (cinVerso) formData.append("cinVerso", cinVerso);
             if (patenteFile) formData.append("patente", patenteFile);
             if (rcFile) formData.append("rc", rcFile);
             if (iceDocFile) formData.append("iceDoc", iceDocFile);
-          //  if (ribFile) formData.append("rib", ribFile);
             if (autreDoc) formData.append("autre", autreDoc);
 
-            await axios.post("http://localhost:9097/vendor/request", formData, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Content-Type": "multipart/form-data",
-                },
+            await axios.post(`${backend}/vendor/request`, formData, {
+                headers: { Authorization: `Bearer ${token}`, "Content-Type": "multipart/form-data" },
             });
 
             toast.success("Votre demande fournisseur a été envoyée et est en attente de vérification.");
-            // reset
+            // On passe immédiatement en PENDING côté UI
+            setVendorStatus("PENDING");
+
+            // reset formulaire KYC
             setKycOpen(false);
             setVendorType("PARTICULIER");
             setCompanyName("");
@@ -132,13 +149,11 @@ const MonCompte = () => {
             setWebsite("");
             setIce("");
             setRc("");
-          //  setRib("");
             setCinRecto(null);
             setCinVerso(null);
             setPatenteFile(null);
             setRcFile(null);
             setIceDocFile(null);
-            //setRibFile(null);
             setAutreDoc(null);
         } catch (err) {
             console.error(err);
@@ -148,6 +163,7 @@ const MonCompte = () => {
         }
     };
 
+    // 4) Déconnexion
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("role");
@@ -156,13 +172,13 @@ const MonCompte = () => {
         window.location.href = "/login";
     };
 
-    // commandes (fetch quand onglet "orders")
+    // 5) Commandes (fetch si onglet "orders")
     useEffect(() => {
         const fetchOrders = async () => {
             const userId = localStorage.getItem("userId");
             const token = localStorage.getItem("token");
             try {
-                const res = await axios.get(`http://localhost:9097/commandes/${userId}/orders`, {
+                const res = await axios.get(`${backend}/commandes/${userId}/orders`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setOrders(res.data.data);
@@ -174,13 +190,13 @@ const MonCompte = () => {
         if (activeTab === "orders") fetchOrders();
     }, [activeTab]);
 
-    // infos utilisateur détaillées (colonne droite)
+    // 6) Infos utilisateur détaillées (colonne droite) quand onglet "orders"
     useEffect(() => {
         const fetchUserFullInfo = async () => {
             const userId = localStorage.getItem("userId");
             const token = localStorage.getItem("token");
             try {
-                const res = await axios.get(`http://localhost:9097/users/get-by-id/${userId}`, {
+                const res = await axios.get(`${backend}/users/get-by-id/${userId}`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 setUserFull(res.data.userGetDTO);
@@ -192,24 +208,23 @@ const MonCompte = () => {
         if (activeTab === "orders") fetchUserFullInfo();
     }, [activeTab]);
 
-    // filtrage commandes
+    // 7) Filtres + pagination commandes
     const filteredOrders = orders.filter((order) => {
         const matchId = searchId ? order.id.toString().includes(searchId) : true;
         const matchDate = searchDate ? order.orderDate === searchDate : true;
         return matchId && matchDate;
     });
-
-    // pagination
-    const indexDerniereCommande = pageActuelle * commandesParPage;
-    const indexPremiereCommande = indexDerniereCommande - commandesParPage;
-    const commandesAffichees = filteredOrders.slice(indexPremiereCommande, indexDerniereCommande);
+    const indexDerniere = pageActuelle * commandesParPage;
+    const indexPremiere = indexDerniere - commandesParPage;
+    const commandesAffichees = filteredOrders.slice(indexPremiere, indexDerniere);
     const nombrePages = Math.ceil(filteredOrders.length / commandesParPage);
 
+    // 8) Envoi facture
     const handleSendInvoice = async (commandeId) => {
         const token = localStorage.getItem("token");
         try {
             const res = await axios.post(
-                `http://localhost:9097/mail/send-invoice/${commandeId}`,
+                `${backend}/mail/send-invoice/${commandeId}`,
                 {},
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -219,8 +234,6 @@ const MonCompte = () => {
             toast.error("Échec de l'envoi de la facture par mail.");
         }
     };
-
-
 
     if (loading) return <div className="text-center py-10">Chargement...</div>;
 
@@ -278,18 +291,47 @@ const MonCompte = () => {
                                 Depuis le tableau de bord de votre compte, vous pouvez consulter vos commandes récentes, modifier votre
                                 mot de passe et les détails de votre compte.
                             </p>
-                            <p className="text-2xl mt-15">
-                                Votre rôle : <span className="font-semibold text-green-600 text-xl">{user.role}</span>
-                            </p>
-                            <p>Les vendeurs peuvent vendre des produits et gérer un magasin avec un tableau de bord de vendeur.</p>
 
-                            {user.role?.toUpperCase() === "USER" && (
+                            <div className="mt-4 space-y-2">
+                                <p className="text-2xl">
+                                    Votre rôle :{" "}
+                                    <span className="font-semibold text-green-600 text-xl">{user.role}</span>
+                                </p>
+
+                                {/* Statut vendeur */}
+                                <p className="flex items-center gap-2">
+                                    <span>Statut vendeur :</span>
+                                    <span className={`text-xs font-bold px-3 py-1 rounded-full ${vendorChipStyle(vendorStatus)}`}>
+                    {vendorStatus}
+                  </span>
+                                </p>
+                            </div>
+
+                            <p className="mt-2">
+                                Les vendeurs peuvent vendre des produits et gérer un magasin avec un tableau de bord de vendeur.
+                            </p>
+
+                            {/* Bouton demande KYC : visible si role USER ET pas déjà en cours/validé */}
+                            {user.role?.toUpperCase() === "USER" && ["NONE", "REJECTED"].includes(vendorStatus) && (
                                 <button
-                                    className="w-full bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
+                                    className="w-full mt-4 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white font-bold py-3 rounded-lg shadow-md transition"
                                     onClick={openKycModal}
                                 >
                                     Devenir Vendeur (KYC)
                                 </button>
+                            )}
+
+                            {/* Indication si demande en cours/validée */}
+                            {user.role?.toUpperCase() === "USER" && ["PENDING", "UNDER_REVIEW"].includes(vendorStatus) && (
+                                <div className="mt-4 rounded border border-blue-200 bg-blue-50 text-blue-700 px-4 py-3">
+                                    Votre demande est {vendorStatus === "PENDING" ? "en attente" : "en cours de revue"}.
+                                </div>
+                            )}
+
+                            {user.role?.toUpperCase() === "USER" && vendorStatus === "APPROVED" && (
+                                <div className="mt-4 rounded border border-green-200 bg-green-50 text-green-700 px-4 py-3">
+                                    Félicitations, votre compte vendeur est actif.
+                                </div>
                             )}
                         </>
                     )}
@@ -339,7 +381,7 @@ const MonCompte = () => {
 
                                                 <span
                                                     className={`text-xs font-bold px-3 py-1 rounded-full border
-                              ${
+                            ${
                                                         order.statut === "EN_ATTENTE"
                                                             ? "bg-yellow-100 text-yellow-800 border-yellow-300"
                                                             : order.statut === "PAYE"
@@ -416,8 +458,7 @@ const MonCompte = () => {
 
                                             {/* actions */}
                                             <div className="flex flex-wrap justify-end gap-2 mt-4">
-                                                <button
-                                                    onClick={() => exportToPDF(userFull, order)}
+                                                <button onClick={() => exportToPDF(userFull, order)}
                                                     className="px-4 py-2 my-2 bg-gradient-to-r from-teal-500 to-green-500 hover:from-teal-600 hover:to-green-600 text-white rounded-full text-sm font-medium shadow-md hover:shadow-lg transition"
                                                 >
                                                     Télécharger PDF
@@ -481,10 +522,10 @@ const MonCompte = () => {
                                         <li>
                                             <span className="font-semibold">Téléphone :</span> {userFull.phone}
                                         </li>
-                                        <li>
+                                        <li className="flex items-center gap-2">
                                             <span className="font-semibold">Rôle :</span>
                                             <span
-                                                className={`ml-2 px-2 py-0.5 rounded text-white text-xs font-medium ${
+                                                className={`px-2 py-0.5 rounded text-white text-xs font-medium ${
                                                     userFull.role === "FOURNISSEUR" ? "bg-purple-500" : "bg-teal-500"
                                                 }`}
                                             >
@@ -531,7 +572,7 @@ const MonCompte = () => {
                                 </select>
                             </div>
 
-                            {/* Infos entreprise (affichées si ENTREPRISE) */}
+                            {/* ENTREPRISE */}
                             {vendorType === "ENTREPRISE" && (
                                 <>
                                     <div className="md:col-span-2">
@@ -586,19 +627,7 @@ const MonCompte = () => {
                                 </>
                             )}
 
-                            {/* RIB (conseillé pour les deux)
-                            <div className="md:col-span-2">
-                                <label className="block text-sm font-medium text-gray-700">RIB</label>
-                                <input
-                                    className="mt-1 w-full border rounded px-3 py-2 focus:ring-2 focus:ring-teal-500"
-                                    value={rib}
-                                    onChange={(e) => setRib(e.target.value)}
-                                    placeholder="Ex: 0123456789..."
-                                />
-                            </div>*/}
-
-                            {/* FICHIERS */}
-                            {/* PARTICULIER : CIN recto/verso requis */}
+                            {/* PARTICULIER : CIN obligatoires */}
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">
                                     CIN Recto {vendorType === "PARTICULIER" ? "*" : ""}
@@ -612,7 +641,7 @@ const MonCompte = () => {
                                 <input type="file" className="mt-1 w-full" onChange={(e) => setCinVerso(e.target.files[0])} />
                             </div>
 
-                            {/* ENTREPRISE : Patente/RC/ICE docs requis */}
+                            {/* ENTREPRISE : docs obligatoires */}
                             {vendorType === "ENTREPRISE" && (
                                 <>
                                     <div>
@@ -629,16 +658,6 @@ const MonCompte = () => {
                                     </div>
                                 </>
                             )}
-
-                            {/* communs/optionnels
-                            <div>
-                                <label className="block text-sm font-medium text-gray-700">RIB (Document)</label>
-                                <input type="file" className="mt-1 w-full" onChange={(e) => setRibFile(e.target.files[0])} />
-                            </div>
-                            <div className="md:col-span-2">
-                                <label className="block text-sm font-medium text-gray-700">Autre Document (optionnel)</label>
-                                <input type="file" className="mt-1 w-full" onChange={(e) => setAutreDoc(e.target.files[0])} />
-                            </div>*/}
 
                             <div className="md:col-span-2 flex justify-end gap-3 pt-2">
                                 <button

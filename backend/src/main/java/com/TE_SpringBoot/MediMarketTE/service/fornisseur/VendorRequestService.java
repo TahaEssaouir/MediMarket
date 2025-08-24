@@ -9,6 +9,7 @@ import com.TE_SpringBoot.MediMarketTE.dto.user.admin.VendorKycDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.admin.VendorRequestAdminDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorDecisionDTO;
 import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorRequestCreateDTO;
+import com.TE_SpringBoot.MediMarketTE.dto.user.fornisseur.VendorStatusView;
 import com.TE_SpringBoot.MediMarketTE.enums.Role;
 import com.TE_SpringBoot.MediMarketTE.enums.VendorStatus;
 import com.TE_SpringBoot.MediMarketTE.enums.VendorType;
@@ -200,6 +201,14 @@ public class VendorRequestService {
                 .path(maybeRelative)
                 .build()
                 .toUriString();
+    }
+
+    //pour le statut
+    public VendorStatusView getMyStatus() {
+        User user = userService.getAuthenticatedUser();
+        var lastReqOpt = vendorRequestRepository.findFirstByUserOrderByCreatedAtDesc(user);
+        String status = lastReqOpt.map(vr -> vr.getStatus().name()).orElse("NONE");
+        return new VendorStatusView(status);
     }
 
     private String publicUrl(String relativePath) {
